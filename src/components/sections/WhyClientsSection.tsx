@@ -24,28 +24,30 @@ export function WhyClientsSection() {
 
   return (
     <section ref={sectionRef} className="section-shell relative overflow-hidden bg-[#f9f5f3]">
-      <div className="relative mx-auto flex max-w-6xl flex-col gap-7 py-14 sm:gap-9 sm:py-18 lg:gap-12 lg:py-24">
-        <div className="space-y-1.5 text-center">
+      <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-white via-[#f9f5f3] to-transparent sm:hidden" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-[rgba(29,15,24,0.08)] sm:hidden" />
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-6 py-7 sm:gap-9 sm:py-14 lg:gap-12 lg:py-18">
+        <div className="space-y-1 text-center">
           <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[rgba(29,15,24,0.5)] sm:text-[11px]">
             Why Perron Rigot
           </p>
-          <h2 className="font-display text-[30px] leading-[1.28] text-[rgba(29,15,24,0.92)] sm:text-[32px] lg:text-[36px]">
+          <h2 className="font-display text-[24px] leading-[1.3] text-[rgba(29,15,24,0.92)] sm:text-[30px] lg:text-[36px]">
             Why clients choose us
           </h2>
-          <p className="mx-auto max-w-3xl text-[15px] leading-relaxed text-[rgba(29,15,24,0.7)]">
+          <p className="mx-auto max-w-[85%] text-[15px] leading-relaxed text-[rgba(29,15,24,0.7)] sm:max-w-3xl">
             {copy.why.subtitle}
           </p>
-          <div className="mx-auto h-px w-16 bg-[rgba(29,15,24,0.12)]" />
+          <div className="mx-auto h-px w-28 bg-[rgba(29,15,24,0.12)]" />
         </div>
 
-        <div className="grid gap-6 text-center sm:gap-7 md:grid-cols-3 md:gap-9 lg:gap-10">
+        <div className="grid gap-6 text-center sm:gap-8 md:grid-cols-3 md:gap-9 md:text-center lg:gap-12">
           {features.map((item, idx) => {
             const Icon = icons[idx % icons.length];
             const shouldAnimate = isDesktop && !prefersReducedMotion;
             return (
               <motion.div
                 key={item.title}
-                className="flex flex-col items-center gap-2.5 px-3 sm:px-5"
+                className="flex flex-col items-center gap-2.5 px-2 sm:px-4 md:items-center md:gap-2.5 lg:px-5"
                 initial={shouldAnimate ? { opacity: 0, y: 12 } : { opacity: 1, y: 0 }}
                 animate={
                   inView && shouldAnimate
@@ -61,13 +63,15 @@ export function WhyClientsSection() {
                     : undefined
                 }
               >
-                <div className="flex flex-col items-center gap-1.5">
-                  <Icon className="h-5 w-5 text-[rgba(233,155,184,0.75)] sm:h-5.5 sm:w-5.5 md:h-7 md:w-7" />
-                  <h3 className="font-display text-[19px] font-semibold text-[rgba(29,15,24,0.9)] sm:text-[20px] lg:text-[21px]">
+                <div className="flex flex-col items-center gap-1">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(233,155,184,0.12)]">
+                    <Icon className="h-8 w-8 text-[rgba(233,155,184,0.92)] sm:h-8 sm:w-8 md:h-7 md:w-7" />
+                  </span>
+                  <h3 className="font-display text-[20px] font-semibold text-[rgba(29,15,24,0.9)] sm:text-[20px] lg:text-[21px]">
                     {item.title}
                   </h3>
                 </div>
-                <p className="max-w-[320px] text-sm leading-relaxed text-[rgba(29,15,24,0.72)] sm:max-w-[340px]">
+                <p className="max-w-[85%] text-sm leading-relaxed text-[rgba(29,15,24,0.72)] sm:max-w-[320px] sm:text-center">
                   {item.body}
                 </p>
               </motion.div>
@@ -75,7 +79,7 @@ export function WhyClientsSection() {
           })}
         </div>
 
-        <div className="flex justify-center pt-0 sm:pt-1">
+        <div className="flex justify-center pt-4 sm:pt-2">
           <a
             href="#services"
             className="inline-flex items-center gap-2 text-sm font-semibold text-[rgba(29,15,24,0.78)] underline decoration-2 decoration-[rgba(233,155,184,0.5)] underline-offset-6 transition hover:text-[rgba(29,15,24,0.9)]"

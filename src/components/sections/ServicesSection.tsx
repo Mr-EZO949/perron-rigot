@@ -2,270 +2,194 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Sparkles, Droplets, Feather, Smile } from "lucide-react";
-import { useExperience } from "@/components/providers/ExperienceProvider";
 
 type Category = {
   key: string;
   title: string;
   description: string;
   image: string;
-  services: { name: string; price: string }[];
+  background: string;
+  pricing: { name: string; price: string }[];
   icon: React.ElementType;
 };
 
-const priceList = [
-  "Deep bikini — 7,000₸",
-  "Legs up to knees — 4,000₸",
-  "Above knees — 5,000₸",
-  "Arms to elbow — 4,000₸",
-  "Full arms — 7,000₸",
-  "Underarms — 2,000₸",
-  "Full stomach — 5,000₸",
-  "Back — 6,000₸",
-  "Lower back — 3,000₸",
-  "Buttocks — 3,000₸",
-  "Neck — 2,500₸",
-  "Forehead — 2,000₸",
-  "Cheeks — 2,000₸",
-  "Chin — 2,000₸",
-  "Upper lip — 1,000₸",
-  "Nose — 2,000₸",
-];
-
 export function ServicesSection() {
-  const { locale } = useExperience();
-  const [active, setActive] = useState("legs");
-  const [showModal, setShowModal] = useState(false);
-
   const categories: Category[] = useMemo(
     () => [
       {
         key: "legs",
-        title: locale === "ru" ? "Воск для ног" : locale === "kz" ? "Ayaq балауызы" : "Leg Waxing",
+        title: "Leg Waxing",
         description:
-          locale === "ru"
-            ? "Гладкие линии, лёгкий блеск и аккуратный финиш без липкости."
-            : locale === "kz"
-              ? "Таза сызықтар, жұмсақ жарқыл және жабысқақсыз таза аяқтау."
-              : "Even lines, soft sheen, and a clean, non-sticky finish.",
-        image: "/beautiful-young-girl-beauty-salon.jpg",
-        services: [
-          { name: locale === "ru" ? "До колена" : "Legs, below the knee", price: "4,000₸" },
-          { name: locale === "ru" ? "Выше колена" : "Above the knee", price: "5,000₸" },
-          { name: locale === "ru" ? "Глубокое бикини" : "Deep bikini", price: "7,000₸" },
+          "Long, even strokes with our Cirépil formula leave a satin finish and a soft sheen. Polished, photo-ready glow without residue.",
+        image: "legsbg.png",
+        background: "legsbg.png",
+        pricing: [
+          { name: "Legs to the knee", price: "4,000₸" },
+          { name: "Above the knee", price: "5,000₸" },
+          { name: "Deep bikini", price: "7,000₸" },
         ],
         icon: Sparkles,
       },
       {
         key: "arms",
-        title:
-          locale === "ru"
-            ? "Руки и подмышки"
-            : locale === "kz"
-              ? "Qol jäne qoltyq"
-              : "Arm & Underarm Waxing",
+        title: "Arm & Underarm",
         description:
-          locale === "ru"
-            ? "Ровная кожа и мягкий сатиновый финиш — комфортно даже для чувствительной кожи."
-            : locale === "kz"
-              ? "Тегіс тері, жұмсақ атлас жарқылы — сезімтал теріге де жайлы."
-              : "Smooth skin with a satin finish, gentle enough for sensitive underarms.",
-        image: "/cleaning_before_procedure2.jpeg",
-        services: [
-          { name: locale === "ru" ? "До локтя" : "Arms to elbow", price: "4,000₸" },
-          { name: locale === "ru" ? "Руки полностью" : "Full arms", price: "7,000₸" },
-          { name: locale === "ru" ? "Подмышки" : "Underarms", price: "2,000₸" },
+          "Satin-smooth arms and underarms with a gentle touch that flatters sensitive skin. Weightless, even, and wardrobe-ready.",
+        image: "armsbg.png",
+        background: "armsbg.png",
+        pricing: [
+          { name: "Arms to elbow", price: "4,000₸" },
+          { name: "Full arms", price: "7,000₸" },
+          { name: "Underarms", price: "2,000₸" },
         ],
         icon: Droplets,
       },
       {
         key: "body",
-        title:
-          locale === "ru" ? "Коррекция тела" : locale === "kz" ? "Dene балауызы" : "Body Waxing",
+        title: "Body Waxing",
         description:
-          locale === "ru"
-            ? "Спина, живот и линия талии с мягким финишем и ровной текстурой."
-            : locale === "kz"
-              ? "Арқа, іш және бел сызығы — жұмсақ әрі тегіс текстура."
-              : "Back, stomach, and waistline with a smooth, even texture.",
-        image: "/waxing.png",
-        services: [
-          { name: locale === "ru" ? "Живот" : "Stomach", price: "5,000₸" },
-          { name: locale === "ru" ? "Спина" : "Back", price: "6,000₸" },
-          { name: locale === "ru" ? "Поясница" : "Lower back", price: "3,000₸" },
+          "Even texture across back and waistline with a velvety touch. Confident, refined silhouette with a smooth, matte finish.",
+        image: "bodybg.png",
+        background: "bodybg.png",
+        pricing: [
+          { name: "Stomach", price: "5,000₸" },
+          { name: "Back", price: "6,000₸" },
+          { name: "Lower back", price: "3,000₸" },
         ],
         icon: Feather,
       },
       {
         key: "face",
-        title: locale === "ru" ? "Зона лица" : locale === "kz" ? "Bet aymağı" : "Face Waxing",
+        title: "Face Waxing",
         description:
-          locale === "ru"
-            ? "Аккуратная коррекция: верхняя губа, подбородок, нос и шея."
-            : locale === "kz"
-              ? "Дәл түзету: ерін үсті, иек, мұрын және мойын."
-              : "Precise detailing for lip, chin, nose, and neck with a matte finish.",
-        image: "/wax_closeup3.png",
-        services: [
-          { name: locale === "ru" ? "Верхняя губа" : "Upper lip", price: "1,000₸" },
-          { name: locale === "ru" ? "Подбородок" : "Chin", price: "2,000₸" },
-          { name: locale === "ru" ? "Нос" : "Nose", price: "2,000₸" },
+          "Precise detailing for lip, chin, and brows with a matte, camera-ready finish. Subtle glow, zero stickiness.",
+        image: "facebg.png",
+        background: "facebg.png",
+        pricing: [
+          { name: "Upper lip", price: "1,000₸" },
+          { name: "Chin", price: "2,000₸" },
+          { name: "Nose", price: "2,000₸" },
         ],
         icon: Smile,
       },
     ],
-    [locale],
+    [],
   );
 
-  const activeCategory = categories.find((cat) => cat.key === active) ?? categories[0];
+  const [activeKey, setActiveKey] = useState("legs");
+  const activeCategory = categories.find((cat) => cat.key === activeKey) ?? categories[0];
+  const backgroundSrc = activeCategory.background.startsWith("/")
+    ? activeCategory.background
+    : `/${activeCategory.background}`;
 
   return (
     <section
       id="services"
-      className="section-shell relative overflow-hidden bg-gradient-to-b from-[#faf5f3] via-[#fdf8f6] to-[#f8eeea] py-12 sm:py-16 lg:py-22"
+      className="relative overflow-hidden bg-gradient-to-b from-[#fdf4ef] via-[#fbeee8] to-[#f6e2da] py-10 sm:py-12 lg:py-24"
     >
-      <div className="absolute inset-x-0 top-10 h-[70%] rounded-[40px] bg-white/30 blur-3xl" />
+      {/* Background wash with crossfade */}
+      <div className="absolute inset-0">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeCategory.key}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.7, ease: "easeInOut" }}
+            className="absolute inset-0 overflow-hidden"
+          >
+            <Image
+              src={backgroundSrc}
+              alt={`${activeCategory.title} background`}
+              fill
+              sizes="100vw"
+              priority={activeCategory.key === categories[0].key}
+              className="object-cover blur-[10px] brightness-96 md:blur-[14px]"
+            />
+          </motion.div>
+        </AnimatePresence>
+        <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-[#fef7f4]/72 to-[#f7e6de]/82" />
+      </div>
 
-      <div className="relative mx-auto grid max-w-6xl items-start gap-6 sm:gap-8 lg:grid-cols-[0.5fr_1.5fr] lg:gap-12">
-        <div className="space-y-4">
-          <div className="space-y-2 text-center lg:text-left">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[rgba(29,15,24,0.6)] sm:text-[11px]">
-              Curated service catalog
-            </p>
-            <h2 className="font-display text-[26px] leading-[1.24] text-[rgba(29,15,24,0.92)] sm:text-[30px] lg:text-[34px]">
-              Every treatment is priced clearly and tuned to your skin.
-            </h2>
-            <p className="text-[14px] leading-relaxed text-[rgba(29,15,24,0.7)] sm:text-[15px]">
-              Select a category to see the photo, key services, and pricing.
-            </p>
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 sm:px-8 lg:px-12">
+        <div className="flex flex-col items-center gap-2 text-center">
+          <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.32em] text-[rgba(29,15,24,0.6)] sm:text-[13px] lg:text-[14px]">
+            <span className="h-1.5 w-1.5 rounded-full bg-rose" />
+            Curated Service Catalog
           </div>
-          <div className="hidden text-xs font-semibold uppercase tracking-[0.26em] text-[rgba(29,15,24,0.55)] sm:block">
-            Service category
-          </div>
-          <div className="flex flex-col gap-2 sm:gap-3">
-            {categories.map((cat) => {
-              const isActive = cat.key === active;
-              return (
-                <button
-                  key={cat.key}
-                  onClick={() => setActive(cat.key)}
-                  className={`flex items-center gap-3 text-left transition ${
-                    isActive
-                      ? "text-[rgba(29,15,24,0.95)]"
-                      : "text-[rgba(29,15,24,0.6)] hover:text-[rgba(29,15,24,0.8)]"
-                  }`}
-                >
-                  <span
-                    className={`h-7 rounded-full px-3 text-[12px] font-semibold transition ${
+          <h2 className="font-display text-[28px] leading-[1.16] text-[rgba(29,15,24,0.94)] sm:text-[34px] lg:text-[44px]">
+            Explore the waxing styles tailored to your skin.
+          </h2>
+          <p className="max-w-3xl text-[15px] leading-relaxed text-[rgba(29,15,24,0.7)] sm:text-[17px] lg:text-[19px]">
+            Choose a waxing focus to explore its signature technique, curated menu, and clear pricing — all in one elegant view.
+          </p>
+          {/* Category selector */}
+          <div className="sticky top-4 z-20 mx-auto mt-1 w-full max-w-[1100px]">
+            <div className="flex items-center gap-3 overflow-x-auto rounded-[22px] bg-white/85 px-3 py-3 shadow-[0_14px_36px_rgba(0,0,0,0.08)] backdrop-blur-md sm:justify-center">
+              {categories.map((cat) => {
+                const isActive = cat.key === activeKey;
+                const Icon = cat.icon;
+                return (
+                  <button
+                    key={cat.key}
+                    onClick={() => setActiveKey(cat.key)}
+                    className={`flex min-w-[170px] flex-none items-center justify-center gap-3 rounded-full px-5 py-3 text-[14px] font-semibold transition sm:min-w-[190px] sm:px-6 sm:py-3.5 ${
                       isActive
-                        ? "bg-rose/60 text-ink"
-                        : "bg-white/70 text-[rgba(29,15,24,0.7)] hover:bg-rose/20"
+                        ? "bg-gradient-to-r from-[#ffe9f0] to-[#f8d9e4] text-[rgba(29,15,24,0.95)] shadow-[0_12px_28px_rgba(0,0,0,0.12)]"
+                        : "bg-white text-[rgba(29,15,24,0.7)] shadow-[0_6px_16px_rgba(0,0,0,0.06)] hover:-translate-y-0.5"
                     }`}
                   >
-                    {cat.key === active ? "↗" : "•"}
-                  </span>
-                  <span className="font-display text-[20px] leading-[1.28] sm:text-[22px]">
-                    {cat.title}
-                  </span>
-                </button>
-              );
-            })}
+                    <Icon className="h-4 w-4 text-rose/70 lg:h-4.5 lg:w-4.5" />
+                    <span>{cat.title}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        <div className="relative flex flex-col gap-4">
-          <div className="relative h-[220px] overflow-hidden rounded-[28px] shadow-[0_14px_50px_rgba(0,0,0,0.12)] sm:h-[300px] lg:h-[380px]">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeCategory.key}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
-                className="absolute inset-0"
-              >
-                <Image
-                  src={activeCategory.image}
-                  alt={activeCategory.title}
-                  fill
-                  className="object-cover"
-                  style={{ objectPosition: "50% 55%" }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-rose/10 to-[rgba(0,0,0,0.18)]" />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          <div className="relative -mt-8 rounded-[20px] border border-white/60 bg-[rgba(255,255,255,0.9)] p-5 shadow-[0_16px_50px_rgba(0,0,0,0.1)] backdrop-blur-[10px] sm:-mt-10 sm:p-7">
-            <div className="mb-3 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.24em] text-[rgba(29,15,24,0.6)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-rose" />
-              {activeCategory.title}
+        {/* Content block */}
+        <div className="relative flex flex-col items-center gap-8 lg:gap-10">
+          {/* Pricing card */}
+          <motion.div
+            key={`${activeCategory.key}-card`}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="w-full max-w-[1100px] overflow-hidden rounded-[20px] bg-white/94 px-5 py-8 shadow-[0_20px_60px_rgba(0,0,0,0.1)] ring-1 ring-white/15 backdrop-blur-sm sm:px-10 sm:py-16"
+          >
+            <div className="mb-6 flex items-center justify-center gap-3 text-[15px] font-semibold uppercase tracking-[0.22em] text-[rgba(29,15,24,0.7)] sm:mb-8 sm:gap-4 sm:text-[16px] sm:tracking-[0.28em]">
+              <span className="h-px w-12 bg-[rgba(233,155,184,0.45)] sm:w-16" aria-hidden />
+              <span>Luxury Waxing</span>
+              <span className="h-px w-12 bg-[rgba(233,155,184,0.45)] sm:w-16" aria-hidden />
             </div>
-            <p className="text-[14px] leading-relaxed text-[rgba(29,15,24,0.8)] sm:text-[15px]">
+            <p className="mx-auto max-w-3xl text-center text-[14px] leading-[1.85] text-[rgba(29,15,24,0.78)] sm:text-[18px] sm:leading-[2.0]">
               {activeCategory.description}
             </p>
-            <div className="mt-3 space-y-2 text-sm leading-relaxed text-[rgba(29,15,24,0.85)]">
-              {activeCategory.services.map((svc) => (
-                <div
-                  key={svc.name}
-                  className="flex items-center justify-between border-b border-rose/15 pb-2 last:border-none last:pb-0"
+            <div className="mt-10 flex flex-col gap-5 sm:mt-12 sm:gap-8">
+              {activeCategory.pricing.map((item, idx) => (
+                <motion.div
+                  key={item.name}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, ease: "easeOut", delay: 0.08 * idx }}
+                  className="flex flex-row items-baseline justify-between gap-2 border-t border-dashed border-[rgba(233,155,184,0.38)] pt-4 first:border-t-0 first:pt-0 sm:gap-4 sm:pt-6"
                 >
-                  <span>{svc.name}</span>
-                  <span className="text-[rgba(29,15,24,0.7)]">{svc.price}</span>
-                </div>
+                  <span className="font-display text-[15px] text-[rgba(29,15,24,0.92)] sm:text-[21px]">
+                    {item.name}
+                  </span>
+                  <span className="text-[12px] font-semibold text-[rgba(29,15,24,0.85)] sm:text-[18px]">
+                    {item.price}
+                  </span>
+                </motion.div>
               ))}
             </div>
-            <div className="mt-4">
-              <button
-                onClick={() => setShowModal(true)}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[rgba(29,15,24,0.8)] underline decoration-rose/60 decoration-2 underline-offset-6 transition hover:text-[rgba(29,15,24,0.95)]"
-              >
-                View full list
-                <span className="text-[rgba(29,15,24,0.6)]">→</span>
-              </button>
-            </div>
-          </div>
+          </motion.div>
         </div>
       </div>
-
-      <div className="relative mx-auto flex max-w-6xl justify-center pt-6">
-        <button
-          onClick={() => setShowModal(true)}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[rgba(29,15,24,0.7)] underline decoration-2 decoration-[rgba(233,155,184,0.5)] underline-offset-6 transition hover:text-[rgba(29,15,24,0.9)]"
-        >
-          View full price list
-          <span className="text-[rgba(29,15,24,0.6)]">→</span>
-        </button>
-      </div>
-
-      {showModal && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-[rgba(0,0,0,0.25)] backdrop-blur-sm">
-          <div className="max-h-[80vh] w-[90vw] max-w-2xl overflow-hidden rounded-3xl bg-white p-6 shadow-[0_20px_80px_rgba(0,0,0,0.2)]">
-            <div className="flex items-center justify-between">
-              <h4 className="font-display text-xl text-ink">Full price list</h4>
-              <button
-                onClick={() => setShowModal(false)}
-                className="text-sm font-semibold text-soft-ink underline decoration-rose/50 underline-offset-4"
-              >
-                Close
-              </button>
-            </div>
-            <div className="mt-4 space-y-2 text-sm text-ink">
-              {priceList.map((item) => (
-                <div
-                  key={item}
-                  className="flex items-center justify-between border-b border-rose/15 py-2 last:border-none"
-                >
-                  <span>{item.split("—")[0].trim()}</span>
-                  <span className="text-soft-ink">{item.split("—")[1].trim()}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }

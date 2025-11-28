@@ -50,7 +50,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="font-display text-[22px] leading-[1.18] tracking-[0.02em] text-[rgba(29,15,24,0.94)] sm:text-[32px] md:text-[42px] lg:text-[52px]"
+              className="font-display text-[33px] leading-[1.18] tracking-[0.02em] text-[rgba(29,15,24,0.94)] sm:text-[34px] md:text-[54px] lg:text-[68px]"
             >
               {copy.hero.title}
             </motion.h1>

@@ -162,17 +162,17 @@ const baseWhy: SiteCopy["why"] = {
   pillars: [
     {
       title: "Cirépil formulas",
-      body: "Low-temperature, hypoallergenic waxes that hug hair, not skin. Built for sensitive clients.",
+      body: "Low-temperature, hypoallergenic wax that grips hair, not skin — made for sensitivity.",
       tag: "Skin-soothing",
     },
     {
       title: "Trained Specialists",
-      body: "Certified wax artists who follow soft pressure, slow tempo, and hygienic double-glove protocols.",
+      body: "Soft-pressure waxing by certified artists using hygienic double-glove protocols.",
       tag: "Precision",
     },
     {
       title: "Smart care",
-      body: "Aftercare serums, ingrown prevention, and WhatsApp follow-ups for zero-guesswork healing.",
+      body: "Aftercare serums, ingrown prevention, and WhatsApp follow-ups for zero guesswork.",
       tag: "Care",
     },
   ],
@@ -246,7 +246,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
     },
     hero: {
       eyebrow: "French waxing • Editorial calm",
-      title: "Modern Perron Rigot waxing for luminous, soothed skin.",
+      title: "Modern Perron Rigot waxing",
       subtitle:
         "Premium waxing studios in Astana and Pavlodar using French Cirépil formulas, feathered technique, and gentle care.",
       micro: "No logins • WhatsApp confirmations • Sensitive-skin safe",
@@ -380,7 +380,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
     },
     hero: {
       eyebrow: "Французская депиляция • Спокойствие салона",
-      title: "Современная депиляция Perron Rigot для сияющей и спокойной кожи.",
+      title: "Современная депиляция Perron Rigot",
       subtitle:
         "Премиальные студии в Астане и Павлодаре: французский воск Cirépil, мягкая техника и нежный уход.",
       micro: "Без регистрации • Подтверждение в WhatsApp • Подходит для чувствительной кожи",
@@ -514,7 +514,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
     },
     hero: {
       eyebrow: "Француз балауызы • Сабырлы атмосфера",
-      title: "Жарқыраған әрі тыныш теріге арналған Perron Rigot балауыз студиясы.",
+      title: "Perron Rigot заманауи балауыз студиясы.",
       subtitle:
         "Астана мен Павлодардағы премиум студиялар: француз Cirépil балауызы, жұмсақ техника және нәзік күтім.",
       micro: "Тіркелусіз • WhatsApp-та растау • Сезімтал теріге лайық",
