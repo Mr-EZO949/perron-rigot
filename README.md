@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Perron Rigot Studio — Modern Waxing Experience
 
-## Getting Started
+Next.js (App Router, TypeScript, Tailwind v4) single-page experience for a premium waxing studio with EN/RU/KZ support, photo-led layout, WhatsApp-first booking, and magic-link management.
 
-First, run the development server:
+### Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` – phone used for WhatsApp deep links (defaults to `+77770000000`).
+- `NEXT_PUBLIC_SITE_URL` – base URL used to build manage links (e.g. `https://perronrigot.kz`).
+- `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (or `SUPABASE_ANON_KEY`) – optional. If provided, API routes persist bookings and updates to Supabase.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Supabase schema (optional)
 
-## Learn More
+Create a `bookings` table with these columns:
 
-To learn more about Next.js, take a look at the following resources:
+| column         | type      |
+| -------------- | --------- |
+| id             | uuid (pk) |
+| city           | text      |
+| service_id     | text      |
+| service_name   | text      |
+| price          | numeric   |
+| date           | text      |
+| time           | text      |
+| specialist     | text      |
+| name           | text      |
+| phone          | text      |
+| note           | text      |
+| locale         | text      |
+| manage_token   | text      |
+| otp            | text      |
+| status         | text      |
+| created_at     | timestamptz (default now) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+RLS example: allow inserts/updates with service role key or build policies for anon if needed.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Structure
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/data/content.ts` – EN/RU/KZ copy, FAQ, city meta, booking steps.
+- `src/data/services.ts` – service catalog with per-city pricing and categories.
+- `src/components/sections` – hero, services, why, booking, brand story, FAQ, contact.
+- `src/app/api/bookings` – booking creation + manage link / OTP generation.
+- `src/app/api/bookings/manage` – reschedule/cancel endpoint.
+- `src/app/manage` – magic-link management UI (reschedule/cancel without login).
