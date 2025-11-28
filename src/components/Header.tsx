@@ -20,7 +20,7 @@ export function Header() {
   ];
 
   return (
-    <header className="section-shell absolute inset-x-0 top-0 z-40 flex items-center justify-between rounded-b-[18px] border border-white/40 bg-white/80 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.06)] backdrop-blur-md sm:py-3">
+    <header className="section-shell absolute inset-x-0 top-0 z-60 flex items-center justify-between rounded-b-[18px] border border-white/40 bg-white/90 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.06)] backdrop-blur-md sm:py-3">
       <div className="flex items-center gap-3">
         <div className="relative h-8 w-8 overflow-hidden rounded-full border border-ink/10 bg-white/90 shadow-inner sm:h-9 sm:w-9">
           <Image
@@ -32,10 +32,10 @@ export function Header() {
           />
         </div>
         <div>
-          <div className="text-[10px] uppercase tracking-[0.22em] text-soft-ink/70 sm:text-xs max-[1100px]:text-[11px]">
+          <div className="text-[9px] uppercase tracking-[0.22em] text-soft-ink/70 sm:text-xs max-[1100px]:text-[11px]">
             French Waxing
           </div>
-          <div className="text-sm font-semibold text-ink sm:text-base max-[1100px]:text-[14px]">
+          <div className="text-[13px] font-semibold text-ink sm:text-base max-[1100px]:text-[14px]">
             Perron Rigot Studio
           </div>
         </div>

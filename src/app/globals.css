@@ -95,3 +95,5 @@ a {
 .fade-edge {
   mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent 100%);
 }
+
+/* mobile pseudo removed */
