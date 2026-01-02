@@ -67,11 +67,11 @@ export function WhyClientsSection() {
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(233,155,184,0.12)]">
                     <Icon className="h-8 w-8 text-[rgba(233,155,184,0.92)] sm:h-8 sm:w-8 md:h-7 md:w-7" />
                   </span>
-                  <h3 className="font-display text-[20px] font-semibold text-[rgba(29,15,24,0.9)] sm:text-[20px] lg:text-[21px]">
+                  <h3 className="font-display text-[18px] font-semibold text-[rgba(29,15,24,0.9)] sm:text-[20px] lg:text-[21px]">
                     {item.title}
                   </h3>
                 </div>
-                <p className="max-w-[85%] text-sm leading-relaxed text-[rgba(29,15,24,0.72)] sm:max-w-[320px] sm:text-center">
+                <p className="max-w-[85%] text-[13px] leading-relaxed text-[rgba(29,15,24,0.72)] sm:max-w-[320px] sm:text-center sm:text-sm">
                   {item.body}
                 </p>
               </motion.div>

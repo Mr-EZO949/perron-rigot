@@ -4,7 +4,7 @@ export type City = "astana" | "pavlodar";
 export const locales: Locale[] = ["en", "ru", "kz"];
 export const cities: City[] = ["astana", "pavlodar"];
 
-export const defaultLocale: Locale = "en";
+export const defaultLocale: Locale = "ru";
 export const defaultCity: City = "astana";
 
 export const formatPrice = (value: number, locale: Locale) =>

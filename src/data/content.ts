@@ -156,9 +156,8 @@ export const cityCopy: Record<
 };
 
 const baseWhy: SiteCopy["why"] = {
-  title: "Why Perron Rigot",
-  subtitle:
-    "French technique, cinematic lighting, and serene, skin-first service for an editorial finish.",
+  title: "Why clients choose us",
+  subtitle: "French technique, cinematic lighting, and serene, skin-first service for an editorial finish.",
   pillars: [
     {
       title: "Cirépil formulas",
@@ -166,7 +165,7 @@ const baseWhy: SiteCopy["why"] = {
       tag: "Skin-soothing",
     },
     {
-      title: "Trained Specialists",
+      title: "Trained specialists",
       body: "Soft-pressure waxing by certified artists using hygienic double-glove protocols.",
       tag: "Precision",
     },
@@ -179,56 +178,46 @@ const baseWhy: SiteCopy["why"] = {
 };
 
 const ruWhy: SiteCopy["why"] = {
-  title: "Почему Perron Rigot",
+  title: "Почему нас выбирают",
   subtitle:
-    "Французская техника, кинематографичный свет и сервис с заботой о коже.",
+    "Французская техника, мягкий свет и спокойный сервис с акцентом на кожу — для идеального результата.",
   pillars: [
     {
       title: "Формулы Cirépil",
-      body: "Гипоаллергенный воск низкой температуры цепляет волос, а не кожу. Без лишней боли.",
+      body: "Низкотемпературный гипоаллергенный воск, который цепляет волосы, а не кожу — идеально для чувствительности.",
       tag: "Деликатно",
     },
     {
-      title: "Мастера, обученные во Франции",
-      body: "Сертифицированные специалисты, мягкое давление, медленный темп и стерильный протокол.",
+      title: "Обучённые специалисты",
+      body: "Мягкая техника от сертифицированных мастеров с соблюдением гигиеничных протоколов.",
       tag: "Точность",
     },
     {
-      title: "Красивый свет",
-      body: "Натуральное освещение, фактурные ткани и розово-золотые акценты создают спокойствие.",
-      tag: "Атмосфера",
-    },
-    {
       title: "Умный уход",
-      body: "Сыворотки после процедуры, профилактика вросших волос и напоминания в WhatsApp.",
+      body: "Сыворотки после процедуры, профилактика вросших волос и поддержка в WhatsApp.",
       tag: "Забота",
     },
   ],
 };
 
 const kzWhy: SiteCopy["why"] = {
-  title: "Nege Perron Rigot",
-  subtitle: "Francuz tehnïkasy, kinoga uqsas jarıq jäne terige qamqorlıq.",
+  title: "Клиенттер бізді неге таңдайды",
+  subtitle: "Француз әдісі, нәзік жарық және теріге бағытталған күтім — мінсіз нәтиже үшін.",
   pillars: [
     {
-      title: "Cirépil formwları",
-      body: "Tömen temperaturaly, gipoallergendi balauyz. Shashqa jabysyp, terini mazalamaydi.",
-      tag: "Jumsaqtyq",
+      title: "Cirépil формулалары",
+      body: "Төмен температуралы гипоаллергенді балауыз — теріні емес, түкті ұстайды.",
+      tag: "Жұмсақ",
     },
     {
-      title: "Francïyada oqığan sheberler",
-      body: "Sertifikatty mamandar, bayau qarqyn, eki qabatty qolğap jäne steril'di protokol.",
-      tag: "Däldik",
+      title: "Тәжірибелі мамандар",
+      body: "Сертификатталған мамандардың жұмсақ әрі қауіпсіз әдісі.",
+      tag: "Дәлдік",
     },
     {
-      title: "Kïnematografïyalıq keñistik",
-      body: "Jumsaq kün̄dizgi jarıq, teksturalı mata, rauşan rengi metal jäne tynysh muzyka.",
-      tag: "Atmosfera",
-    },
-    {
-      title: "Aqyldy kütim",
-      body: "Proceduradan keyin sarysu, wrosqa qarsy kütim, WhatsApp eske salğyshtary.",
-      tag: "Kütim",
+      title: "Ақылды күтім",
+      body: "Процедурадан кейінгі күтім, түктің теріге кіруін болдырмау және WhatsApp арқылы қолдау.",
+      tag: "Күтім",
     },
   ],
 };
@@ -248,7 +237,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       eyebrow: "French waxing • Editorial calm",
       title: "Modern Perron Rigot waxing",
       subtitle:
-        "Premium waxing studios in Astana and Pavlodar using French Cirépil formulas, feathered technique, and gentle care.",
+        "Premium French Cirépil waxing in Astana and Pavlodar. Feathery technique. Gentle care. Cinematic results.",
       micro: "No logins • WhatsApp confirmations • Sensitive-skin safe",
       ctaPrimary: "Book your session",
       ctaSecondary: "See availability",
@@ -259,9 +248,9 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       ],
     },
     services: {
-      title: "Curated service catalog",
+      title: "Explore the waxing styles tailored to your skin.",
       subtitle:
-        "Every treatment is photographed, priced clearly, and tuned to your skin.",
+        "Choose a waxing focus to explore technique, curated menu, and clear pricing — in one elegant view.",
       caption: "Select your city to see pricing and availability.",
       categories: Object.fromEntries(
         Object.entries(categoryLabels).map(([key, labels]) => [key, labels.en]),
@@ -323,8 +312,8 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       },
     },
     faq: {
-      title: "FAQ & prep",
-      subtitle: "Clear answers for sensitive skin, timing, aftercare, and hygiene.",
+      title: "Common Questions",
+      subtitle: "From first-time nerves to aftercare — here’s what clients ask most.",
       items: [
         {
           question: "How painful is Perron Rigot waxing?",
@@ -380,12 +369,12 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
     },
     hero: {
       eyebrow: "Французская депиляция • Спокойствие салона",
-      title: "Современная депиляция Perron Rigot",
+      title: "Современная восковая эпиляция Perron Rigot",
       subtitle:
-        "Премиальные студии в Астане и Павлодаре: французский воск Cirépil, мягкая техника и нежный уход.",
+        "Премиальный французский Cirépil в Астане и Павлодаре. Лёгкая техника. Бережный уход. Кинематографичный результат.",
       micro: "Без регистрации • Подтверждение в WhatsApp • Подходит для чувствительной кожи",
-      ctaPrimary: "Забронировать сеанс",
-      ctaSecondary: "Свободные слоты",
+      ctaPrimary: "Записаться",
+      ctaSecondary: "Смотреть расписание",
       supporting: [
         "Меню и цены для Астаны и Павлодара",
         "Сайт на EN / RU / KZ",
@@ -393,9 +382,9 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       ],
     },
     services: {
-      title: "Каталог услуг",
+      title: "Откройте стили восковой эпиляции, созданные для вашей кожи.",
       subtitle:
-        "Четкие описания, длительность и стоимость — вы точно знаете, что бронируете.",
+        "Выберите зону, чтобы увидеть технику, меню услуг и прозрачные цены — в одном изящном разделе.",
       caption: "Выберите город, чтобы увидеть цены и доступность.",
       categories: Object.fromEntries(
         Object.entries(categoryLabels).map(([key, labels]) => [key, labels.ru]),
@@ -457,8 +446,8 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       },
     },
     faq: {
-      title: "FAQ и подготовка",
-      subtitle: "Отвечаем на вопросы о боли, уходе и гигиене.",
+      title: "Частые вопросы",
+      subtitle: "От первых переживаний до ухода — отвечаем на самые частые вопросы.",
       items: [
         {
           question: "Насколько это больно?",
@@ -514,12 +503,12 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
     },
     hero: {
       eyebrow: "Француз балауызы • Сабырлы атмосфера",
-      title: "Perron Rigot заманауи балауыз студиясы.",
+      title: "Заманауи Perron Rigot балауызы",
       subtitle:
-        "Астана мен Павлодардағы премиум студиялар: француз Cirépil балауызы, жұмсақ техника және нәзік күтім.",
+        "Астана мен Павлодардағы француз Cirépil. Жеңіл техника. Жұмсақ күтім. Кинематографиялық нәтиже.",
       micro: "Тіркелусіз • WhatsApp-та растау • Сезімтал теріге лайық",
       ctaPrimary: "Сеансқа жазылу",
-      ctaSecondary: "Бос уақытты көру",
+      ctaSecondary: "Қолжетімді уақыт",
       supporting: [
         "Астана және Павлодар бағалары бірден",
         "EN / RU / KZ тілдерінде",
@@ -527,9 +516,9 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       ],
     },
     services: {
-      title: "Қызметтер каталогы",
+      title: "Теріңізге арналған балауыз түрлерін зерттеңіз.",
       subtitle:
-        "Әр қызметтің сипаттамасы, уақыты және бағасы анық көрсетіледі — не брондайтыныңызды білесіз.",
+        "Аймақты таңдап, ерекше техниканы, қызмет тізімін және нақты бағаларды көріңіз.",
       caption: "Қаланы таңдап, бағасы мен қолжетімділігін көріңіз.",
       categories: Object.fromEntries(
         Object.entries(categoryLabels).map(([key, labels]) => [key, labels.kz]),
@@ -591,8 +580,8 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       },
     },
     faq: {
-      title: "FAQ және дайындық",
-      subtitle: "Ауырсыну, күтім және гигиена туралы жауаптар.",
+      title: "Жиі қойылатын сұрақтар",
+      subtitle: "Алғашқы алаңдаушылықтан бастап күтімге дейін — ең жиі сұрақтарға жауап.",
       items: [
         {
           question: "Қаншалықты ауыр?",

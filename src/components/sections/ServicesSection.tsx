@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Sparkles, Droplets, Feather, Smile } from "lucide-react";
+import { useExperience } from "@/components/providers/ExperienceProvider";
 
 type Category = {
   key: string;
@@ -16,66 +17,100 @@ type Category = {
 };
 
 export function ServicesSection() {
+  const { locale } = useExperience();
+
+  const eyebrow =
+    locale === "ru" ? "Каталог услуг" : locale === "kz" ? "Қызметтер каталогы" : "Curated Service Catalog";
+  const heading =
+    locale === "ru"
+      ? "Откройте восковые услуги, созданные для вашей кожи."
+      : locale === "kz"
+        ? "Теріңізге арналған балауыз қызметтерін таңдаңыз."
+        : "Explore the waxing styles tailored to your skin.";
+  const subheading =
+    locale === "ru"
+      ? "Технику, услуги и цены — всё в одном изящном разделе."
+      : locale === "kz"
+        ? "Техника, қызмет түрлері және бағалар — барлығы бір бөлімде."
+        : "Choose a waxing focus to explore technique, curated menu, and clear pricing — in one elegant view.";
+
   const categories: Category[] = useMemo(
     () => [
       {
         key: "legs",
-        title: "Leg Waxing",
+        title: locale === "ru" ? "Ноги" : locale === "kz" ? "Аяқ" : "Leg Waxing",
         description:
-          "Long, even strokes with our Cirépil formula leave a satin finish and a soft sheen. Polished, photo-ready glow without residue.",
-        image: "legsbg.png",
-        background: "legsbg.png",
+          locale === "ru"
+            ? "Длинные, мягкие движения французским Cirépil дают сатиновую гладкость без липкости."
+            : locale === "kz"
+              ? "Cirépil балауызымен ұзын, тегіс қозғалыстар — жібектей тегіс әрі таза нәтиже."
+              : "Long, even strokes with French Cirépil wax leave a satin finish and smooth glow without residue.",
+        image: "aaaa.png",
+        background: "aaaa.png",
         pricing: [
-          { name: "Legs to the knee", price: "4,000₸" },
-          { name: "Above the knee", price: "5,000₸" },
-          { name: "Deep bikini", price: "7,000₸" },
+          { name: locale === "ru" ? "Ноги до колена" : locale === "kz" ? "Тізеге дейін" : "Legs to the knee", price: "4,000₸" },
+          { name: locale === "ru" ? "Ноги выше колена" : locale === "kz" ? "Тізеден жоғары" : "Above the knee", price: "5,000₸" },
+          { name: locale === "ru" ? "Глубокое бикини" : locale === "kz" ? "Терең бикини" : "Deep bikini", price: "7,000₸" },
         ],
         icon: Sparkles,
       },
       {
         key: "arms",
-        title: "Arm & Underarm",
+        title:
+          locale === "ru" ? "Руки и подмышки" : locale === "kz" ? "Қол және қолтық" : "Arm & Underarm",
         description:
-          "Satin-smooth arms and underarms with a gentle touch that flatters sensitive skin. Weightless, even, and wardrobe-ready.",
+          locale === "ru"
+            ? "Длинные, мягкие движения французским Cirépil дают сатиновую гладкость без липкости."
+            : locale === "kz"
+              ? "Cirépil балауызымен ұзын, тегіс қозғалыстар — жібектей тегіс әрі таза нәтиже."
+              : "Long, even strokes with French Cirépil wax leave a satin finish and smooth glow without residue.",
         image: "armsbg.png",
         background: "armsbg.png",
         pricing: [
-          { name: "Arms to elbow", price: "4,000₸" },
-          { name: "Full arms", price: "7,000₸" },
-          { name: "Underarms", price: "2,000₸" },
+          { name: locale === "ru" ? "Руки до локтя" : locale === "kz" ? "Шынтаққа дейін" : "Arms to elbow", price: "4,000₸" },
+          { name: locale === "ru" ? "Руки полностью" : locale === "kz" ? "Қол толық" : "Full arms", price: "7,000₸" },
+          { name: locale === "ru" ? "Подмышки" : locale === "kz" ? "Қолтық" : "Underarms", price: "2,000₸" },
         ],
         icon: Droplets,
       },
       {
         key: "body",
-        title: "Body Waxing",
+        title: locale === "ru" ? "Тело" : locale === "kz" ? "Дене" : "Body Waxing",
         description:
-          "Even texture across back and waistline with a velvety touch. Confident, refined silhouette with a smooth, matte finish.",
+          locale === "ru"
+            ? "Длинные, мягкие движения французским Cirépil дают сатиновую гладкость без липкости."
+            : locale === "kz"
+              ? "Cirépil балауызымен ұзын, тегіс қозғалыстар — жібектей тегіс әрі таза нәтиже."
+              : "Long, even strokes with French Cirépil wax leave a satin finish and smooth glow without residue.",
         image: "bodybg.png",
         background: "bodybg.png",
         pricing: [
-          { name: "Stomach", price: "5,000₸" },
-          { name: "Back", price: "6,000₸" },
-          { name: "Lower back", price: "3,000₸" },
+          { name: locale === "ru" ? "Живот" : locale === "kz" ? "Іш" : "Stomach", price: "5,000₸" },
+          { name: locale === "ru" ? "Спина" : locale === "kz" ? "Арқа" : "Back", price: "6,000₸" },
+          { name: locale === "ru" ? "Поясница" : locale === "kz" ? "Бел" : "Lower back", price: "3,000₸" },
         ],
         icon: Feather,
       },
       {
         key: "face",
-        title: "Face Waxing",
+        title: locale === "ru" ? "Лицо" : locale === "kz" ? "Бет" : "Face Waxing",
         description:
-          "Precise detailing for lip, chin, and brows with a matte, camera-ready finish. Subtle glow, zero stickiness.",
-        image: "facebg.png",
-        background: "facebg.png",
+          locale === "ru"
+            ? "Длинные, мягкие движения французским Cirépil дают сатиновую гладкость без липкости."
+            : locale === "kz"
+              ? "Cirépil балауызымен ұзын, тегіс қозғалыстар — жібектей тегіс әрі таза нәтиже."
+              : "Long, even strokes with French Cirépil wax leave a satin finish and smooth glow without residue.",
+        image: "aaaa.png",
+        background: "aaaa.png",
         pricing: [
-          { name: "Upper lip", price: "1,000₸" },
-          { name: "Chin", price: "2,000₸" },
-          { name: "Nose", price: "2,000₸" },
+          { name: locale === "ru" ? "Верхняя губа" : locale === "kz" ? "Жоғарғы ерін" : "Upper lip", price: "1,000₸" },
+          { name: locale === "ru" ? "Подбородок" : locale === "kz" ? "Иек" : "Chin", price: "2,000₸" },
+          { name: locale === "ru" ? "Нос" : locale === "kz" ? "Мұрын" : "Nose", price: "2,000₸" },
         ],
         icon: Smile,
       },
     ],
-    [],
+    [locale],
   );
 
   const [activeKey, setActiveKey] = useState("legs");
@@ -110,20 +145,20 @@ export function ServicesSection() {
             />
           </motion.div>
         </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-[#fef7f4]/72 to-[#f7e6de]/82" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#fff9fb]/78 via-[#fff5f8]/74 to-[#f9e8ee]/58" />
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col items-center gap-2 text-center">
           <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.32em] text-[rgba(29,15,24,0.6)] sm:text-[13px] lg:text-[14px]">
             <span className="h-1.5 w-1.5 rounded-full bg-rose" />
-            Curated Service Catalog
+            {eyebrow}
           </div>
-          <h2 className="font-display text-[28px] leading-[1.16] text-[rgba(29,15,24,0.94)] sm:text-[34px] lg:text-[44px]">
-            Explore the waxing styles tailored to your skin.
+          <h2 className="font-display text-[28px] leading-[1.16] text-[#3A2C29] sm:text-[34px] lg:text-[44px]">
+            {heading}
           </h2>
           <p className="max-w-3xl text-[15px] leading-relaxed text-[rgba(29,15,24,0.7)] sm:text-[17px] lg:text-[19px]">
-            Choose a waxing focus to explore its signature technique, curated menu, and clear pricing — all in one elegant view.
+            {subheading}
           </p>
           {/* Category selector */}
           <div className="sticky top-4 z-20 mx-auto mt-1 w-full max-w-[1100px]">
