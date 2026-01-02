@@ -5,13 +5,13 @@ import { ExperienceProvider } from "@/components/providers/ExperienceProvider";
 
 const display = Noto_Serif_Display({
   variable: "--font-display",
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  subsets: ["latin", "latin-ext", "cyrillic-ext"],
   weight: ["400", "500", "600", "700"],
 });
 
 const sans = Plus_Jakarta_Sans({
   variable: "--font-sans",
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  subsets: ["latin", "latin-ext", "cyrillic-ext"],
   weight: ["400", "500", "600", "700"],
 });
 
