@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
   CalendarDays,
@@ -50,13 +50,19 @@ export function BookingWidget() {
   const [feedback, setFeedback] = useState<string | null>(null);
   const [manageLink, setManageLink] = useState<string | null>(null);
 
-  useEffect(() => {
-    const first = availableServices[0];
-    if (first) setServiceId(first.id);
-  }, [availableServices]);
-
   const selectedService = availableServices.find((s) => s.id === serviceId);
   const today = new Date().toISOString().split("T")[0];
+
+  const handleCityChange = (value: City) => {
+    setCity(value);
+    const nextService = services.find(
+      (service) =>
+        !service.availableCities || service.availableCities.includes(value),
+    );
+    if (nextService) {
+      setServiceId(nextService.id);
+    }
+  };
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -126,7 +132,7 @@ export function BookingWidget() {
               {copy.booking.form.city}
               <select
                 value={city}
-                onChange={(e) => setCity(e.target.value as City)}
+                onChange={(e) => handleCityChange(e.target.value as City)}
                 className="rounded-2xl border border-white/10 bg-white/5 px-3 py-2 text-cream outline-none transition focus:border-rose/60"
               >
                 {Object.entries(cityDetails).map(([key, detail]) => (

@@ -54,15 +54,6 @@ export function LocationsSection() {
     [activeKey],
   );
 
-  const copyAddress = async () => {
-    try {
-      await navigator.clipboard.writeText(addressValue);
-    } catch (error) {
-      // eslint-disable-next-line no-console
-      console.error("Copy failed", error);
-    }
-  };
-
   const label =
     locale === "ru"
       ? "КУРАТОРСКИЕ ЛОКАЦИИ СТУДИЙ"
@@ -123,6 +114,14 @@ export function LocationsSection() {
           ? "Сезімтал теріге қолайлы тыныш студия — дәл және жұмсақ балауыз."
           : "Жарық студия — жылдам әрі жұмсақ балауыз, таза нәтиже."
         : activeStudio.description;
+
+  const copyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(addressValue);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   return (
     <section

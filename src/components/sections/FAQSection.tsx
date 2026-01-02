@@ -5,8 +5,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus } from "lucide-react";
 import { useExperience } from "@/components/providers/ExperienceProvider";
 
-type FaqItem = { question: string; answer: string };
-
 export function FAQSection() {
   const { locale } = useExperience();
 
