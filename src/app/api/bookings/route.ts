@@ -1,9 +1,23 @@
 import { NextResponse } from "next/server";
-import { randomUUID, randomInt } from "crypto";
 import { services } from "@/data/services";
-import { supabaseClient, type BookingRecord } from "@/lib/supabase";
 import { formatPrice, type City, type Locale } from "@/lib/i18n";
 import { cityCopy, contentByLocale } from "@/data/content";
+import { ALTEG_BOOKING_URL } from "@/lib/config";
+
+type BookingPayload = {
+  city: City;
+  service_id: string;
+  service_name: string;
+  price: number;
+  date: string;
+  time: string;
+  specialist?: string;
+  name: string;
+  phone: string;
+  note?: string;
+  locale: Locale;
+  status: "pending";
+};
 
 export async function POST(request: Request) {
   const body = await request.json();
@@ -32,56 +46,37 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unknown service" }, { status: 400 });
   }
 
-  const manageToken = randomUUID();
-  const otp = String(randomInt(100000, 999999));
+  const localeKey = (locale ?? "en") as Locale;
+  const cityKey = (city ?? "astana") as City;
+  const price = service.price[cityKey] || service.price.astana;
 
-  const manageBase =
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  const manageLink = `${manageBase}/manage?token=${manageToken}&otp=${otp}`;
-
-  const booking: BookingRecord = {
-    city,
+  const booking: BookingPayload = {
+    city: cityKey,
     service_id: serviceId,
-    service_name: service.name[locale] ?? service.name.en,
-    price: service.price[city] || service.price.astana,
+    service_name: service.name[localeKey] ?? service.name.en,
+    price,
     date,
     time,
     specialist,
     name,
     phone,
     note,
-    locale,
-    manage_token: manageToken,
-    otp,
+    locale: localeKey,
     status: "pending",
   };
 
-  if (supabaseClient) {
-    const { error } = await supabaseClient.from("bookings").insert(booking);
-    if (error) {
-      console.error("Supabase insert error", error);
-      return NextResponse.json(
-        { error: "Unable to save booking" },
-        { status: 500 },
-      );
-    }
-  } else {
-    console.info(
-      "[offline-mode] Booking payload",
-      JSON.stringify(booking, null, 2),
-    );
-  }
-
-  const localeKey = locale as Locale;
-  const cityKey = city as City;
+  console.info("[booking] forward to Alteg portal", {
+    ...booking,
+    manageLink: ALTEG_BOOKING_URL,
+  });
 
   const whatsappPreview = [
     `${contentByLocale[localeKey]?.hero.eyebrow ?? "Perron Rigot"} · ${
       cityCopy[cityKey]?.label[localeKey] ?? city
     }`,
-    `${service.name[locale] ?? service.name.en} — ${formatPrice(
-      service.price[city] || service.price.astana,
-      locale,
+    `${service.name[localeKey] ?? service.name.en} — ${formatPrice(
+      price,
+      localeKey,
     )}`,
     `${date} • ${time}`,
     name,
@@ -90,9 +85,7 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     ok: true,
-    manageLink,
-    otp,
-    manageToken,
+    manageLink: ALTEG_BOOKING_URL,
     whatsappPreview,
   });
 }

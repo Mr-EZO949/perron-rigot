@@ -244,7 +244,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       supporting: [
         "Astana & Pavlodar menus with live pricing",
         "Multi-language experience: EN / RU / KZ",
-        "Magic-link management — reschedule without accounts",
+        "Booking managed via Alteg portal — no accounts needed",
       ],
     },
     services: {
@@ -277,9 +277,9 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
           micro: "1-tap CTA",
         },
         {
-          title: "Manage by magic link",
-          body: "Reschedule or cancel securely with a one-time code. No app installs.",
-          micro: "Magic link",
+          title: "Finish in Alteg",
+          body: "Confirm, reschedule, or cancel in our Alteg booking portal — no extra logins.",
+          micro: "Alteg portal",
         },
       ],
       cta: "Start booking",
@@ -287,7 +287,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
     booking: {
       title: "Book an appointment",
       subtitle:
-        "Select your studio, pick a service, then lock in a time. A confirmation and manage-link arrive in WhatsApp.",
+        "Select your studio, pick a service, then lock in a time. We'll send you to our Alteg portal and confirm in WhatsApp.",
       micro: "All fields are required except notes. We reply quickly inside working hours.",
       form: {
         city: "Select city",
@@ -303,12 +303,12 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       },
       success: {
         title: "We reserved your spot",
-        body: "You will receive a WhatsApp confirmation with a secure link to manage, reschedule, or cancel.",
+        body: "You'll finalize in the Alteg portal and get a WhatsApp confirmation.",
       },
       management: {
         title: "Already booked?",
-        body: "Enter the magic link we sent via WhatsApp to adjust time, change city, or cancel with one tap.",
-        cta: "Open manage link",
+        body: "Open the Alteg booking portal link we send to adjust or cancel.",
+        cta: "Open booking portal",
       },
     },
     faq: {
@@ -378,7 +378,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       supporting: [
         "Меню и цены для Астаны и Павлодара",
         "Сайт на EN / RU / KZ",
-        "Управление записью по безопасной ссылке",
+        "Запись и управление через портал Alteg",
       ],
     },
     services: {
@@ -411,9 +411,9 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
           micro: "1 клик",
         },
         {
-          title: "Управление по ссылке",
-          body: "Перенос или отмена через защищённую ссылку и код, без аккаунтов.",
-          micro: "Magic link",
+          title: "Через портал Alteg",
+          body: "Подтверждение, перенос и отмена в портале Alteg, без регистрации.",
+          micro: "Alteg",
         },
       ],
       cta: "Начать запись",
@@ -421,7 +421,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
     booking: {
       title: "Запись онлайн",
       subtitle:
-        "Выберите студию, услугу и время. Подтверждение и ссылка для управления придут в WhatsApp.",
+        "Выберите студию, услугу и время. Далее перейдите в портал Alteg, подтверждение придёт в WhatsApp.",
       micro: "Обязательны все поля, кроме заметок. Отвечаем в рабочее время.",
       form: {
         city: "Город",
@@ -437,12 +437,12 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       },
       success: {
         title: "Мы удержали слот",
-        body: "Вы получите подтверждение в WhatsApp и безопасную ссылку для переноса или отмены.",
+        body: "Подтверждение придёт в WhatsApp, управлять можно через портал Alteg.",
       },
       management: {
         title: "Уже есть запись?",
-        body: "Откройте ссылку из WhatsApp, чтобы перенести время, сменить город или отменить в один клик.",
-        cta: "Открыть ссылку",
+        body: "Откройте портал Alteg, чтобы перенести время или отменить запись.",
+        cta: "Открыть портал Alteg",
       },
     },
     faq: {
@@ -512,7 +512,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       supporting: [
         "Астана және Павлодар бағалары бірден",
         "EN / RU / KZ тілдерінде",
-        "Қауіпсіз сілтеме арқылы өзгерту",
+        "Alteg порталы арқылы жазылу және басқару",
       ],
     },
     services: {
@@ -545,9 +545,9 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
           micro: "1 басу",
         },
         {
-          title: "Сілтеме арқылы басқару",
-          body: "Қорғалған сілтеме және код арқылы уақытты өзгерту немесе болдырмау.",
-          micro: "Magic link",
+          title: "Alteg порталы",
+          body: "Растау, өзгерту немесе болдырмау Alteg порталында, аккаунтсыз.",
+          micro: "Alteg",
         },
       ],
       cta: "Жазылуды бастау",
@@ -555,7 +555,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
     booking: {
       title: "Онлайн жазылу",
       subtitle:
-        "Студияны, қызметті және уақытты таңдаңыз. Растау мен басқару сілтемесі WhatsApp-та келеді.",
+        "Студияны, қызметті және уақытты таңдаңыз. Содан кейін Alteg порталына өтесіз, растау WhatsApp-та келеді.",
       micro: "Ескертпеден басқа барлық өрістер міндетті. Жұмыс уақытында тез жауап береміз.",
       form: {
         city: "Қала",
@@ -571,12 +571,12 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       },
       success: {
         title: "Сізге слот сақталды",
-        body: "WhatsApp-та растау және уақытты басқаруға арналған қауіпсіз сілтеме келеді.",
+        body: "Растау WhatsApp-та келеді, басқару Alteg порталы арқылы жүргізіледі.",
       },
       management: {
         title: "Бронь бар ма?",
-        body: "WhatsApp-та жіберілген сілтемені ашып, уақытты өзгертіңіз немесе болдырмаңыз.",
-        cta: "Сілтемені ашу",
+        body: "Alteg порталын ашып, уақытты өзгертіңіз немесе болдырмаңыз.",
+        cta: "Alteg порталын ашу",
       },
     },
     faq: {

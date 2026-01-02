@@ -2,17 +2,13 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
-import {
-  useExperience,
-  useLanguageOptions,
-} from "@/components/providers/ExperienceProvider";
+import { useExperience } from "@/components/providers/ExperienceProvider";
+import { ALTEG_BOOKING_URL } from "@/lib/config";
 
 export function HeroSection() {
-  const { copy, buildWhatsAppLink, locale, setLocale } = useExperience();
-  const languageOptions = useLanguageOptions();
+  const { copy } = useExperience();
   const heroPrimary = "/wax_closeup3.png";
   const heroPrimaryMobile = "/wax_mobile.png";
-  const whatsappMessage = "Hello! I want to book a session.";
 
   return (
     <section className="section-shell relative overflow-hidden pb-12 pt-12 sm:pb-16 sm:pt-20 lg:pt-32">
@@ -64,7 +60,7 @@ export function HeroSection() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.99 }}
             className="group inline-flex items-center gap-2 rounded-full border border-rose/30 bg-gradient-to-b from-[#fff5f8] to-[#f6dbe6] px-7 py-3 text-[12px] font-semibold text-[rgba(29,15,24,0.92)] shadow-[0_8px_22px_rgba(0,0,0,0.12)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_26px_rgba(0,0,0,0.16)] sm:px-10 sm:py-[15px] sm:text-sm"
-            href={buildWhatsAppLink(whatsappMessage)}
+            href={ALTEG_BOOKING_URL}
             target="_blank"
             rel="noreferrer"
           >

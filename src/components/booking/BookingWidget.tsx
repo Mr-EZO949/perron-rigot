@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useExperience } from "@/components/providers/ExperienceProvider";
 import type { City } from "@/lib/i18n";
+import { ALTEG_BOOKING_URL, HAS_ALTEG_LINK } from "@/lib/config";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -48,7 +49,6 @@ export function BookingWidget() {
   const [status, setStatus] = useState<Status>("idle");
   const [feedback, setFeedback] = useState<string | null>(null);
   const [manageLink, setManageLink] = useState<string | null>(null);
-  const [otpCode, setOtpCode] = useState<string | null>(null);
 
   useEffect(() => {
     const first = availableServices[0];
@@ -58,44 +58,27 @@ export function BookingWidget() {
   const selectedService = availableServices.find((s) => s.id === serviceId);
   const today = new Date().toISOString().split("T")[0];
 
-  const handleSubmit = async (event: FormEvent) => {
+  const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     if (!selectedService || !date || !time || !name || !phone) {
       setFeedback("Please complete all required fields.");
       return;
     }
 
+    if (!HAS_ALTEG_LINK) {
+      setStatus("error");
+      setFeedback(
+        "Booking link is not configured. Add NEXT_PUBLIC_ALTEG_BOOKING_URL.",
+      );
+      return;
+    }
+
     setStatus("submitting");
     setFeedback(null);
-
-    try {
-      const res = await fetch("/api/bookings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          city,
-          serviceId,
-          date,
-          time,
-          specialist,
-          name,
-          phone,
-          note,
-          locale,
-        }),
-      });
-
-      if (!res.ok) {
-        throw new Error("Network error");
-      }
-      const payload = await res.json();
-      setManageLink(payload.manageLink);
-      setOtpCode(payload.otp);
-      setStatus("success");
-    } catch (error) {
-      console.error(error);
-      setStatus("error");
-      setFeedback("Could not send booking. Try WhatsApp instead.");
+    setManageLink(ALTEG_BOOKING_URL);
+    setStatus("success");
+    if (typeof window !== "undefined") {
+      window.open(ALTEG_BOOKING_URL, "_blank");
     }
   };
 
@@ -291,7 +274,7 @@ export function BookingWidget() {
               {manageLink && (
                 <div className="mt-3 space-y-2 text-xs text-cream/75">
                   <p>
-                    Manage link:{" "}
+                    Finish booking in Alteg:{" "}
                     <a
                       href={manageLink}
                       className="underline"
@@ -299,20 +282,17 @@ export function BookingWidget() {
                       rel="noreferrer"
                     >
                       {manageLink}
-                    </a>{" "}
-                    {otpCode && `(OTP ${otpCode})`}
+                    </a>
                   </p>
                   <a
                     href={buildWhatsAppLink(
-                      `Booking confirmed for ${name} · ${selectedService?.name[locale]} on ${date} at ${time}. Manage: ${manageLink}${
-                        otpCode ? ` (OTP ${otpCode})` : ""
-                      }`,
+                      `Booking request for ${name} · ${selectedService?.name[locale]} on ${date} at ${time}. Finish in Alteg: ${manageLink}`,
                     )}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-cream px-3 py-2 font-semibold text-ink shadow-sm shadow-rose/30"
                   >
-                    Send confirmation to WhatsApp
+                    Send details to WhatsApp
                   </a>
                 </div>
               )}
