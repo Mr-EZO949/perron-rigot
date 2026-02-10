@@ -1,10 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Sparkles, Droplets, Feather, Smile } from "lucide-react";
 import { useExperience } from "@/components/providers/ExperienceProvider";
+
+type City = "astana" | "pavlodar";
+
+type PriceMap = {
+  astana: number;
+  pavlodar: number;
+};
+
+type ServiceItem = {
+  name: string;
+  price: PriceMap;
+};
 
 type Category = {
   key: string;
@@ -12,112 +24,195 @@ type Category = {
   description: string;
   image: string;
   background: string;
-  pricing: { name: string; price: string }[];
+  services: ServiceItem[];
   icon: React.ElementType;
 };
 
 export function ServicesSection() {
   const { locale } = useExperience();
 
+  const [activeKey, setActiveKey] = useState("legs");
+  const [selectedCity, setSelectedCity] = useState<City>("astana");
+
+  useEffect(() => {
+    const storedCity = localStorage.getItem("pr_city");
+    if (storedCity === "astana" || storedCity === "pavlodar") {
+      setSelectedCity(storedCity);
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem("pr_city", selectedCity);
+  }, [selectedCity]);
+
   const eyebrow =
     locale === "ru" ? "Каталог услуг" : locale === "kz" ? "Қызметтер каталогы" : "Curated Service Catalog";
   const heading =
     locale === "ru"
-      ? "Откройте восковые услуги, созданные для вашей кожи."
+      ? "Откройте премиальные уходы для гладкой, сияющей кожи."
       : locale === "kz"
-        ? "Теріңізге арналған балауыз қызметтерін таңдаңыз."
-        : "Explore the waxing styles tailored to your skin.";
+        ? "Тегіс, жарқыраған теріге арналған премиум күтімді таңдаңыз."
+        : "Explore premium hair-removal rituals tailored to your skin.";
   const subheading =
     locale === "ru"
-      ? "Технику, услуги и цены — всё в одном изящном разделе."
+      ? "Выберите зону и город — цены обновятся мгновенно."
       : locale === "kz"
-        ? "Техника, қызмет түрлері және бағалар — барлығы бір бөлімде."
-        : "Choose a waxing focus to explore technique, curated menu, and clear pricing — in one elegant view.";
+        ? "Аймақты және қаланы таңдаңыз — бағалар бірден жаңарады."
+        : "Choose a body area and city to reveal refined pricing in one elegant view.";
+
+  const cityLabel = (city: City) => {
+    if (locale === "ru") return city === "astana" ? "Астана" : "Павлодар";
+    if (locale === "kz") return city === "astana" ? "Астана" : "Павлодар";
+    return city === "astana" ? "Astana" : "Pavlodar";
+  };
+
+  const catalogLabel =
+    locale === "ru"
+      ? "Премиальный воск"
+      : locale === "kz"
+        ? "Премиум балауыз"
+        : "Luxury Waxing";
+
+  const comboLabel =
+    locale === "ru"
+      ? "СИГНАТУРНЫЙ КОМБО"
+      : locale === "kz"
+        ? "СИГНАТУРЛЫ КОМБО"
+        : "SIGNATURE COMBO";
+
+  const signatureCombo = useMemo(
+    () => ({
+      name:
+        locale === "ru"
+          ? "Идеальный силуэт"
+          : locale === "kz"
+            ? "Мінсіз силуэт"
+            : "Perfect Silhouette",
+      includes:
+        locale === "ru"
+          ? "Бикини · подмышки · ноги до колен"
+          : locale === "kz"
+            ? "Бикини · қолтық · тізеге дейінгі аяқ"
+            : "Bikini · underarms · legs to the knee",
+      price: {
+        astana: 10000,
+        pavlodar: 10000,
+      },
+      originalPrice: {
+        astana: 14000,
+        pavlodar: 14000,
+      },
+    }),
+    [locale],
+  );
+
+  const descriptionText =
+    locale === "ru"
+      ? "Деликатная техника и точная работа для шелковистой гладкости и ровного сияния."
+      : locale === "kz"
+        ? "Жібектей тегістік пен таза жарқырау үшін нәзік техника және дәл жұмыс."
+        : "Gentle, precise techniques designed for a satin finish and even, luminous skin.";
 
   const categories: Category[] = useMemo(
     () => [
       {
         key: "legs",
-        title: locale === "ru" ? "Ноги" : locale === "kz" ? "Аяқ" : "Leg Waxing",
-        description:
-          locale === "ru"
-            ? "Длинные, мягкие движения французским Cirépil дают сатиновую гладкость без липкости."
-            : locale === "kz"
-              ? "Cirépil балауызымен ұзын, тегіс қозғалыстар — жібектей тегіс әрі таза нәтиже."
-              : "Long, even strokes with French Cirépil wax leave a satin finish and smooth glow without residue.",
+        title: locale === "ru" ? "Ноги" : locale === "kz" ? "Аяқ" : "Legs",
+        description: descriptionText,
         image: "aaaa.png",
         background: "aaaa.png",
-        pricing: [
-          { name: locale === "ru" ? "Ноги до колена" : locale === "kz" ? "Тізеге дейін" : "Legs to the knee", price: "4,000₸" },
-          { name: locale === "ru" ? "Ноги выше колена" : locale === "kz" ? "Тізеден жоғары" : "Above the knee", price: "5,000₸" },
-          { name: locale === "ru" ? "Глубокое бикини" : locale === "kz" ? "Терең бикини" : "Deep bikini", price: "7,000₸" },
+        services: [
+          {
+            name: locale === "ru" ? "Ноги до колена" : locale === "kz" ? "Тізеге дейін" : "Legs to the knee",
+            price: { astana: 4000, pavlodar: 3500 },
+          },
+          {
+            name: locale === "ru" ? "Ноги выше колена" : locale === "kz" ? "Тізеден жоғары" : "Above the knee",
+            price: { astana: 5000, pavlodar: 4500 },
+          },
+          {
+            name: locale === "ru" ? "Глубокое бикини" : locale === "kz" ? "Терең бикини" : "Deep bikini",
+            price: { astana: 7000, pavlodar: 6500 },
+          },
         ],
         icon: Sparkles,
       },
       {
         key: "arms",
-        title:
-          locale === "ru" ? "Руки и подмышки" : locale === "kz" ? "Қол және қолтық" : "Arm & Underarm",
-        description:
-          locale === "ru"
-            ? "Длинные, мягкие движения французским Cirépil дают сатиновую гладкость без липкости."
-            : locale === "kz"
-              ? "Cirépil балауызымен ұзын, тегіс қозғалыстар — жібектей тегіс әрі таза нәтиже."
-              : "Long, even strokes with French Cirépil wax leave a satin finish and smooth glow without residue.",
+        title: locale === "ru" ? "Руки и подмышки" : locale === "kz" ? "Қол және қолтық" : "Arms & Underarms",
+        description: descriptionText,
         image: "armsbg.png",
         background: "armsbg.png",
-        pricing: [
-          { name: locale === "ru" ? "Руки до локтя" : locale === "kz" ? "Шынтаққа дейін" : "Arms to elbow", price: "4,000₸" },
-          { name: locale === "ru" ? "Руки полностью" : locale === "kz" ? "Қол толық" : "Full arms", price: "7,000₸" },
-          { name: locale === "ru" ? "Подмышки" : locale === "kz" ? "Қолтық" : "Underarms", price: "2,000₸" },
+        services: [
+          {
+            name: locale === "ru" ? "Руки до локтя" : locale === "kz" ? "Шынтаққа дейін" : "Arms to elbow",
+            price: { astana: 4000, pavlodar: 3500 },
+          },
+          {
+            name: locale === "ru" ? "Руки полностью" : locale === "kz" ? "Қол толық" : "Full arms",
+            price: { astana: 7000, pavlodar: 6500 },
+          },
+          {
+            name: locale === "ru" ? "Подмышки" : locale === "kz" ? "Қолтық" : "Underarms",
+            price: { astana: 2000, pavlodar: 1800 },
+          },
         ],
         icon: Droplets,
       },
       {
         key: "body",
-        title: locale === "ru" ? "Тело" : locale === "kz" ? "Дене" : "Body Waxing",
-        description:
-          locale === "ru"
-            ? "Длинные, мягкие движения французским Cirépil дают сатиновую гладкость без липкости."
-            : locale === "kz"
-              ? "Cirépil балауызымен ұзын, тегіс қозғалыстар — жібектей тегіс әрі таза нәтиже."
-              : "Long, even strokes with French Cirépil wax leave a satin finish and smooth glow without residue.",
+        title: locale === "ru" ? "Тело" : locale === "kz" ? "Дене" : "Body",
+        description: descriptionText,
         image: "bodybg.png",
         background: "bodybg.png",
-        pricing: [
-          { name: locale === "ru" ? "Живот" : locale === "kz" ? "Іш" : "Stomach", price: "5,000₸" },
-          { name: locale === "ru" ? "Спина" : locale === "kz" ? "Арқа" : "Back", price: "6,000₸" },
-          { name: locale === "ru" ? "Поясница" : locale === "kz" ? "Бел" : "Lower back", price: "3,000₸" },
+        services: [
+          {
+            name: locale === "ru" ? "Живот" : locale === "kz" ? "Іш" : "Stomach",
+            price: { astana: 5000, pavlodar: 4500 },
+          },
+          {
+            name: locale === "ru" ? "Спина" : locale === "kz" ? "Арқа" : "Back",
+            price: { astana: 6000, pavlodar: 5500 },
+          },
+          {
+            name: locale === "ru" ? "Поясница" : locale === "kz" ? "Бел" : "Lower back",
+            price: { astana: 3000, pavlodar: 2700 },
+          },
         ],
         icon: Feather,
       },
       {
         key: "face",
-        title: locale === "ru" ? "Лицо" : locale === "kz" ? "Бет" : "Face Waxing",
-        description:
-          locale === "ru"
-            ? "Длинные, мягкие движения французским Cirépil дают сатиновую гладкость без липкости."
-            : locale === "kz"
-              ? "Cirépil балауызымен ұзын, тегіс қозғалыстар — жібектей тегіс әрі таза нәтиже."
-              : "Long, even strokes with French Cirépil wax leave a satin finish and smooth glow without residue.",
+        title: locale === "ru" ? "Лицо" : locale === "kz" ? "Бет" : "Face",
+        description: descriptionText,
         image: "aaaa.png",
         background: "aaaa.png",
-        pricing: [
-          { name: locale === "ru" ? "Верхняя губа" : locale === "kz" ? "Жоғарғы ерін" : "Upper lip", price: "1,000₸" },
-          { name: locale === "ru" ? "Подбородок" : locale === "kz" ? "Иек" : "Chin", price: "2,000₸" },
-          { name: locale === "ru" ? "Нос" : locale === "kz" ? "Мұрын" : "Nose", price: "2,000₸" },
+        services: [
+          {
+            name: locale === "ru" ? "Верхняя губа" : locale === "kz" ? "Жоғарғы ерін" : "Upper lip",
+            price: { astana: 1000, pavlodar: 900 },
+          },
+          {
+            name: locale === "ru" ? "Подбородок" : locale === "kz" ? "Иек" : "Chin",
+            price: { astana: 2000, pavlodar: 1800 },
+          },
+          {
+            name: locale === "ru" ? "Нос" : locale === "kz" ? "Мұрын" : "Nose",
+            price: { astana: 2000, pavlodar: 1800 },
+          },
         ],
         icon: Smile,
       },
     ],
-    [locale],
+    [descriptionText, locale],
   );
 
-  const [activeKey, setActiveKey] = useState("legs");
   const activeCategory = categories.find((cat) => cat.key === activeKey) ?? categories[0];
   const backgroundSrc = activeCategory.background.startsWith("/")
     ? activeCategory.background
     : `/${activeCategory.background}`;
+  const activeServices = activeCategory.services;
+  const formatPrice = (value: number) => `${value.toLocaleString("ru-RU")}₸`;
 
   return (
     <section
@@ -194,33 +289,136 @@ export function ServicesSection() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="w-full max-w-[1100px] overflow-hidden rounded-[20px] bg-white/94 px-5 py-8 shadow-[0_20px_60px_rgba(0,0,0,0.1)] ring-1 ring-white/15 backdrop-blur-sm sm:px-10 sm:py-16"
+            className="w-full max-w-[1100px] overflow-hidden rounded-[24px] bg-white/94 px-6 py-10 shadow-[0_20px_60px_rgba(0,0,0,0.1)] ring-1 ring-white/15 backdrop-blur-sm sm:px-12 sm:py-16"
           >
-            <div className="mb-6 flex items-center justify-center gap-3 text-[15px] font-semibold uppercase tracking-[0.22em] text-[rgba(29,15,24,0.7)] sm:mb-8 sm:gap-4 sm:text-[16px] sm:tracking-[0.28em]">
-              <span className="h-px w-12 bg-[rgba(233,155,184,0.45)] sm:w-16" aria-hidden />
-              <span>Luxury Waxing</span>
-              <span className="h-px w-12 bg-[rgba(233,155,184,0.45)] sm:w-16" aria-hidden />
+            <div className="mb-6 flex flex-col items-center gap-3 sm:mb-8">
+              <div className="flex items-center justify-center gap-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-[rgba(29,15,24,0.7)] sm:gap-4 sm:text-[15px] sm:tracking-[0.28em]">
+                <span className="h-px w-10 bg-[rgba(233,155,184,0.45)] sm:w-14" aria-hidden />
+                <span className="whitespace-nowrap">{catalogLabel}</span>
+                <span className="h-px w-10 bg-[rgba(233,155,184,0.45)] sm:w-14" aria-hidden />
+              </div>
+              <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-[rgba(29,15,24,0.55)] sm:text-[12px]">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCity("astana")}
+                  aria-pressed={selectedCity === "astana"}
+                  className={`relative pb-1 transition-colors ${
+                    selectedCity === "astana"
+                      ? "text-[rgba(29,15,24,0.9)]"
+                      : "text-[rgba(29,15,24,0.4)] hover:text-[rgba(29,15,24,0.7)]"
+                  }`}
+                >
+                  {cityLabel("astana")}
+                  <span
+                    className={`absolute -bottom-0.5 left-0 right-0 h-px origin-left bg-[rgba(58,44,41,0.65)] transition-transform duration-300 ${
+                      selectedCity === "astana" ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </button>
+                <span className="text-[rgba(29,15,24,0.35)]">·</span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCity("pavlodar")}
+                  aria-pressed={selectedCity === "pavlodar"}
+                  className={`relative pb-1 transition-colors ${
+                    selectedCity === "pavlodar"
+                      ? "text-[rgba(29,15,24,0.9)]"
+                      : "text-[rgba(29,15,24,0.4)] hover:text-[rgba(29,15,24,0.7)]"
+                  }`}
+                >
+                  {cityLabel("pavlodar")}
+                  <span
+                    className={`absolute -bottom-0.5 left-0 right-0 h-px origin-left bg-[rgba(58,44,41,0.65)] transition-transform duration-300 ${
+                      selectedCity === "pavlodar" ? "scale-x-100" : "scale-x-0"
+                    }`}
+                  />
+                </button>
+              </div>
             </div>
             <p className="mx-auto max-w-3xl text-center text-[14px] leading-[1.85] text-[rgba(29,15,24,0.78)] sm:text-[18px] sm:leading-[2.0]">
               {activeCategory.description}
             </p>
-            <div className="mt-10 flex flex-col gap-5 sm:mt-12 sm:gap-8">
-              {activeCategory.pricing.map((item, idx) => (
+            <div className="mt-10 sm:mt-12">
+              <AnimatePresence mode="wait">
                 <motion.div
-                  key={item.name}
+                  key={activeCategory.key}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, ease: "easeOut", delay: 0.08 * idx }}
-                  className="flex flex-row items-baseline justify-between gap-2 border-t border-dashed border-[rgba(233,155,184,0.38)] pt-4 first:border-t-0 first:pt-0 sm:gap-4 sm:pt-6"
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
+                  className="flex flex-col gap-5 sm:gap-7"
                 >
-                  <span className="font-display text-[15px] text-[rgba(29,15,24,0.92)] sm:text-[21px]">
-                    {item.name}
-                  </span>
-                  <span className="text-[12px] font-semibold text-[rgba(29,15,24,0.85)] sm:text-[18px]">
-                    {item.price}
-                  </span>
+                  {activeServices.map((item, idx) => (
+                    <motion.div
+                      key={item.name}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, ease: "easeOut", delay: 0.06 * idx }}
+                      className="flex flex-col gap-4"
+                    >
+                      {idx > 0 && (
+                        <div className="h-px w-full bg-gradient-to-r from-transparent via-[rgba(233,155,184,0.4)] to-transparent" />
+                      )}
+                      <div className="flex flex-row items-baseline justify-between gap-4">
+                        <span className="font-display text-[15px] text-[rgba(29,15,24,0.92)] sm:text-[21px]">
+                          {item.name}
+                        </span>
+                        <div className="min-w-[90px] text-right text-[12px] font-semibold text-[rgba(29,15,24,0.85)] sm:min-w-[110px] sm:text-[18px] tabular-nums">
+                          <AnimatePresence mode="wait">
+                            <motion.span
+                              key={`${selectedCity}-${item.name}`}
+                              initial={{ opacity: 0, y: 6 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: -6 }}
+                              transition={{ duration: 0.25, ease: "easeOut" }}
+                              className="block"
+                            >
+                              {formatPrice(item.price[selectedCity])}
+                            </motion.span>
+                          </AnimatePresence>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
                 </motion.div>
-              ))}
+              </AnimatePresence>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            viewport={{ once: true, amount: 0.4 }}
+            className="w-full max-w-[1100px] rounded-[24px] bg-[#fffaf8] px-6 py-6 shadow-[0_20px_55px_rgba(0,0,0,0.08)] ring-1 ring-[rgba(233,155,184,0.2)] sm:px-10 sm:py-8"
+          >
+            <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.36em] text-[rgba(29,15,24,0.55)] sm:text-[12px]">
+              {comboLabel}
+            </div>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h3 className="font-display text-[20px] text-[#3A2C29] sm:text-[26px]">{signatureCombo.name}</h3>
+                <p className="mt-2 text-[13px] uppercase tracking-[0.2em] text-[rgba(29,15,24,0.6)] sm:text-[14px]">
+                  {signatureCombo.includes}
+                </p>
+              </div>
+              <div className="text-right">
+              <div className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[rgba(29,15,24,0.45)] line-through decoration-[rgba(29,15,24,0.35)] sm:text-[13px]">
+                {formatPrice(signatureCombo.originalPrice[selectedCity])}
+              </div>
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={`${selectedCity}-combo`}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.25, ease: "easeOut" }}
+                    className="mt-1 block text-[18px] font-semibold text-[rgba(29,15,24,0.9)] sm:text-[22px] tabular-nums"
+                  >
+                    {formatPrice(signatureCombo.price[selectedCity])}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
             </div>
           </motion.div>
         </div>
