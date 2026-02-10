@@ -8,7 +8,7 @@ import {
 } from "@/components/providers/ExperienceProvider";
 
 export function Header() {
-  const { copy, buildWhatsAppLink, locale, setLocale } = useExperience();
+  const { copy, locale, setLocale } = useExperience();
   const languageOptions = useLanguageOptions();
 
   const navItems = [
@@ -93,7 +93,7 @@ export function Header() {
             </div>
           </div>
           <a
-            href={buildWhatsAppLink("Hi! I want to book a waxing visit.")}
+            href="/booking"
             className="group hidden lg:inline-flex items-center gap-1.5 rounded-full border border-rose/30 bg-white/85 px-3.5 py-2 text-xs font-semibold text-ink shadow-[0_6px_18px_rgba(0,0,0,0.12)] backdrop-blur transition hover:-translate-y-0.5 sm:px-4 sm:text-sm max-[1100px]:text-[13px]"
           >
             <MessageCircle className="h-4 w-4" />

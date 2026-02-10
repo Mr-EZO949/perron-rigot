@@ -21,7 +21,7 @@ export function BookingStepsSection() {
           </p>
         </div>
         <a
-          href="#booking"
+          href="/booking"
           className="inline-flex items-center gap-2 rounded-full bg-cream/95 px-4 py-2 text-sm font-semibold text-ink shadow-lg shadow-rose/30 transition hover:-translate-y-0.5"
         >
           {copy.steps.cta}

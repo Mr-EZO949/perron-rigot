@@ -189,9 +189,12 @@ export function FAQSection() {
           <p className="text-[14px] text-[rgba(58,44,41,0.72)] sm:text-[15px]">
             {ctaSub}
           </p>
-          <button className="mt-1 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ffe9f0] to-[#f8d9e4] px-5 py-2.5 text-[14px] font-semibold text-[#3A2C29] shadow-[0_12px_26px_rgba(0,0,0,0.08)] transition hover:-translate-y-0.5">
+          <a
+            href="/booking"
+            className="mt-1 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ffe9f0] to-[#f8d9e4] px-5 py-2.5 text-[14px] font-semibold text-[#3A2C29] shadow-[0_12px_26px_rgba(0,0,0,0.08)] transition hover:-translate-y-0.5"
+          >
             {ctaBtn}
-          </button>
+          </a>
         </div>
       </div>
     </section>
