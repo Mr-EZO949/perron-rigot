@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Noto_Serif_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ExperienceProvider } from "@/components/providers/ExperienceProvider";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 const display = Noto_Serif_Display({
   variable: "--font-display",
@@ -29,6 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${display.variable} ${sans.variable} antialiased`}>
+        <SmoothScroll />
         <ExperienceProvider>{children}</ExperienceProvider>
       </body>
     </html>

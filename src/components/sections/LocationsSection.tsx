@@ -40,7 +40,84 @@ const MAP_STYLE = [
   { featureType: "administrative", elementType: "geometry", stylers: [{ color: "#e7dbd4" }] },
 ];
 
-
+const studios: Studio[] = [
+  {
+    id: "astana",
+    city: {
+      ru: "Астана",
+      kz: "Астана",
+      en: "Astana",
+    },
+    heroAddressLine1: {
+      ru: "САРКЫРАМА 1/2",
+      kz: "САРҚЫРАМА 1/2",
+      en: "SARKYRAMA 1/2",
+    },
+    heroAddressLine2: {
+      ru: "АСТАНА",
+      kz: "АСТАНА",
+      en: "ASTANA",
+    },
+    description: {
+      ru: "Тишина. Мягкость. Безупречная точность.",
+      kz: "Жарық студия — жылдам әрі жұмсақ балауыз, таза нәтиже.",
+      en: "A light-filled urban studio for quick, gentle waxing with a polished finish.",
+    },
+    address: {
+      ru: "переулок Саркырама 1/2, Астана",
+      kz: "Сарқырама көшесі 1/2, Астана",
+      en: "Sarkyrama 1/2, Astana",
+    },
+    hours: {
+      ru: "Пн–Вс · 10:00–20:00",
+      kz: "Дс–Жс · 10:00–20:00",
+      en: "Mon–Sun · 10:00–20:00",
+    },
+    phone: "+7 777 000 0000",
+    coords: { lat: 51.1694, lng: 71.4491 },
+    mapUrl: "https://maps.google.com/maps?ll=51.1694,71.4491&z=12&output=embed&hl=ru&iwloc=near",
+    openUrl:
+      "https://www.google.com/maps?q=%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BE%D0%BA+%D0%A1%D0%B0%D1%80%D0%BA%D1%8B%D1%80%D0%B0%D0%BC%D0%B0+1/2,+%D0%90%D1%81%D1%82%D0%B0%D0%BD%D0%B0&hl=ru",
+  },
+  {
+    id: "pavlodar",
+    city: {
+      ru: "Павлодар",
+      kz: "Павлодар",
+      en: "Pavlodar",
+    },
+    heroAddressLine1: {
+      ru: "КАИРБАЕВА 72",
+      kz: "ҚАЙЫРБАЕВА 72",
+      en: "KAIRBAYEVA 72",
+    },
+    heroAddressLine2: {
+      ru: "ПАВЛОДАР",
+      kz: "ПАВЛОДАР",
+      en: "PAVLODAR",
+    },
+    description: {
+      ru: "Тишина. Мягкость. Безупречная точность.",
+      kz: "Сезімтал теріге қолайлы тыныш студия — дәл және жұмсақ балауыз.",
+      en: "A calm, sensitive-skin studio focused on precise shaping and gentle waxing.",
+    },
+    address: {
+      ru: "ул. Каирбаева 72, Павлодар",
+      kz: "Қайырбаева 72, Павлодар",
+      en: "Kairbayeva 72, Pavlodar",
+    },
+    hours: {
+      ru: "Пн–Вс · 10:00–20:00",
+      kz: "Дс–Жс · 10:00–20:00",
+      en: "Mon–Sun · 10:00–20:00",
+    },
+    phone: "+7 777 000 0000",
+    coords: { lat: 52.2873, lng: 76.9674 },
+    mapUrl: "https://maps.google.com/maps?ll=52.2873,76.9674&z=12&output=embed&hl=ru&iwloc=near",
+    openUrl:
+      "https://www.google.com/maps?q=%D1%83%D0%BB.+%D0%9A%D0%B0%D0%B8%D1%80%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0+72,+%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B4%D0%B0%D1%80&hl=ru",
+  },
+];
 
 export function LocationsSection() {
   const { locale } = useExperience();
