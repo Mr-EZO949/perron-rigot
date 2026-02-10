@@ -240,11 +240,13 @@ function OptionCard({
   onClick,
   title,
   subtitle,
+  darkSelected = false,
 }: {
   selected: boolean;
   onClick: () => void;
   title: string;
   subtitle?: string;
+  darkSelected?: boolean;
 }) {
   return (
     <button
@@ -252,13 +254,17 @@ function OptionCard({
       onClick={onClick}
       className={`w-full rounded-2xl border px-4 py-4 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 ${
         selected
-          ? "border-rose-300 bg-rose-50 shadow-[0_10px_20px_rgba(232,169,195,0.25)]"
+          ? darkSelected
+            ? "border-zinc-900 bg-zinc-900 text-white"
+            : "border-rose-300 bg-rose-50 shadow-[0_10px_20px_rgba(232,169,195,0.25)]"
           : "border-zinc-200 bg-white hover:border-rose-200"
       }`}
       aria-pressed={selected}
     >
-      <p className="font-semibold text-zinc-900">{title}</p>
-      {subtitle ? <p className="mt-1 text-sm text-zinc-600">{subtitle}</p> : null}
+      <p className={`font-semibold ${selected && darkSelected ? "text-white" : "text-zinc-900"}`}>{title}</p>
+      {subtitle ? (
+        <p className={`mt-1 text-sm ${selected && darkSelected ? "text-zinc-200" : "text-zinc-600"}`}>{subtitle}</p>
+      ) : null}
     </button>
   );
 }
@@ -503,14 +509,15 @@ export function BookingWizardMobile() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
+  const [showStepError, setShowStepError] = useState(false);
 
   const [state, dispatch] = useReducer(reducer, {
     currentStep: 0,
     direction: 1,
     selections: {
-      city,
+      city: "pavlodar",
       method: "wax",
-      categoryId: "",
+      categoryId: "signature",
       serviceIds: [],
       dateISO: "",
       time: "",
@@ -661,7 +668,11 @@ export function BookingWizardMobile() {
   };
 
   const handleContinue = () => {
-    if (!validNow) return;
+    if (!validNow) {
+      setShowStepError(true);
+      return;
+    }
+    setShowStepError(false);
     if (state.currentStep < STEPS.length - 1) {
       dispatch({ type: "NEXT" });
     }
@@ -758,22 +769,21 @@ export function BookingWizardMobile() {
                   subtitle="Select where you want to book"
                 >
                   <div className="space-y-3">
-                    <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-4">
+                    <a
+                      href={buildWhatsAppLink("Hi! I want to book in Astana.")}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label="Book Astana on WhatsApp"
+                      className="block rounded-2xl border border-zinc-200 bg-zinc-50 p-4 text-left transition hover:border-[#25D366] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
+                    >
                       <p className="font-semibold text-zinc-900">
                         {cityDetails.astana.label[locale]}
                       </p>
                       <p className="mt-1 text-sm text-zinc-600">
                         {cityDetails.astana.schedule[locale]}
                       </p>
-                      <a
-                        href={buildWhatsAppLink("Hi! I want to book in Astana.")}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-3 inline-flex rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1fb458] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
-                      >
-                        Book Astana on WhatsApp
-                      </a>
-                    </div>
+                      <p className="mt-2 text-xs text-zinc-500">Opens WhatsApp booking</p>
+                    </a>
                     <OptionCard
                       selected={currentCity === "pavlodar"}
                       onClick={() => {
@@ -782,6 +792,7 @@ export function BookingWizardMobile() {
                       }}
                       title={cityDetails.pavlodar.label[locale]}
                       subtitle={cityDetails.pavlodar.schedule[locale]}
+                      darkSelected
                     />
                   </div>
                 </StepContainer>
@@ -883,9 +894,7 @@ export function BookingWizardMobile() {
                             className={`w-full rounded-2xl border px-4 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 ${
                               isSelected
                                 ? "border-zinc-900 bg-zinc-900 text-white"
-                                : isCombo
-                                  ? "border-rose-300 bg-gradient-to-r from-rose-50 to-[#fffaf7]"
-                                  : "border-zinc-200 bg-white"
+                                : "border-zinc-200 bg-white"
                             }`}
                             aria-pressed={isSelected}
                           >
@@ -938,6 +947,11 @@ export function BookingWizardMobile() {
                       {filteredServices.length === 0 ? (
                         <p className="rounded-xl border border-dashed border-zinc-300 px-3 py-6 text-center text-sm text-zinc-500">
                           No services found.
+                        </p>
+                      ) : null}
+                      {showStepError && state.currentStep === 1 && !validNow ? (
+                        <p className="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-sm text-zinc-700">
+                          Please choose a section and at least one service.
                         </p>
                       ) : null}
                     </div>
@@ -1121,8 +1135,11 @@ export function BookingWizardMobile() {
             <button
               type="button"
               onClick={handleContinue}
-              disabled={!validNow}
-              className="w-2/3 rounded-full bg-zinc-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
+              className={`w-2/3 rounded-full px-4 py-3 text-sm font-medium text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 ${
+                validNow
+                  ? "bg-zinc-900 hover:bg-zinc-800"
+                  : "bg-zinc-600 hover:bg-zinc-700"
+              }`}
             >
               Continue
             </button>
