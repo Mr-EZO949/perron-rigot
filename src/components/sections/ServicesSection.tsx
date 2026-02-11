@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Sparkles, Droplets, Feather, Smile } from "lucide-react";
+import { Sparkles, Droplets, Feather, Smile, Shield } from "lucide-react";
 import { useExperience } from "@/components/providers/ExperienceProvider";
 
 type City = "astana" | "pavlodar";
@@ -26,6 +26,7 @@ type Category = {
   background: string;
   services: ServiceItem[];
   icon: React.ElementType;
+  iconColorClass?: string;
 };
 
 export function ServicesSection() {
@@ -203,6 +204,38 @@ export function ServicesSection() {
         ],
         icon: Smile,
       },
+      {
+        key: "male",
+        title: locale === "ru" ? "Мужские услуги" : locale === "kz" ? "Ерлерге арналған" : "Male Services",
+        description:
+          locale === "ru"
+            ? "Чистая, аккуратная мужская эпиляция с деликатной техникой и комфортным темпом."
+            : locale === "kz"
+              ? "Жұмсақ техника және жайлы қарқынмен ерлерге арналған таза, ұқыпты эпиляция."
+              : "Clean, refined male grooming with gentle technique and a comfortable pace.",
+        image: "bodybg.png",
+        background: "bodybg.png",
+        services: [
+          {
+            name: locale === "ru" ? "Спина полностью" : locale === "kz" ? "Арқа толық" : "Full back",
+            price: { astana: 9000, pavlodar: 8200 },
+          },
+          {
+            name: locale === "ru" ? "Грудь + живот" : locale === "kz" ? "Кеуде + іш" : "Chest + stomach",
+            price: { astana: 8500, pavlodar: 7700 },
+          },
+          {
+            name: locale === "ru" ? "Плечи" : locale === "kz" ? "Иық" : "Shoulders",
+            price: { astana: 5000, pavlodar: 4500 },
+          },
+          {
+            name: locale === "ru" ? "Шея и контур бороды" : locale === "kz" ? "Мойын және сақал контуры" : "Neck & beard line",
+            price: { astana: 3800, pavlodar: 3400 },
+          },
+        ],
+        icon: Shield,
+        iconColorClass: "text-sky-400",
+      },
     ],
     [descriptionText, locale],
   );
@@ -261,18 +294,23 @@ export function ServicesSection() {
               {categories.map((cat) => {
                 const isActive = cat.key === activeKey;
                 const Icon = cat.icon;
+                const isMale = cat.key === "male";
                 return (
                   <button
                     key={cat.key}
                     onClick={() => setActiveKey(cat.key)}
-                    className={`flex min-w-[170px] flex-none items-center justify-center gap-3 rounded-full px-5 py-3 text-[14px] font-semibold transition sm:min-w-[190px] sm:px-6 sm:py-3.5 ${
+                    className={`min-w-[196px] flex-none rounded-full px-5 py-3 text-[14px] font-semibold transition sm:min-w-[212px] sm:px-6 sm:py-3.5 ${
                       isActive
-                        ? "bg-gradient-to-r from-[#ffe9f0] to-[#f8d9e4] text-[rgba(29,15,24,0.95)] shadow-[0_12px_28px_rgba(0,0,0,0.12)]"
+                        ? isMale
+                          ? "bg-gradient-to-r from-[#e9f5ff] to-[#d9ecff] text-[rgba(29,15,24,0.95)] shadow-[0_12px_28px_rgba(125,173,211,0.25)]"
+                          : "bg-gradient-to-r from-[#ffe9f0] to-[#f8d9e4] text-[rgba(29,15,24,0.95)] shadow-[0_12px_28px_rgba(0,0,0,0.12)]"
                         : "bg-white text-[rgba(29,15,24,0.7)] shadow-[0_6px_16px_rgba(0,0,0,0.06)] hover:-translate-y-0.5"
                     }`}
                   >
-                    <Icon className="h-4 w-4 text-rose/70 lg:h-4.5 lg:w-4.5" />
-                    <span>{cat.title}</span>
+                    <span className="flex items-center justify-center gap-2.5">
+                      <Icon className={`h-4 w-4 lg:h-4.5 lg:w-4.5 ${cat.iconColorClass ?? "text-rose/70"}`} />
+                      <span>{cat.title}</span>
+                    </span>
                   </button>
                 );
               })}
