@@ -51,20 +51,6 @@ export function FAQSection() {
         ? "Қаншалықты жиі келу керек?"
         : "How often should I book?";
 
-  const ctaLabel =
-    locale === "ru"
-      ? "Остались вопросы?"
-      : locale === "kz"
-        ? "Сұрақтарыңыз қалды ма?"
-        : "Still wondering about something?";
-  const ctaSub =
-    locale === "ru"
-      ? "Напишите нам в WhatsApp — с удовольствием ответим лично."
-      : locale === "kz"
-        ? "WhatsApp арқылы жазыңыз — қуана жауап береміз."
-        : "Send us a message on WhatsApp — we’re happy to answer personally.";
-  const ctaBtn = locale === "ru" ? "Записаться" : locale === "kz" ? "Жазылу" : "Book your session";
-
   const groups = useMemo(
     () => [
       {
@@ -182,20 +168,6 @@ export function FAQSection() {
           ))}
         </div>
 
-        <div className="mt-4 flex flex-col items-center gap-2 text-center text-[14px] text-[rgba(58,44,41,0.75)] sm:text-[15px]">
-          <div className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[rgba(58,44,41,0.6)] sm:text-[13px]">
-            {ctaLabel}
-          </div>
-          <p className="text-[14px] text-[rgba(58,44,41,0.72)] sm:text-[15px]">
-            {ctaSub}
-          </p>
-          <a
-            href="/booking"
-            className="mt-1 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#ffe9f0] to-[#f8d9e4] px-5 py-2.5 text-[14px] font-semibold text-[#3A2C29] shadow-[0_12px_26px_rgba(0,0,0,0.08)] transition hover:-translate-y-0.5"
-          >
-            {ctaBtn}
-          </a>
-        </div>
       </div>
     </section>
   );
