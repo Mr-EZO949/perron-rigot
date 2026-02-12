@@ -11,10 +11,15 @@ export function Header() {
   const { copy, locale, setLocale } = useExperience();
   const languageOptions = useLanguageOptions();
 
+  const locationsLabel =
+    locale === "ru" ? "Локации" : locale === "kz" ? "Локациялар" : "Locations";
+  const professionalsLabel =
+    locale === "ru" ? "Мастера" : locale === "kz" ? "Мамандар" : "Professionals";
+
   const navItems = [
     { href: "#services", label: copy.nav.services },
-    { href: "#why", label: copy.nav.why },
-    { href: "#booking", label: copy.nav.booking },
+    { href: "#locations", label: locationsLabel },
+    { href: "#professionals", label: professionalsLabel },
     { href: "#faq", label: copy.nav.faq },
     { href: "#contact", label: copy.nav.contact },
   ];
