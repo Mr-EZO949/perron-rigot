@@ -12,6 +12,12 @@ import {
 import { useExperience } from "@/components/providers/ExperienceProvider";
 import type { City } from "@/lib/i18n";
 import { ALTEG_BOOKING_URL, HAS_ALTEG_LINK } from "@/lib/config";
+import {
+  formatKzPhoneInput,
+  isValidKzPhone,
+  KZ_PHONE_EXAMPLE,
+  KZ_PHONE_PATTERN,
+} from "@/lib/phone";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -68,6 +74,10 @@ export function BookingWidget() {
     event.preventDefault();
     if (!selectedService || !date || !time || !name || !phone) {
       setFeedback("Please complete all required fields.");
+      return;
+    }
+    if (!isValidKzPhone(phone)) {
+      setFeedback(`Phone must match this format: ${KZ_PHONE_EXAMPLE}`);
       return;
     }
 
@@ -222,7 +232,11 @@ export function BookingWidget() {
                 <input
                   type="tel"
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  onChange={(e) => setPhone(formatKzPhoneInput(e.target.value))}
+                  pattern={KZ_PHONE_PATTERN}
+                  placeholder={KZ_PHONE_EXAMPLE}
+                  title={`Use format ${KZ_PHONE_EXAMPLE}`}
+                  maxLength={16}
                   required
                   className="w-full bg-transparent text-cream outline-none"
                 />

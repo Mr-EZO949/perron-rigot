@@ -3,6 +3,7 @@ import { services } from "@/data/services";
 import { formatPrice, type City, type Locale } from "@/lib/i18n";
 import { cityCopy, contentByLocale } from "@/data/content";
 import { ALTEG_BOOKING_URL } from "@/lib/config";
+import { isValidKzPhone, KZ_PHONE_EXAMPLE } from "@/lib/phone";
 
 type BookingPayload = {
   city: City;
@@ -37,6 +38,12 @@ export async function POST(request: Request) {
   if (!city || !serviceId || !date || !time || !name || !phone) {
     return NextResponse.json(
       { error: "Missing required fields" },
+      { status: 400 },
+    );
+  }
+  if (!isValidKzPhone(phone)) {
+    return NextResponse.json(
+      { error: `Phone must match format ${KZ_PHONE_EXAMPLE}` },
       { status: 400 },
     );
   }

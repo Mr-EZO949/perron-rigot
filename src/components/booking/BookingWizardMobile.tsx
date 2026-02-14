@@ -9,6 +9,12 @@ import {
 } from "@/components/providers/ExperienceProvider";
 import { categoryLabels, type ServiceCategory } from "@/data/services";
 import type { City } from "@/lib/i18n";
+import {
+  formatKzPhoneInput,
+  isValidKzPhone,
+  KZ_PHONE_EXAMPLE,
+  KZ_PHONE_PATTERN,
+} from "@/lib/phone";
 
 type BookingMethod = "wax" | "laser";
 
@@ -219,7 +225,7 @@ function isStepValid(step: number, state: WizardState): boolean {
   if (step === 3) {
     return Boolean(
       s.fullName.trim() &&
-        s.phone.trim() &&
+        isValidKzPhone(s.phone) &&
         s.acceptedPolicy &&
         s.city &&
         s.serviceIds.length > 0 &&
@@ -1036,14 +1042,24 @@ export function BookingWizardMobile() {
                           dispatch({
                             type: "SET_CLIENT_FIELD",
                             field: "phone",
-                            value: event.target.value,
+                            value: formatKzPhoneInput(event.target.value),
                           })
                         }
                         className="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
                         required
                         aria-label="Phone"
                         inputMode="tel"
+                        pattern={KZ_PHONE_PATTERN}
+                        placeholder={KZ_PHONE_EXAMPLE}
+                        title={`Use format ${KZ_PHONE_EXAMPLE}`}
+                        maxLength={16}
                       />
+                      {state.selections.phone &&
+                      !isValidKzPhone(state.selections.phone) ? (
+                        <p className="mt-1 text-xs text-rose-600">
+                          Use format {KZ_PHONE_EXAMPLE}
+                        </p>
+                      ) : null}
                     </label>
 
                     <label className="block text-sm text-zinc-700">
