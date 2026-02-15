@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Sparkles, Droplets, Feather, Smile, Shield } from "lucide-react";
+import { Droplets, Smile, Shield } from "lucide-react";
 import { useExperience } from "@/components/providers/ExperienceProvider";
 
 type City = "astana" | "pavlodar";
@@ -27,7 +27,46 @@ type Category = {
   services: ServiceItem[];
   icon: React.ElementType;
   iconColorClass?: string;
+  iconSizeClass?: string;
 };
+
+function FemaleHipsIcon({ className }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-block shrink-0 bg-current ${className ?? ""}`}
+      style={{
+        WebkitMaskImage: "url(/female-hips-and-waist.svg)",
+        maskImage: "url(/female-hips-and-waist.svg)",
+        WebkitMaskRepeat: "no-repeat",
+        maskRepeat: "no-repeat",
+        WebkitMaskPosition: "center",
+        maskPosition: "center",
+        WebkitMaskSize: "132%",
+        maskSize: "132%",
+      }}
+    />
+  );
+}
+
+function LegsIcon({ className }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-block shrink-0 bg-current ${className ?? ""}`}
+      style={{
+        WebkitMaskImage: "url(/legs.svg)",
+        maskImage: "url(/legs.svg)",
+        WebkitMaskRepeat: "no-repeat",
+        maskRepeat: "no-repeat",
+        WebkitMaskPosition: "center",
+        maskPosition: "center",
+        WebkitMaskSize: "132%",
+        maskSize: "132%",
+      }}
+    />
+  );
+}
 
 export function ServicesSection() {
   const { locale } = useExperience();
@@ -136,7 +175,9 @@ export function ServicesSection() {
             price: { astana: 7000, pavlodar: 6500 },
           },
         ],
-        icon: Sparkles,
+        icon: LegsIcon,
+        iconColorClass: "text-rose",
+        iconSizeClass: "h-[22px] w-[22px] lg:h-[24px] lg:w-[24px]",
       },
       {
         key: "arms",
@@ -180,7 +221,9 @@ export function ServicesSection() {
             price: { astana: 3000, pavlodar: 2700 },
           },
         ],
-        icon: Feather,
+        icon: FemaleHipsIcon,
+        iconColorClass: "text-rose",
+        iconSizeClass: "h-[20px] w-[20px] lg:h-[22px] lg:w-[22px]",
       },
       {
         key: "face",
@@ -308,7 +351,9 @@ export function ServicesSection() {
                     }`}
                   >
                     <span className="flex items-center justify-center gap-2.5">
-                      <Icon className={`h-4 w-4 lg:h-4.5 lg:w-4.5 ${cat.iconColorClass ?? "text-rose/70"}`} />
+                      <Icon
+                        className={`${cat.iconSizeClass ?? "h-4 w-4 lg:h-4.5 lg:w-4.5"} ${cat.iconColorClass ?? "text-rose/70"}`}
+                      />
                       <span>{cat.title}</span>
                     </span>
                   </button>

@@ -3,7 +3,24 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useInView } from "framer-motion";
 import { useExperience } from "@/components/providers/ExperienceProvider";
-import { Cloud, Droplets, Sparkles } from "lucide-react";
+
+const advantageIcons = [
+  {
+    iconSrc: "/icon-cirepil-formulas.svg",
+    iconAlt: "Cirépil formulas",
+    iconNudgeClassName: "",
+  },
+  {
+    iconSrc: "/icon-trained-specialists.svg",
+    iconAlt: "Trained specialists",
+    iconNudgeClassName: "",
+  },
+  {
+    iconSrc: "/icon-smart-care.svg",
+    iconAlt: "Smart care",
+    iconNudgeClassName: "translate-y-[0.5px]",
+  },
+] as const;
 
 export function WhyClientsSection() {
   const { copy } = useExperience();
@@ -20,7 +37,6 @@ export function WhyClientsSection() {
   }, []);
 
   const features = copy.why.pillars.slice(0, 3);
-  const icons = [Sparkles, Droplets, Cloud];
 
   return (
     <section ref={sectionRef} className="section-shell relative overflow-hidden bg-[#f9f5f3]">
@@ -42,7 +58,7 @@ export function WhyClientsSection() {
 
         <div className="grid gap-6 text-center sm:gap-8 md:grid-cols-3 md:gap-9 md:text-center lg:gap-12">
           {features.map((item, idx) => {
-            const Icon = icons[idx % icons.length];
+            const { iconSrc, iconAlt, iconNudgeClassName } = advantageIcons[idx % advantageIcons.length];
             const shouldAnimate = isDesktop && !prefersReducedMotion;
             return (
               <motion.div
@@ -65,7 +81,21 @@ export function WhyClientsSection() {
               >
                 <div className="flex flex-col items-center gap-1">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[rgba(233,155,184,0.12)]">
-                    <Icon className="h-8 w-8 text-[rgba(233,155,184,0.92)] sm:h-8 sm:w-8 md:h-7 md:w-7" />
+                    <span
+                      role="img"
+                      aria-label={iconAlt}
+                      className={`block h-[22px] w-[22px] bg-[rgba(233,155,184,0.92)] ${iconNudgeClassName}`}
+                      style={{
+                        WebkitMaskImage: `url(${iconSrc})`,
+                        maskImage: `url(${iconSrc})`,
+                        WebkitMaskRepeat: "no-repeat",
+                        maskRepeat: "no-repeat",
+                        WebkitMaskPosition: "center",
+                        maskPosition: "center",
+                        WebkitMaskSize: "contain",
+                        maskSize: "contain",
+                      }}
+                    />
                   </span>
                   <h3 className="font-display text-[18px] font-semibold text-[rgba(29,15,24,0.9)] sm:text-[20px] lg:text-[21px]">
                     {item.title}

@@ -9,7 +9,7 @@ export function FooterSection() {
   const details = cityDetails.pavlodar;
 
   return (
-    <footer id="contact" className="mt-16 border-t border-[rgba(29,15,24,0.1)] bg-[#fffdfa]">
+    <footer id="contact" className="border-t border-[rgba(29,15,24,0.1)] bg-[#fffdfa]">
       <div className="section-shell py-16 sm:py-20 lg:py-24">
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
           <div>
@@ -57,4 +57,3 @@ export function FooterSection() {
     </footer>
   );
 }
-
