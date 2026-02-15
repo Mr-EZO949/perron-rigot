@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import {
   useExperience,
   useLanguageOptions,
@@ -10,6 +11,58 @@ import {
 export function Header() {
   const { copy, locale, setLocale } = useExperience();
   const languageOptions = useLanguageOptions();
+  const [isVisible, setIsVisible] = useState(true);
+  const lastYRef = useRef(0);
+  const lastTouchYRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    lastYRef.current = window.scrollY;
+
+    const updateByDirection = (delta: number) => {
+      const currentY = window.scrollY;
+      if (currentY <= 24) {
+        setIsVisible(true);
+        return;
+      }
+      if (delta > 1) setIsVisible(false);
+      if (delta < -1) setIsVisible(true);
+    };
+
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      const delta = currentY - lastYRef.current;
+      updateByDirection(delta);
+      lastYRef.current = currentY;
+    };
+
+    const onWheel = (event: WheelEvent) => {
+      updateByDirection(event.deltaY);
+    };
+
+    const onTouchStart = (event: TouchEvent) => {
+      lastTouchYRef.current = event.touches[0]?.clientY ?? null;
+    };
+
+    const onTouchMove = (event: TouchEvent) => {
+      const currentTouchY = event.touches[0]?.clientY;
+      if (currentTouchY == null || lastTouchYRef.current == null) return;
+      const delta = lastTouchYRef.current - currentTouchY;
+      updateByDirection(delta);
+      lastTouchYRef.current = currentTouchY;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+    };
+  }, []);
 
   const locationsLabel =
     locale === "ru" ? "Локации" : locale === "kz" ? "Локациялар" : "Locations";
@@ -25,7 +78,11 @@ export function Header() {
   ];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[1000] border-b border-white/50 bg-white/96 shadow-[0_10px_30px_rgba(0,0,0,0.1)] backdrop-blur-md">
+    <header
+      className={`fixed inset-x-0 top-0 z-[1000] border-b border-white/50 bg-white/96 shadow-[0_10px_30px_rgba(0,0,0,0.1)] backdrop-blur-md transition-transform duration-300 ${
+        isVisible ? "translate-y-0" : "-translate-y-full"
+      }`}
+    >
       <div className="section-shell mx-auto flex items-center justify-between gap-3 py-2 sm:py-3">
         <div className="flex items-center gap-3">
           <div className="relative h-8 w-8 overflow-hidden rounded-full border border-ink/10 bg-white/90 shadow-inner sm:h-9 sm:w-9">

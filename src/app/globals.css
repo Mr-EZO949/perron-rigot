@@ -55,7 +55,6 @@ body::after {
 }
 
 main,
-header,
 section,
 footer {
   position: relative;
