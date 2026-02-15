@@ -157,7 +157,7 @@ export const cityCopy: Record<
 
 const baseWhy: SiteCopy["why"] = {
   title: "Why clients choose us",
-  subtitle: "French technique, cinematic lighting, and serene, skin-first service for an editorial finish.",
+  subtitle: "",
   pillars: [
     {
       title: "Cirépil formulas",
@@ -179,8 +179,7 @@ const baseWhy: SiteCopy["why"] = {
 
 const ruWhy: SiteCopy["why"] = {
   title: "Почему нас выбирают",
-  subtitle:
-    "Французская техника, мягкий свет и спокойный сервис с акцентом на кожу — для идеального результата.",
+  subtitle: "",
   pillars: [
     {
       title: "Формулы Cirépil",
@@ -202,7 +201,7 @@ const ruWhy: SiteCopy["why"] = {
 
 const kzWhy: SiteCopy["why"] = {
   title: "Клиенттер бізді неге таңдайды",
-  subtitle: "Француз әдісі, нәзік жарық және теріге бағытталған күтім — мінсіз нәтиже үшін.",
+  subtitle: "",
   pillars: [
     {
       title: "Cirépil формулалары",
@@ -240,7 +239,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
         "Premium French Cirépil waxing in Astana and Pavlodar. Feathery technique. Gentle care. Cinematic results.",
       micro: "No logins • WhatsApp confirmations • Sensitive-skin safe",
       ctaPrimary: "Book your session",
-      ctaSecondary: "See availability",
+      ctaSecondary: "View services",
       supporting: [
         "Astana & Pavlodar menus with live pricing",
         "Multi-language experience: EN / RU / KZ",
@@ -374,7 +373,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
         "Премиальный французский Cirépil в Астане и Павлодаре. Лёгкая техника. Бережный уход. Кинематографичный результат.",
       micro: "Без регистрации • Подтверждение в WhatsApp • Подходит для чувствительной кожи",
       ctaPrimary: "Записаться",
-      ctaSecondary: "Смотреть расписание",
+      ctaSecondary: "Смотреть услуги",
       supporting: [
         "Меню и цены для Астаны и Павлодара",
         "Сайт на EN / RU / KZ",
@@ -508,7 +507,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
         "Астана мен Павлодардағы француз Cirépil. Жеңіл техника. Жұмсақ күтім. Кинематографиялық нәтиже.",
       micro: "Тіркелусіз • WhatsApp-та растау • Сезімтал теріге лайық",
       ctaPrimary: "Сеансқа жазылу",
-      ctaSecondary: "Қолжетімді уақыт",
+      ctaSecondary: "Қызметтерді көру",
       supporting: [
         "Астана және Павлодар бағалары бірден",
         "EN / RU / KZ тілдерінде",
