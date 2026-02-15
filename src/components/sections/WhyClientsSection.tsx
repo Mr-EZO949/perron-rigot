@@ -39,7 +39,7 @@ export function WhyClientsSection() {
   const features = copy.why.pillars.slice(0, 3);
 
   return (
-    <section ref={sectionRef} className="section-shell relative overflow-hidden bg-[#f9f5f3]">
+    <section id="why" ref={sectionRef} className="section-shell relative overflow-hidden bg-[#f9f5f3]">
       <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-white via-[#f9f5f3] to-transparent sm:hidden" />
       <div className="absolute inset-x-0 bottom-0 h-px bg-[rgba(29,15,24,0.08)] sm:hidden" />
       <div className="relative mx-auto flex max-w-7xl flex-col gap-6 py-7 sm:gap-9 sm:py-14 lg:gap-12 lg:py-18">
