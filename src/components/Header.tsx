@@ -88,6 +88,8 @@ export function Header() {
     locale === "ru" ? "Локации" : locale === "kz" ? "Локациялар" : "Locations";
   const professionalsLabel =
     locale === "ru" ? "Мастера" : locale === "kz" ? "Мамандар" : "Professionals";
+  const isCyrillicLocale = locale === "ru" || locale === "kz";
+  const headerTextWeightClass = isCyrillicLocale ? "font-semibold" : "font-medium";
 
   const navItems = [
     { href: "#why", label: copy.nav.why },
@@ -138,7 +140,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={handleSectionClick(item.href)}
-                className="text-sm font-medium text-soft-ink/80 transition hover:text-ink hover:underline hover:decoration-rose hover:underline-offset-4 max-[1100px]:text-[13px]"
+                className={`text-sm ${headerTextWeightClass} text-soft-ink/80 transition hover:text-ink hover:underline hover:decoration-rose hover:underline-offset-4 max-[1100px]:text-[13px]`}
               >
                 {item.label}
               </a>
@@ -166,10 +168,10 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Link
             href="/booking"
-            className="group inline-flex items-center gap-1.5 rounded-full border border-rose/30 bg-white/85 px-3 py-2 text-[11px] font-medium text-ink shadow-[0_6px_18px_rgba(0,0,0,0.12)] backdrop-blur transition hover:-translate-y-0.5 md:hidden"
+            className={`group inline-flex items-center gap-1.5 rounded-full border border-rose/30 bg-white/85 px-3 py-2 text-[11px] ${headerTextWeightClass} text-ink shadow-[0_6px_18px_rgba(0,0,0,0.12)] backdrop-blur transition hover:-translate-y-0.5 md:hidden`}
           >
             <MessageCircle className="h-3.5 w-3.5" />
-            Записаться
+            {copy.hero.ctaPrimary}
             <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
           <button
@@ -184,7 +186,7 @@ export function Header() {
           </button>
           <a
             href="/booking"
-            className="group hidden lg:inline-flex items-center gap-1.5 rounded-full border border-rose/30 bg-white/85 px-3.5 py-2 text-xs font-medium text-ink shadow-[0_6px_18px_rgba(0,0,0,0.12)] backdrop-blur transition hover:-translate-y-0.5 sm:px-4 sm:text-sm max-[1100px]:text-[13px]"
+            className={`group hidden lg:inline-flex items-center gap-1.5 rounded-full border border-rose/30 bg-white/85 px-3.5 py-2 text-xs ${headerTextWeightClass} text-ink shadow-[0_6px_18px_rgba(0,0,0,0.12)] backdrop-blur transition hover:-translate-y-0.5 sm:px-4 sm:text-sm max-[1100px]:text-[13px]`}
           >
             <MessageCircle className="h-4 w-4" />
             {copy.hero.ctaPrimary}
@@ -200,7 +202,7 @@ export function Header() {
         }`}
       >
         <div className="section-shell py-4">
-          <nav className="flex flex-col gap-3 text-sm font-medium text-soft-ink/85">
+          <nav className={`flex flex-col gap-3 text-sm ${headerTextWeightClass} text-soft-ink/85`}>
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -231,7 +233,7 @@ export function Header() {
           <a
             href="/booking"
             onClick={() => setIsMobileMenuOpen(false)}
-            className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-rose/30 bg-white px-4 py-2.5 text-sm font-medium text-ink shadow-[0_6px_18px_rgba(0,0,0,0.1)]"
+            className={`mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-rose/30 bg-white px-4 py-2.5 text-sm ${headerTextWeightClass} text-ink shadow-[0_6px_18px_rgba(0,0,0,0.1)]`}
           >
             <MessageCircle className="h-4 w-4" />
             {copy.hero.ctaPrimary}
