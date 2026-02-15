@@ -59,9 +59,9 @@ const studios: Studio[] = [
       en: "ASTANA",
     },
     description: {
-      ru: "Тишина. Мягкость. Безупречная точность.",
-      kz: "Жарық студия — жылдам әрі жұмсақ балауыз, таза нәтиже.",
-      en: "A light-filled urban studio for quick, gentle waxing with a polished finish.",
+      ru: "",
+      kz: "",
+      en: "",
     },
     address: {
       ru: "переулок Саркырама 1/2, Астана",
@@ -97,9 +97,9 @@ const studios: Studio[] = [
       en: "PAVLODAR",
     },
     description: {
-      ru: "Тишина. Мягкость. Безупречная точность.",
-      kz: "Сезімтал теріге қолайлы тыныш студия — дәл және жұмсақ балауыз.",
-      en: "A calm, sensitive-skin studio focused on precise shaping and gentle waxing.",
+      ru: "",
+      kz: "",
+      en: "",
     },
     address: {
       ru: "ул. Каирбаева 72, Павлодар",
@@ -137,7 +137,6 @@ export function LocationsSection() {
     try {
       await navigator.clipboard.writeText(addressValue);
     } catch (error) {
-      // eslint-disable-next-line no-console
       console.error("Copy failed", error);
     }
   };
@@ -148,6 +147,18 @@ export function LocationsSection() {
       : locale === "kz"
         ? "СТУДИЯЛАРДЫҢ ЛОКАЦИЯЛАРЫ"
         : "CURATED STUDIO LOCATIONS";
+  const openMapLabel =
+    locale === "ru"
+      ? "Открыть в Google Maps"
+      : locale === "kz"
+        ? "Google Maps-та ашу"
+        : "Open in Google Maps";
+  const copyAddressLabel =
+    locale === "ru"
+      ? "Скопировать адрес для такси"
+      : locale === "kz"
+        ? "Таксиге мекенжайды көшіру"
+        : "Copy taxi address";
 
   const isAstana = activeStudio.id === "astana";
   const compositionShift = isAstana ? 130 : -130;
@@ -266,7 +277,7 @@ export function LocationsSection() {
                 <div
                   className={`flex flex-col gap-4 text-[11px] font-semibold uppercase tracking-[0.28em] text-[rgba(58,44,41,0.55)] ${
                     isAstana ? "items-start" : "items-start lg:items-end"
-                  }`}
+                  } ${descriptionValue ? "" : "pt-2 sm:pt-3"}`}
                 >
                   <div>
                     <div>{locale === "ru" ? "Адрес" : locale === "kz" ? "Мекенжай" : "Address"}</div>
@@ -299,13 +310,13 @@ export function LocationsSection() {
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 underline decoration-rose/40 underline-offset-6 transition hover:text-[rgba(58,44,41,0.85)]"
                   >
-                    Open in Google Maps →
+                    {openMapLabel} →
                   </a>
                   <button
                     onClick={copyAddress}
                     className="inline-flex items-center gap-2 underline decoration-rose/40 underline-offset-6 transition hover:text-[rgba(58,44,41,0.85)]"
                   >
-                    Copy taxi address →
+                    {copyAddressLabel} →
                   </button>
                 </div>
               </motion.div>

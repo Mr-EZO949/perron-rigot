@@ -2,12 +2,23 @@
 
 import { motion } from "framer-motion";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
+import type { MouseEvent } from "react";
 import { useExperience } from "@/components/providers/ExperienceProvider";
 
 export function HeroSection() {
   const { copy } = useExperience();
   const heroPrimary = "/wax_closeup3.png";
   const heroPrimaryMobile = "/wax_mobile.png";
+
+  const handleServicesClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    const target = document.querySelector("#services");
+    if (!target) return;
+
+    event.preventDefault();
+    const headerOffset = 88;
+    const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  };
 
   return (
     <section className="section-shell relative overflow-hidden pb-12 pt-12 sm:pb-16 sm:pt-20 lg:pt-32">
@@ -37,7 +48,7 @@ export function HeroSection() {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(0,0,0,0.06),transparent_65%)]" />
           <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-soft-ink/65 sm:text-[11px]">
             <span className="h-1.5 w-1.5 rounded-full bg-hot" />
-            French Waxing • Editorial Calm
+            {copy.hero.eyebrow}
           </div>
 
           <div className="space-y-2">
@@ -50,7 +61,7 @@ export function HeroSection() {
               {copy.hero.title}
             </motion.h1>
             <p className="max-w-full text-[13px] leading-relaxed text-[rgba(29,15,24,0.8)] sm:max-w-[75%] md:max-w-[65%] md:text-[15px]">
-              Premium French Cirépil waxing in Astana and Pavlodar. Feathery technique. Gentle care. Cinematic results.
+              {copy.hero.subtitle}
             </p>
           </div>
 
@@ -68,11 +79,11 @@ export function HeroSection() {
           <motion.a
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.99 }}
-            className="inline-flex items-center gap-2 rounded-full border border-[rgba(29,15,24,0.35)] bg-white/30 px-7 py-3 text-[12px] font-semibold text-[rgba(29,15,24,0.8)] transition hover:-translate-y-0.5 hover:border-[rgba(29,15,24,0.55)] hover:bg-[rgba(255,243,246,0.5)] hover:text-[rgba(29,15,24,0.92)] sm:px-9 sm:py-[15px] sm:text-sm"
-            href="#booking"
+            className="inline-flex items-center rounded-full border border-[rgba(29,15,24,0.35)] bg-white/30 px-7 py-3 text-[12px] font-semibold text-[rgba(29,15,24,0.8)] transition hover:-translate-y-0.5 hover:border-[rgba(29,15,24,0.55)] hover:bg-[rgba(255,243,246,0.5)] hover:text-[rgba(29,15,24,0.92)] sm:px-9 sm:py-[15px] sm:text-sm"
+            href="#services"
+            onClick={handleServicesClick}
           >
             {copy.hero.ctaSecondary}
-            <ArrowUpRight className="h-4 w-4" />
           </motion.a>
         </div>
         </motion.div>

@@ -3,38 +3,76 @@
 import Image from "next/image";
 import { useExperience } from "@/components/providers/ExperienceProvider";
 
+type Locale = "en" | "ru" | "kz";
+
 type Pro = {
   name: string;
   role: string;
   location: string;
   description: string;
-  specialties: string;
   image: string;
 };
 
-const pros: Pro[] = [
-  {
-    name: "Albina",
-    role: "Founder",
-    location: "Pavlodar Studio",
-    description:
-      "A precise, calming approach with a focus on touch, wax temperature, and immaculate finishing. Albina shapes every service to feel effortless and quietly premium.",
-    specialties: "Leg waxing, Hollywood, sensitive skin care",
-    image: "/albina-removebg-preview.png",
-  },
-  {
-    name: "Kamilla",
-    role: "Lead Waxing Artist",
-    location: "Astana Studio",
-    description:
-      "Known for a light hand and confident technique, Kamilla works quickly without rush, leaving skin smooth, soothed, and camera-ready.",
-    specialties: "Arm & underarm, bikini design, fast yet gentle sessions",
-    image: "/kamilla_astana.png",
-  },
-];
+const prosByLocale: Record<Locale, Pro[]> = {
+  en: [
+    {
+      name: "Albina",
+      role: "Founder",
+      location: "Pavlodar Studio",
+      description:
+        "A precise, calming approach with focus on touch, wax temperature, and immaculate finishing. Each service is tailored to skin sensitivity, growth pattern, and your comfort from start to finish.",
+      image: "/albina-removebg-preview.png",
+    },
+    {
+      name: "Kamilla",
+      role: "Lead Waxing Artist",
+      location: "Astana Studio",
+      description:
+        "Light hand, confident technique, and smooth results with a fast but gentle rhythm. Kamilla is known for clean contour work, consistent timing, and a relaxed studio experience.",
+      image: "/kamilla_astana.png",
+    },
+  ],
+  ru: [
+    {
+      name: "Albina",
+      role: "Основатель",
+      location: "Студия Павлодар",
+      description:
+        "Альбина работает мягко и точно: внимательно контролирует температуру воска и доводит каждую зону до аккуратного финиша.",
+      image: "/albina-removebg-preview.png",
+    },
+    {
+      name: "Kamilla",
+      role: "Ведущий мастер",
+      location: "Студия Астана",
+      description:
+        "Лёгкая рука, уверенная техника и гладкий результат в быстром, но деликатном ритме. Камилла особенно сильна в чистой форме контуров, стабильном темпе и спокойной атмосфере.",
+      image: "/kamilla_astana.png",
+    },
+  ],
+  kz: [
+    {
+      name: "Albina",
+      role: "Негізін қалаушы",
+      location: "Павлодар студиясы",
+      description:
+        "Балауыз температурасын дәл бақылап, таза финишке бағытталған жұмсақ әрі нақты техника. Әр сеанс терінің сезімталдығына, түк өсу бағытына және жалпы жайлылығыңызға бейімделеді.",
+      image: "/albina-removebg-preview.png",
+    },
+    {
+      name: "Kamilla",
+      role: "Жетекші маман",
+      location: "Астана студиясы",
+      description:
+        "Жеңіл қол, сенімді техника және тез, бірақ нәзік қарқынмен тегіс нәтиже. Камилла контурды таза орындап, тұрақты ырғақ пен тыныш, жайлы атмосфераны сақтайды.",
+      image: "/kamilla_astana.png",
+    },
+  ],
+};
 
 export function ProfessionalsSection() {
   const { locale } = useExperience();
+  const localizedPros = prosByLocale[locale as Locale] ?? prosByLocale.en;
 
   const label =
     locale === "kz"
@@ -48,12 +86,7 @@ export function ProfessionalsSection() {
       : locale === "ru"
         ? "Наши мастера"
         : "Our professionals";
-  const subheading =
-    locale === "kz"
-      ? "Әр маманның өзіндік техникасы бар — жайлы портреттік таныстыру."
-      : locale === "ru"
-        ? "Портретные карточки мастеров — у каждого свой стиль и аккуратная техника."
-        : "Portrait-style features with space to breathe — each artist brings a distinct touch.";
+  const subheading = "";
 
   return (
     <section
@@ -72,13 +105,15 @@ export function ProfessionalsSection() {
           <h2 className="font-display text-[28px] leading-[1.18] text-[#3A2C29] sm:text-[32px] lg:text-[36px]">
             {heading}
           </h2>
-          <p className="max-w-2xl text-[15px] leading-[1.7] text-[rgba(58,44,41,0.7)] sm:text-[16px]">
-            {subheading}
-          </p>
+          {subheading ? (
+            <p className="max-w-2xl text-[15px] leading-[1.7] text-[rgba(58,44,41,0.7)] sm:text-[16px]">
+              {subheading}
+            </p>
+          ) : null}
         </div>
 
         <div className="flex flex-col gap-9 lg:gap-11">
-          {pros.map((pro, idx) => {
+          {localizedPros.map((pro, idx) => {
             const imageFirst = idx % 2 === 0;
             return (
               <div
@@ -121,14 +156,9 @@ export function ProfessionalsSection() {
                   <div className="text-[12px] uppercase tracking-[0.16em] text-[rgba(58,44,41,0.7)] sm:text-[13px]">
                     {pro.role}
                   </div>
-                  <p className="text-[14px] leading-[1.7] text-[rgba(58,44,41,0.8)] sm:text-[15px]">
+                  <p className="text-[15px] leading-[1.75] text-[rgba(58,44,41,0.8)] sm:text-[16px]">
                     {pro.description}
                   </p>
-                  <div className="flex items-center gap-2 text-[12px] text-[rgba(58,44,41,0.72)] sm:text-[13px]">
-                    <span className="h-1 w-1 rounded-full bg-rose" />
-                    <span className="font-medium text-[rgba(58,44,41,0.75)]">Specialities:</span>
-                    <span>{pro.specialties}</span>
-                  </div>
                 </div>
               </div>
             );

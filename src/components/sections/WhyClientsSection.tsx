@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
 import { motion, useReducedMotion, useInView } from "framer-motion";
 import { useExperience } from "@/components/providers/ExperienceProvider";
 
@@ -23,7 +24,7 @@ const advantageIcons = [
 ] as const;
 
 export function WhyClientsSection() {
-  const { copy } = useExperience();
+  const { copy, locale } = useExperience();
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef, { once: true, margin: "-40px" });
@@ -37,6 +38,19 @@ export function WhyClientsSection() {
   }, []);
 
   const features = copy.why.pillars.slice(0, 3);
+  const eyebrow =
+    locale === "ru" ? "Почему Albina Studio" : locale === "kz" ? "Неге Albina Studio" : "Why Albina Studio";
+  const exploreLabel =
+    locale === "ru" ? "Смотреть услуги" : locale === "kz" ? "Қызметтерді көру" : "View services";
+  const handleServicesClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    const target = document.querySelector("#services");
+    if (!target) return;
+
+    event.preventDefault();
+    const headerOffset = 88;
+    const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  };
 
   return (
     <section id="why" ref={sectionRef} className="section-shell relative overflow-hidden bg-[#f9f5f3]">
@@ -45,14 +59,16 @@ export function WhyClientsSection() {
       <div className="relative mx-auto flex max-w-7xl flex-col gap-6 py-7 sm:gap-9 sm:py-14 lg:gap-12 lg:py-18">
         <div className="space-y-1 text-center">
           <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-[rgba(29,15,24,0.5)] sm:text-[11px]">
-            Why Perron Rigot
+            {eyebrow}
           </p>
           <h2 className="font-display text-[24px] leading-[1.3] text-[rgba(29,15,24,0.92)] sm:text-[30px] lg:text-[36px]">
-            Why clients choose us
+            {copy.why.title}
           </h2>
-          <p className="mx-auto max-w-[85%] text-[15px] leading-relaxed text-[rgba(29,15,24,0.7)] sm:max-w-3xl">
-            {copy.why.subtitle}
-          </p>
+          {copy.why.subtitle ? (
+            <p className="mx-auto max-w-[85%] text-[15px] leading-relaxed text-[rgba(29,15,24,0.7)] sm:max-w-3xl">
+              {copy.why.subtitle}
+            </p>
+          ) : null}
           <div className="mx-auto h-px w-28 bg-[rgba(29,15,24,0.12)]" />
         </div>
 
@@ -112,9 +128,10 @@ export function WhyClientsSection() {
         <div className="flex justify-center pt-4 sm:pt-2">
           <a
             href="#services"
+            onClick={handleServicesClick}
             className="inline-flex items-center gap-2 text-sm font-semibold text-[rgba(29,15,24,0.78)] underline decoration-2 decoration-[rgba(233,155,184,0.5)] underline-offset-6 transition hover:text-[rgba(29,15,24,0.9)]"
           >
-            Explore services
+            {exploreLabel}
             <span className="text-[rgba(29,15,24,0.6)]">→</span>
           </a>
         </div>

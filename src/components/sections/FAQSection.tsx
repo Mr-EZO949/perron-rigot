@@ -5,122 +5,185 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus } from "lucide-react";
 import { useExperience } from "@/components/providers/ExperienceProvider";
 
-export function FAQSection() {
-  const { locale } = useExperience();
+type Locale = "en" | "ru" | "kz";
 
-  const heading =
-    locale === "ru" ? "Частые вопросы" : locale === "kz" ? "Жиі қойылатын сұрақтар" : "Common Questions";
-  const subheading =
-    locale === "ru"
-      ? "От первых переживаний до ухода — отвечаем на самые частые вопросы."
-      : locale === "kz"
-        ? "Алғашқы алаңдаушылықтан бастап күтімге дейін — ең жиі сұрақтарға жауап."
-        : "From first-time nerves to aftercare, here’s what clients ask us most.";
-  const beforeTitle = locale === "ru" ? "До визита" : locale === "kz" ? "Келмес бұрын" : "Before your visit";
-  const afterTitle = locale === "ru" ? "После визита" : locale === "kz" ? "Кейін" : "After your visit";
+type FAQItem = {
+  question: string;
+  answer: string;
+};
 
-  const q1 =
-    locale === "ru"
-      ? "Как подготовить кожу?"
-      : locale === "kz"
-        ? "Терімді қалай дайындаймын?"
-        : "How should I prep my skin?";
-  const q2 =
-    locale === "ru"
-      ? "Какая длина волос нужна?"
-      : locale === "kz"
-        ? "Шаштың ұзындығы қандай болуы керек?"
-        : "How long should the hair be?";
-  const q3 = locale === "ru" ? "Это больно?" : locale === "kz" ? "Ауырта ма?" : "Will it hurt?";
-  const q4 =
-    locale === "ru"
-      ? "Как успокоить кожу?"
-      : locale === "kz"
-        ? "Теріні қалай тыныштандырамын?"
-        : "How do I soothe my skin?";
-  const q5 =
-    locale === "ru"
-      ? "Когда пройдет покраснение?"
-      : locale === "kz"
-        ? "Қызару қашан басылады?"
-        : "When will redness fade?";
-  const q6 =
-    locale === "ru"
-      ? "Как часто приходить?"
-      : locale === "kz"
-        ? "Қаншалықты жиі келу керек?"
-        : "How often should I book?";
+type FAQGroup = {
+  title: string;
+  items: FAQItem[];
+};
 
-  const groups = useMemo(
-    () => [
+type FAQCopy = {
+  eyebrow: string;
+  heading: string;
+  subheading: string;
+  groups: FAQGroup[];
+};
+
+const faqCopyByLocale: Record<Locale, FAQCopy> = {
+  en: {
+    eyebrow: "Curious how it all works?",
+    heading: "Common Questions",
+    subheading: "From first-time nerves to aftercare, here’s what clients ask us most.",
+    groups: [
       {
-        title: beforeTitle,
+        title: "Before your visit",
         items: [
           {
-            question: q1,
+            question: "How should I prep my skin?",
             answer:
-              "Arrive with clean, dry skin and avoid oils or heavy lotions. Light exfoliation 24 hours prior helps wax grip hair, not skin.",
+              "Arrive with clean, dry skin and avoid oils or heavy lotions. Light exfoliation 24 hours before helps.",
           },
           {
-            question: q2,
-            answer:
-              "About a grain of rice (3–5 mm) is ideal. Too short and the wax can slip; too long and it may feel less comfortable.",
+            question: "How long should the hair be?",
+            answer: "Around 3–5 mm is ideal. Too short can slip; too long may feel less comfortable.",
           },
           {
-            question: q3,
+            question: "Will it hurt?",
             answer:
-              "You’ll feel quick warmth and a brief pull. We use premium Cirépil wax, precise temperature control, and a steady hand to keep it soft and tolerable.",
+              "You may feel brief warmth and a quick pull. Premium wax and steady technique keep it gentle.",
           },
         ],
       },
       {
-        title: afterTitle,
+        title: "After your visit",
         items: [
           {
-            question: q4,
+            question: "How do I soothe my skin?",
             answer:
-              "Keep it cool and clean for the first 24 hours. Skip saunas, hot showers, and tight fabrics; a gentle, fragrance-free balm is perfect.",
+              "For 24 hours avoid heat, friction, and tight clothing. Use a gentle, fragrance-free moisturizer.",
           },
           {
-            question: q5,
-            answer:
-              "Mild pinkness is normal and should soften within a few hours. Sensitive areas can take up to a day—hydration helps.",
+            question: "When will redness fade?",
+            answer: "Mild redness usually fades within hours. Sensitive zones may take up to one day.",
           },
           {
-            question: q6,
-            answer:
-              "Every 3–4 weeks keeps regrowth soft and even. Regular visits also make each session feel quicker and more comfortable.",
+            question: "How often should I book?",
+            answer: "Every 3–4 weeks helps keep regrowth softer and each session more comfortable.",
           },
         ],
       },
     ],
-    [afterTitle, beforeTitle, q1, q2, q3, q4, q5, q6],
-  );
+  },
+  ru: {
+    eyebrow: "Хотите понять, как всё проходит?",
+    heading: "Частые вопросы",
+    subheading: "От подготовки до ухода после процедуры — коротко о самом важном.",
+    groups: [
+      {
+        title: "До визита",
+        items: [
+          {
+            question: "Как подготовить кожу?",
+            answer:
+              "Приходите с чистой и сухой кожей, без масел и плотных кремов. Лёгкий пилинг за сутки поможет.",
+          },
+          {
+            question: "Какая длина волос нужна?",
+            answer: "Оптимально 3–5 мм. Слишком короткие волосы хуже захватываются, слишком длинные менее комфортны.",
+          },
+          {
+            question: "Это больно?",
+            answer:
+              "Ощущается короткое тепло и быстрый рывок. Премиальный воск и деликатная техника делают процедуру мягче.",
+          },
+        ],
+      },
+      {
+        title: "После визита",
+        items: [
+          {
+            question: "Как успокоить кожу?",
+            answer:
+              "В первые 24 часа избегайте жара, трения и тесной одежды. Используйте мягкий крем без отдушек.",
+          },
+          {
+            question: "Когда пройдет покраснение?",
+            answer: "Лёгкое покраснение обычно проходит за несколько часов, чувствительные зоны — до суток.",
+          },
+          {
+            question: "Как часто приходить?",
+            answer: "Раз в 3–4 недели: так волосы отрастают мягче, а каждая процедура проходит комфортнее.",
+          },
+        ],
+      },
+    ],
+  },
+  kz: {
+    eyebrow: "Қалай өтетінін білгіңіз келе ме?",
+    heading: "Жиі қойылатын сұрақтар",
+    subheading: "Дайындықтан кейінгі күтімге дейін — ең маңыздысы қысқаша.",
+    groups: [
+      {
+        title: "Келмес бұрын",
+        items: [
+          {
+            question: "Терімді қалай дайындаймын?",
+            answer:
+              "Теріңіз таза әрі құрғақ болсын, майлы өнім жақпаңыз. 24 сағат бұрын жеңіл скраб жасауға болады.",
+          },
+          {
+            question: "Түк ұзындығы қандай болуы керек?",
+            answer: "Ең ыңғайлысы 3–5 мм. Өте қысқа түк нашар ұсталады, ал ұзын түк жайсыздық тудыруы мүмкін.",
+          },
+          {
+            question: "Ауырта ма?",
+            answer:
+              "Қысқа уақыт жылы сезім мен жеңіл тартылу болуы мүмкін. Премиум балауыз және жұмсақ техника әсерді азайтады.",
+          },
+        ],
+      },
+      {
+        title: "Кейін",
+        items: [
+          {
+            question: "Теріні қалай тыныштандырамын?",
+            answer:
+              "Алғашқы 24 сағатта ыстықтан, үйкелістен және тар киімнен аулақ болыңыз. Жұмсақ, иіссіз крем қолданыңыз.",
+          },
+          {
+            question: "Қызару қашан басылады?",
+            answer: "Жеңіл қызару көбіне бірнеше сағатта басылады, сезімтал аймақтарда бір тәулікке дейін созылуы мүмкін.",
+          },
+          {
+            question: "Қаншалықты жиі келу керек?",
+            answer: "3–4 апта сайын келу ұсынылады: түк жұмсағырақ өседі, процедура да жеңілірек өтеді.",
+          },
+        ],
+      },
+    ],
+  },
+};
+
+export function FAQSection() {
+  const { locale } = useExperience();
+  const currentCopy = useMemo(() => faqCopyByLocale[locale as Locale] ?? faqCopyByLocale.en, [locale]);
 
   const [openId, setOpenId] = useState<string | null>(null);
 
   return (
     <section
       id="faq"
-      className="section-shell relative overflow-hidden bg-[linear-gradient(180deg,#fffaf7_0%,#fff7f3_60%,#fff5f1_100%)] py-14 sm:py-16 lg:py-20"
+      className="section-shell relative overflow-hidden bg-[linear-gradient(180deg,#fffaf7_0%,#fff7f3_60%,#fff5f1_100%)] pb-14 pt-8 sm:pb-16 sm:pt-10 lg:pb-20 lg:pt-12"
     >
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_15%_10%,rgba(255,192,213,0.08),transparent_30%),radial-gradient(circle_at_80%_0%,rgba(255,210,225,0.06),transparent_28%)]" />
 
       <div className="relative mx-auto flex max-w-6xl flex-col gap-8">
-        <div className="text-center text-[12px] font-semibold uppercase tracking-[0.26em] text-[rgba(58,44,41,0.6)] sm:text-[13px]">
-          Curious how it all works?
-        </div>
         <div className="flex flex-col items-center gap-2 text-center">
           <h2 className="font-display text-[28px] leading-[1.18] text-[#3A2C29] sm:text-[32px] lg:text-[36px]">
-            {heading}
+            {currentCopy.heading}
           </h2>
           <p className="max-w-2xl text-[15px] leading-[1.7] text-[rgba(58,44,41,0.7)] sm:text-[16px]">
-            {subheading}
+            {currentCopy.subheading}
           </p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          {groups.map((group) => (
+          {currentCopy.groups.map((group) => (
             <div
               key={group.title}
               className="rounded-[18px] border border-[rgba(233,155,184,0.16)] bg-white/85 shadow-[0_16px_40px_rgba(0,0,0,0.06)] backdrop-blur-sm"

@@ -7,6 +7,15 @@ const INSTAGRAM_URL = "https://instagram.com";
 export function FooterSection() {
   const { cityDetails, locale, buildWhatsAppLink } = useExperience();
   const details = cityDetails.pavlodar;
+  const countryLabel = locale === "ru" ? "Казахстан" : locale === "kz" ? "Қазақстан" : "Kazakhstan";
+  const whatsappPrefill =
+    locale === "ru"
+      ? "Здравствуйте! Хочу записаться."
+      : locale === "kz"
+        ? "Сәлеметсіз бе! Жазылғым келеді."
+        : "Hello! I want to book a visit.";
+  const instagramLabel = locale === "ru" ? "Инстаграм" : locale === "kz" ? "Инстаграм" : "Instagram";
+  const whatsappLabel = locale === "ru" ? "WhatsApp" : locale === "kz" ? "WhatsApp" : "WhatsApp";
 
   return (
     <footer id="contact" className="border-t border-[rgba(29,15,24,0.1)] bg-[#fffdfa]">
@@ -19,7 +28,9 @@ export function FooterSection() {
           </div>
 
           <div className="max-w-xs space-y-2 text-[15px] leading-relaxed text-[rgba(29,15,24,0.7)] md:text-right">
-            <p>{details.label[locale]}, Kazakhstan</p>
+            <p>
+              {details.label[locale]}, {countryLabel}
+            </p>
             <p>
               <a
                 href={`tel:${details.phone}`}
@@ -36,15 +47,15 @@ export function FooterSection() {
                 rel="noreferrer"
                 className="block transition hover:text-[rgba(29,15,24,0.92)]"
               >
-                Instagram
+                {instagramLabel}
               </a>
               <a
-                href={buildWhatsAppLink("Hello! I want to book a visit.")}
+                href={buildWhatsAppLink(whatsappPrefill)}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-1 block transition hover:text-[rgba(29,15,24,0.92)]"
               >
-                WhatsApp
+                {whatsappLabel}
               </a>
             </div>
           </div>

@@ -72,27 +72,22 @@ export function ServicesSection() {
   const { locale } = useExperience();
 
   const [activeKey, setActiveKey] = useState("legs");
-  const [selectedCity, setSelectedCity] = useState<City>("astana");
-
-  useEffect(() => {
-    const storedCity = localStorage.getItem("pr_city");
-    if (storedCity === "astana" || storedCity === "pavlodar") {
-      setSelectedCity(storedCity);
-    }
-  }, []);
+  const [selectedCity, setSelectedCity] = useState<City>(() => {
+    if (typeof window === "undefined") return "astana";
+    const storedCity = window.localStorage.getItem("pr_city");
+    return storedCity === "astana" || storedCity === "pavlodar" ? storedCity : "astana";
+  });
 
   useEffect(() => {
     localStorage.setItem("pr_city", selectedCity);
   }, [selectedCity]);
 
-  const eyebrow =
-    locale === "ru" ? "Каталог услуг" : locale === "kz" ? "Қызметтер каталогы" : "Curated Service Catalog";
   const heading =
     locale === "ru"
-      ? "Откройте премиальные уходы для гладкой, сияющей кожи."
+      ? "Каталог услуг"
       : locale === "kz"
-        ? "Тегіс, жарқыраған теріге арналған премиум күтімді таңдаңыз."
-        : "Explore premium hair-removal rituals tailored to your skin.";
+        ? "Қызметтер каталогы"
+        : "Service catalog";
   const subheading =
     locale === "ru"
       ? "Выберите зону и город — цены обновятся мгновенно."
@@ -148,10 +143,10 @@ export function ServicesSection() {
 
   const descriptionText =
     locale === "ru"
-      ? "Деликатная техника и точная работа для шелковистой гладкости и ровного сияния."
+      ? "Цены могут отличаться в зависимости от города."
       : locale === "kz"
-        ? "Жібектей тегістік пен таза жарқырау үшін нәзік техника және дәл жұмыс."
-        : "Gentle, precise techniques designed for a satin finish and even, luminous skin.";
+        ? "Бағалар қалаға байланысты өзгеруі мүмкін."
+        : "Prices may vary by city.";
 
   const categories: Category[] = useMemo(
     () => [
@@ -321,10 +316,6 @@ export function ServicesSection() {
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col items-center gap-2 text-center">
-          <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.32em] text-[rgba(29,15,24,0.6)] sm:text-[13px] lg:text-[14px]">
-            <span className="h-1.5 w-1.5 rounded-full bg-rose" />
-            {eyebrow}
-          </div>
           <h2 className="font-display text-[28px] leading-[1.16] text-[#3A2C29] sm:text-[34px] lg:text-[44px]">
             {heading}
           </h2>
