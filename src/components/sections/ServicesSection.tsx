@@ -290,7 +290,7 @@ export function ServicesSection() {
           </p>
           {/* Category selector */}
           <div className="sticky top-4 z-20 mx-auto mt-1 w-full max-w-[1100px]">
-            <div className="flex items-center gap-3 overflow-x-auto rounded-[22px] bg-white/85 px-3 py-3 shadow-[0_14px_36px_rgba(0,0,0,0.08)] backdrop-blur-md sm:justify-center">
+            <div className="flex items-center justify-start gap-3 overflow-x-scroll rounded-[22px] bg-white/85 px-4 py-3 shadow-[0_14px_36px_rgba(0,0,0,0.08)] backdrop-blur-md">
               {categories.map((cat) => {
                 const isActive = cat.key === activeKey;
                 const Icon = cat.icon;
