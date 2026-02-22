@@ -44,7 +44,7 @@ export function BookingWidget() {
   );
 
   const [serviceId, setServiceId] = useState(
-    availableServices[0]?.id ?? "signature-brazilian",
+    availableServices[0]?.id ?? "signature-combo",
   );
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
@@ -58,6 +58,72 @@ export function BookingWidget() {
 
   const selectedService = availableServices.find((s) => s.id === serviceId);
   const today = new Date().toISOString().split("T")[0];
+  const ui =
+    locale === "ru"
+      ? {
+          completeRequired: "Пожалуйста, заполните все обязательные поля.",
+          phoneFormat: `Телефон должен быть в формате: ${KZ_PHONE_EXAMPLE}`,
+          bookingLinkMissing: "Ссылка для записи не настроена. Добавьте NEXT_PUBLIC_ALTEG_BOOKING_URL.",
+          waIntro: "Здравствуйте! Хочу записаться на процедуру.",
+          city: "Город",
+          service: "Услуга",
+          date: "Дата",
+          time: "Время",
+          name: "Имя",
+          waLabel: "WhatsApp",
+          notes: "Комментарий",
+          useFormat: "Используйте формат",
+          chooseSlot: "Выберите время",
+          optional: "Необязательно",
+          sending: "Отправка...",
+          finishInAlteg: "Завершите запись в Alteg:",
+          sendToWhatsapp: "Отправить детали в WhatsApp",
+          bookingRequest: "Заявка на запись",
+          couldNotSubmit: "Не удалось отправить форму. Попробуйте через WhatsApp.",
+        }
+      : locale === "kz"
+        ? {
+            completeRequired: "Барлық міндетті өрістерді толтырыңыз.",
+            phoneFormat: `Телефон форматы: ${KZ_PHONE_EXAMPLE}`,
+            bookingLinkMissing: "Жазылу сілтемесі бапталмаған. NEXT_PUBLIC_ALTEG_BOOKING_URL қосыңыз.",
+            waIntro: "Сәлем! Процедураға жазылғым келеді.",
+            city: "Қала",
+            service: "Қызмет",
+            date: "Күні",
+            time: "Уақыты",
+            name: "Аты",
+            waLabel: "WhatsApp",
+            notes: "Ескерту",
+            useFormat: "Формат",
+            chooseSlot: "Уақытты таңдаңыз",
+            optional: "Қосымша",
+            sending: "Жіберілуде...",
+            finishInAlteg: "Жазылуды Alteg ішінде аяқтаңыз:",
+            sendToWhatsapp: "Мәліметтерді WhatsApp-қа жіберу",
+            bookingRequest: "Жазылу өтінімі",
+            couldNotSubmit: "Форманы жіберу мүмкін болмады. WhatsApp арқылы көріңіз.",
+          }
+        : {
+            completeRequired: "Please complete all required fields.",
+            phoneFormat: `Phone must match this format: ${KZ_PHONE_EXAMPLE}`,
+            bookingLinkMissing: "Booking link is not configured. Add NEXT_PUBLIC_ALTEG_BOOKING_URL.",
+            waIntro: "Hello! I want to book a waxing appointment.",
+            city: "City",
+            service: "Service",
+            date: "Date",
+            time: "Time",
+            name: "Name",
+            waLabel: "WhatsApp",
+            notes: "Notes",
+            useFormat: "Use format",
+            chooseSlot: "Choose a slot",
+            optional: "Optional",
+            sending: "Sending...",
+            finishInAlteg: "Finish booking in Alteg:",
+            sendToWhatsapp: "Send details to WhatsApp",
+            bookingRequest: "Booking request",
+            couldNotSubmit: "We could not submit the form. Please try WhatsApp.",
+          };
 
   const handleCityChange = (value: City) => {
     setCity(value);
@@ -73,19 +139,17 @@ export function BookingWidget() {
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     if (!selectedService || !date || !time || !name || !phone) {
-      setFeedback("Please complete all required fields.");
+      setFeedback(ui.completeRequired);
       return;
     }
     if (!isValidKzPhone(phone)) {
-      setFeedback(`Phone must match this format: ${KZ_PHONE_EXAMPLE}`);
+      setFeedback(ui.phoneFormat);
       return;
     }
 
     if (!HAS_ALTEG_LINK) {
       setStatus("error");
-      setFeedback(
-        "Booking link is not configured. Add NEXT_PUBLIC_ALTEG_BOOKING_URL.",
-      );
+      setFeedback(ui.bookingLinkMissing);
       return;
     }
 
@@ -101,14 +165,14 @@ export function BookingWidget() {
   const handleWhatsApp = () => {
     if (!selectedService) return;
     const message = [
-      "Hello! I want to book a waxing appointment.",
-      `City: ${cityDetails[city].label[locale]}`,
-      `Service: ${selectedService.name[locale]} (${formatPrice(selectedService.price[city])})`,
-      date ? `Date: ${date}` : "",
-      time ? `Time: ${time}` : "",
-      name ? `Name: ${name}` : "",
-      phone ? `WhatsApp: ${phone}` : "",
-      note ? `Notes: ${note}` : "",
+      ui.waIntro,
+      `${ui.city}: ${cityDetails[city].label[locale]}`,
+      `${ui.service}: ${selectedService.name[locale]} (${formatPrice(selectedService.price[city])})`,
+      date ? `${ui.date}: ${date}` : "",
+      time ? `${ui.time}: ${time}` : "",
+      name ? `${ui.name}: ${name}` : "",
+      phone ? `${ui.waLabel}: ${phone}` : "",
+      note ? `${ui.notes}: ${note}` : "",
     ]
       .filter(Boolean)
       .join("\n");
@@ -192,7 +256,7 @@ export function BookingWidget() {
                   onChange={(e) => setTime(e.target.value)}
                   className="w-full bg-transparent text-cream outline-none"
                 >
-                  <option value="">Choose a slot</option>
+                  <option value="">{ui.chooseSlot}</option>
                   {timeSlots[city].map((slot) => (
                     <option key={slot} value={slot}>
                       {slot}
@@ -209,7 +273,7 @@ export function BookingWidget() {
               type="text"
               value={specialist}
               onChange={(e) => setSpecialist(e.target.value)}
-              placeholder="Optional"
+              placeholder={ui.optional}
               className="rounded-2xl border border-white/10 bg-white/5 px-3 py-2 text-cream outline-none transition focus:border-rose/60"
             />
           </label>
@@ -235,7 +299,7 @@ export function BookingWidget() {
                   onChange={(e) => setPhone(formatKzPhoneInput(e.target.value))}
                   pattern={KZ_PHONE_PATTERN}
                   placeholder={KZ_PHONE_EXAMPLE}
-                  title={`Use format ${KZ_PHONE_EXAMPLE}`}
+                  title={`${ui.useFormat} ${KZ_PHONE_EXAMPLE}`}
                   maxLength={16}
                   required
                   className="w-full bg-transparent text-cream outline-none"
@@ -268,7 +332,7 @@ export function BookingWidget() {
             >
               <Sparkles className="h-4 w-4" />
               {status === "submitting"
-                ? "Sending..."
+                ? ui.sending
                 : copy.booking.form.submit}
             </button>
             <button
@@ -294,7 +358,7 @@ export function BookingWidget() {
               {manageLink && (
                 <div className="mt-3 space-y-2 text-xs text-cream/75">
                   <p>
-                    Finish booking in Alteg:{" "}
+                    {ui.finishInAlteg}{" "}
                     <a
                       href={manageLink}
                       className="underline"
@@ -306,13 +370,13 @@ export function BookingWidget() {
                   </p>
                   <a
                     href={buildWhatsAppLink(
-                      `Booking request for ${name} · ${selectedService?.name[locale]} on ${date} at ${time}. Finish in Alteg: ${manageLink}`,
+                      `${ui.bookingRequest}: ${name} · ${selectedService?.name[locale]} · ${ui.date}: ${date} · ${ui.time}: ${time}. ${ui.finishInAlteg} ${manageLink}`,
                     )}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-cream px-3 py-2 font-semibold text-ink shadow-sm shadow-rose/30"
                   >
-                    Send details to WhatsApp
+                    {ui.sendToWhatsapp}
                   </a>
                 </div>
               )}
@@ -322,7 +386,7 @@ export function BookingWidget() {
 
         {status === "error" && (
           <div className="rounded-2xl bg-rose/20 p-3 text-sm text-cream">
-            We could not submit the form. Please try WhatsApp.
+            {ui.couldNotSubmit}
           </div>
         )}
       </div>

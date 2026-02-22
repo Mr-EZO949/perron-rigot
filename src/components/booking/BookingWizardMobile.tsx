@@ -8,7 +8,7 @@ import {
   useExperience,
 } from "@/components/providers/ExperienceProvider";
 import { categoryLabels, type ServiceCategory } from "@/data/services";
-import type { City } from "@/lib/i18n";
+import type { City, Locale } from "@/lib/i18n";
 import {
   formatKzPhoneInput,
   isValidKzPhone,
@@ -72,12 +72,12 @@ type Action =
     }
   | { type: "SET_ACCEPT_POLICY"; value: boolean };
 
-const STEPS = [
-  "Choose city",
-  "Choose procedure",
-  "Choose date & time",
-  "Your details",
-] as const;
+const LOCALE_TO_INTL: Record<Locale, string> = {
+  en: "en-US",
+  ru: "ru-RU",
+  kz: "kk-KZ",
+};
+const TOTAL_STEPS = 4;
 
 function toISODate(date: Date) {
   const y = date.getFullYear();
@@ -86,9 +86,10 @@ function toISODate(date: Date) {
   return `${y}-${m}-${d}`;
 }
 
-function generateAvailability(): AvailabilityDay[] {
-  const dayFormatter = new Intl.DateTimeFormat("en-US", { weekday: "short" });
-  const dateFormatter = new Intl.DateTimeFormat("en-US", {
+function generateAvailability(locale: Locale): AvailabilityDay[] {
+  const resolvedLocale = LOCALE_TO_INTL[locale];
+  const dayFormatter = new Intl.DateTimeFormat(resolvedLocale, { weekday: "short" });
+  const dateFormatter = new Intl.DateTimeFormat(resolvedLocale, {
     month: "short",
     day: "numeric",
   });
@@ -111,8 +112,6 @@ function generateAvailability(): AvailabilityDay[] {
   });
 }
 
-const AVAILABILITY = generateAvailability();
-
 function reducer(state: WizardState, action: Action): WizardState {
   switch (action.type) {
     case "BACK":
@@ -124,7 +123,7 @@ function reducer(state: WizardState, action: Action): WizardState {
     case "NEXT":
       return {
         ...state,
-        currentStep: Math.min(STEPS.length - 1, state.currentStep + 1),
+        currentStep: Math.min(TOTAL_STEPS - 1, state.currentStep + 1),
         direction: 1,
       };
     case "SET_STEP":
@@ -304,10 +303,12 @@ function TimeSlot({
   selected,
   label,
   onClick,
+  chooseTimeAria,
 }: {
   selected: boolean;
   label: string;
   onClick: () => void;
+  chooseTimeAria: string;
 }) {
   return (
     <button
@@ -317,7 +318,7 @@ function TimeSlot({
         selected ? "bg-zinc-900 text-white" : "bg-zinc-100 text-zinc-700"
       }`}
       aria-pressed={selected}
-      aria-label={`Choose time ${label}`}
+      aria-label={`${chooseTimeAria} ${label}`}
     >
       {label}
     </button>
@@ -349,6 +350,7 @@ function SummaryReceipt({
   services,
   date,
   time,
+  labels,
 }: {
   cityLabel: string;
   method: BookingMethod;
@@ -356,6 +358,20 @@ function SummaryReceipt({
   services: BookingService[];
   date?: AvailabilityDay;
   time?: string;
+  labels: {
+    city: string;
+    method: string;
+    methodWax: string;
+    methodLaser: string;
+    category: string;
+    services: string;
+    serviceSingular: string;
+    servicesSelected: string;
+    date: string;
+    time: string;
+    bookingSummary: string;
+    total: string;
+  };
 }) {
   const totalPrice = services.reduce(
     (sum, item) => sum + getPrice(item.basePrice, method),
@@ -363,26 +379,26 @@ function SummaryReceipt({
   );
 
   const rows = [
-    { label: "City", value: cityLabel },
-    { label: "Method", value: method === "wax" ? "Wax" : "Laser" },
-    { label: "Category", value: category ?? "-" },
+    { label: labels.city, value: cityLabel },
+    { label: labels.method, value: method === "wax" ? labels.methodWax : labels.methodLaser },
+    { label: labels.category, value: category ?? "-" },
     {
-      label: "Services",
+      label: labels.services,
       value:
         services.length === 0
           ? "-"
           : services.length === 1
-            ? services[0].name
-            : `${services.length} services selected`,
+            ? `${labels.serviceSingular}: ${services[0].name}`
+            : `${services.length} ${labels.servicesSelected}`,
     },
-    { label: "Date", value: date ? `${date.dayLabel}, ${date.dateLabel}` : "-" },
-    { label: "Time", value: time || "-" },
+    { label: labels.date, value: date ? `${date.dayLabel}, ${date.dateLabel}` : "-" },
+    { label: labels.time, value: time || "-" },
   ];
 
   return (
     <div className="rounded-2xl border border-zinc-200 bg-zinc-50/70 px-4 py-3">
       <p className="text-xs uppercase tracking-[0.14em] text-zinc-500">
-        Booking Summary
+        {labels.bookingSummary}
       </p>
       <div className="mt-2 space-y-2">
         {rows.map((row) => (
@@ -397,7 +413,7 @@ function SummaryReceipt({
           </div>
         ))}
         <div className="flex items-center justify-between border-t border-zinc-300 pt-2">
-          <span className="text-sm text-zinc-500">Total</span>
+          <span className="text-sm text-zinc-500">{labels.total}</span>
           <span className="font-semibold text-zinc-900">
             {totalPrice ? `${totalPrice.toLocaleString("ru-RU")}₸` : "-"}
           </span>
@@ -416,6 +432,7 @@ function ProgressHeader({
   locale,
   setLocale,
   homeHref,
+  labels,
 }: {
   step: number;
   total: number;
@@ -425,6 +442,13 @@ function ProgressHeader({
   locale: string;
   setLocale: (locale: "en" | "ru" | "kz") => void;
   homeHref: string;
+  labels: {
+    goBackHome: string;
+    goBackPrevious: string;
+    switchLanguageTo: string;
+    backToHome: string;
+    stepOf: (step: number, total: number) => string;
+  };
 }) {
   const langs: Array<"en" | "ru" | "kz"> = ["en", "ru", "kz"];
 
@@ -435,7 +459,7 @@ function ProgressHeader({
           type="button"
           onClick={onBack}
           className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
-          aria-label={step === 0 ? "Go back to home" : "Go back to previous step"}
+          aria-label={step === 0 ? labels.goBackHome : labels.goBackPrevious}
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -453,7 +477,7 @@ function ProgressHeader({
                     ? "bg-zinc-900 text-white"
                     : "text-zinc-600 hover:bg-zinc-100"
                 }`}
-                aria-label={`Switch language to ${lang.toUpperCase()}`}
+                aria-label={`${labels.switchLanguageTo} ${lang.toUpperCase()}`}
               >
                 {lang}
               </button>
@@ -464,7 +488,7 @@ function ProgressHeader({
         <a
           href={homeHref}
           className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 transition hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
-          aria-label="Back to home"
+          aria-label={labels.backToHome}
         >
           <Home className="h-4 w-4" />
         </a>
@@ -473,7 +497,7 @@ function ProgressHeader({
       <div>
         <div className="flex items-center justify-between">
           <p className="text-xs uppercase tracking-[0.14em] text-zinc-500">
-            Step {step + 1} of {total}
+            {labels.stepOf(step + 1, total)}
           </p>
           <div className="flex items-center gap-1.5">
             {Array.from({ length: total }, (_, index) => (
@@ -516,6 +540,184 @@ export function BookingWizardMobile() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
   const [showStepError, setShowStepError] = useState(false);
+  const t =
+    locale === "ru"
+      ? {
+          stepChooseCity: "Выбор города",
+          stepChooseProcedure: "Выбор процедуры",
+          stepChooseDateTime: "Выбор даты и времени",
+          stepYourDetails: "Ваши данные",
+          city: "Город",
+          method: "Метод",
+          methodWax: "Воск",
+          methodLaser: "Лазер",
+          category: "Раздел",
+          services: "Услуги",
+          serviceSingular: "Услуга",
+          servicesSelected: "услуг выбрано",
+          date: "Дата",
+          time: "Время",
+          dateTime: "Дата и время",
+          chooseCityTitle: "Выберите город",
+          chooseCitySubtitle: "Где хотите записаться",
+          opensWhatsAppBooking: "Откроется запись в WhatsApp",
+          astanaWhatsAppMessage: "Здравствуйте! Хочу записаться в Астане.",
+          astanaWhatsAppAria: "Записаться в Астане через WhatsApp",
+          chooseProcedureTitle: "Выберите процедуру",
+          chooseProcedureSubtitle: "Метод + раздел + несколько услуг",
+          serviceMethodAria: "Метод услуги",
+          searchServicesAria: "Поиск услуг",
+          searchServicesPlaceholder: "Поиск услуги",
+          comboTag: "СИГНАТУРНЫЙ КОМБО",
+          minutesShort: "мин",
+          noServicesFound: "Услуги не найдены.",
+          chooseSectionError: "Выберите раздел и минимум одну услугу.",
+          chooseDateTitle: "Выберите дату и время",
+          chooseDateSubtitle: "Доступные слоты на 7 дней вперед",
+          pickDayHint: "Выберите день, чтобы увидеть свободное время.",
+          chooseTimeAria: "Выбрать время",
+          clientDetailsTitle: "Данные клиента",
+          clientDetailsSubtitle: "Проверьте данные записи",
+          fullName: "Имя и фамилия",
+          phone: "Телефон",
+          emailOptional: "Email (необязательно)",
+          commentOptional: "Комментарий (необязательно)",
+          useFormat: "Используйте формат",
+          policyAgree: "Я согласен(на) с правилами отмены",
+          policyAgreeAria: "Согласиться с правилами отмены",
+          bookingSummary: "СВОДКА ЗАПИСИ",
+          total: "Итого",
+          back: "Назад",
+          continue: "Продолжить",
+          confirmBooking: "Подтвердить запись",
+          booked: "Записано!",
+          backToHomeButton: "На главную",
+          backToHomeAria: "На главную",
+          goBackHomeAria: "Вернуться на главную",
+          goBackPreviousAria: "Назад к предыдущему шагу",
+          switchLanguageTo: "Сменить язык на",
+          stepOf: (step: number, total: number) => `Шаг ${step} из ${total}`,
+        }
+      : locale === "kz"
+        ? {
+            stepChooseCity: "Қаланы таңдау",
+            stepChooseProcedure: "Процедураны таңдау",
+            stepChooseDateTime: "Күн мен уақытты таңдау",
+            stepYourDetails: "Сіздің деректеріңіз",
+            city: "Қала",
+            method: "Әдіс",
+            methodWax: "Балауыз",
+            methodLaser: "Лазер",
+            category: "Бөлім",
+            services: "Қызметтер",
+            serviceSingular: "Қызмет",
+            servicesSelected: "қызмет таңдалды",
+            date: "Күні",
+            time: "Уақыты",
+            dateTime: "Күн мен уақыт",
+            chooseCityTitle: "Қаланы таңдаңыз",
+            chooseCitySubtitle: "Қай жерде жазыласыз",
+            opensWhatsAppBooking: "WhatsApp арқылы жазылу ашылады",
+            astanaWhatsAppMessage: "Сәлем! Астанада жазылғым келеді.",
+            astanaWhatsAppAria: "Астанаға WhatsApp арқылы жазылу",
+            chooseProcedureTitle: "Процедураны таңдаңыз",
+            chooseProcedureSubtitle: "Әдіс + бөлім + бірнеше қызмет",
+            serviceMethodAria: "Қызмет әдісі",
+            searchServicesAria: "Қызмет іздеу",
+            searchServicesPlaceholder: "Қызмет іздеу",
+            comboTag: "СИГНАТУРЛЫ КОМБО",
+            minutesShort: "мин",
+            noServicesFound: "Қызметтер табылмады.",
+            chooseSectionError: "Бөлімді және кемінде бір қызметті таңдаңыз.",
+            chooseDateTitle: "Күн мен уақытты таңдаңыз",
+            chooseDateSubtitle: "Келесі 7 күнге бос уақыттар",
+            pickDayHint: "Бос уақыттарды көру үшін күнді таңдаңыз.",
+            chooseTimeAria: "Уақытты таңдау",
+            clientDetailsTitle: "Клиент деректері",
+            clientDetailsSubtitle: "Жазылу деректерін растаңыз",
+            fullName: "Аты-жөні",
+            phone: "Телефон",
+            emailOptional: "Email (қосымша)",
+            commentOptional: "Пікір (қосымша)",
+            useFormat: "Формат",
+            policyAgree: "Болдырмау ережелерімен келісемін",
+            policyAgreeAria: "Болдырмау ережелерімен келісу",
+            bookingSummary: "ЖАЗЫЛУ ҚОРЫТЫНДЫСЫ",
+            total: "Жалпы",
+            back: "Артқа",
+            continue: "Жалғастыру",
+            confirmBooking: "Жазылуды растау",
+            booked: "Жазылдыңыз!",
+            backToHomeButton: "Басты бетке",
+            backToHomeAria: "Басты бетке",
+            goBackHomeAria: "Басты бетке оралу",
+            goBackPreviousAria: "Алдыңғы қадамға оралу",
+            switchLanguageTo: "Тілді ауыстыру",
+            stepOf: (step: number, total: number) => `${total}-ден ${step}-қадам`,
+          }
+        : {
+            stepChooseCity: "Choose city",
+            stepChooseProcedure: "Choose procedure",
+            stepChooseDateTime: "Choose date & time",
+            stepYourDetails: "Your details",
+            city: "City",
+            method: "Method",
+            methodWax: "Wax",
+            methodLaser: "Laser",
+            category: "Category",
+            services: "Services",
+            serviceSingular: "Service",
+            servicesSelected: "services selected",
+            date: "Date",
+            time: "Time",
+            dateTime: "Date & Time",
+            chooseCityTitle: "Choose city",
+            chooseCitySubtitle: "Select where you want to book",
+            opensWhatsAppBooking: "Opens WhatsApp booking",
+            astanaWhatsAppMessage: "Hi! I want to book in Astana.",
+            astanaWhatsAppAria: "Book Astana on WhatsApp",
+            chooseProcedureTitle: "Choose procedure",
+            chooseProcedureSubtitle: "Method + category + multiple services",
+            serviceMethodAria: "Service method",
+            searchServicesAria: "Search services",
+            searchServicesPlaceholder: "Search service",
+            comboTag: "SIGNATURE COMBO",
+            minutesShort: "min",
+            noServicesFound: "No services found.",
+            chooseSectionError: "Please choose a section and at least one service.",
+            chooseDateTitle: "Choose date & time",
+            chooseDateSubtitle: "Available slots for next 7 days",
+            pickDayHint: "Pick a day to reveal available times.",
+            chooseTimeAria: "Choose time",
+            clientDetailsTitle: "Client details",
+            clientDetailsSubtitle: "Confirm your booking information",
+            fullName: "Full name",
+            phone: "Phone",
+            emailOptional: "Email (optional)",
+            commentOptional: "Comment (optional)",
+            useFormat: "Use format",
+            policyAgree: "I agree to cancellation policy",
+            policyAgreeAria: "Agree to cancellation policy",
+            bookingSummary: "BOOKING SUMMARY",
+            total: "Total",
+            back: "Back",
+            continue: "Continue",
+            confirmBooking: "Confirm booking",
+            booked: "Booked!",
+            backToHomeButton: "Back to home",
+            backToHomeAria: "Back to home",
+            goBackHomeAria: "Go back to home",
+            goBackPreviousAria: "Go back to previous step",
+            switchLanguageTo: "Switch language to",
+            stepOf: (step: number, total: number) => `Step ${step} of ${total}`,
+          };
+  const steps = [
+    t.stepChooseCity,
+    t.stepChooseProcedure,
+    t.stepChooseDateTime,
+    t.stepYourDetails,
+  ] as const;
+  const availability = useMemo(() => generateAvailability(locale), [locale]);
 
   const [state, dispatch] = useReducer(reducer, {
     currentStep: 0,
@@ -523,7 +725,7 @@ export function BookingWizardMobile() {
     selections: {
       city: "pavlodar",
       method: "wax",
-      categoryId: "signature",
+      categoryId: "legs",
       serviceIds: [],
       dateISO: "",
       time: "",
@@ -535,22 +737,9 @@ export function BookingWizardMobile() {
     },
   });
 
-  const comboName =
-    locale === "ru"
-      ? "Идеальный силуэт"
-      : locale === "kz"
-        ? "Мінсіз силуэт"
-        : "Perfect Silhouette";
-  const comboTag =
-    locale === "ru"
-      ? "СИГНАТУРНЫЙ КОМБО"
-      : locale === "kz"
-        ? "СИГНАТУРЛЫ КОМБО"
-        : "SIGNATURE COMBO";
-
   const availableServices = useMemo<BookingService[]>(() => {
     const selectedCity = state.selections.city || city;
-    const core = services
+    return services
       .filter(
         (service) =>
           !service.availableCities || service.availableCities.includes(selectedCity),
@@ -561,21 +750,10 @@ export function BookingWizardMobile() {
         name: service.name[locale],
         durationMin: service.duration,
         basePrice: service.price[selectedCity],
-        tags: service.tags ?? [],
+        oldBasePrice: service.id === "signature-combo" ? 14000 : undefined,
+        tags: (service.tags ?? []).filter((tag) => tag !== "signature-combo"),
       }));
-
-    const combo: BookingService = {
-      id: "signature-combo",
-      categoryId: "signature",
-      name: comboName,
-      durationMin: 45,
-      basePrice: 10000,
-      oldBasePrice: 14000,
-      tags: [comboTag, "most-booked"],
-    };
-
-    return [combo, ...core];
-  }, [city, comboName, comboTag, locale, services, state.selections.city]);
+  }, [city, locale, services, state.selections.city]);
 
   const availableCategories = useMemo(() => {
     return Array.from(
@@ -592,17 +770,15 @@ export function BookingWizardMobile() {
     const byCategory = availableServices.filter(
       (service) => service.categoryId === state.selections.categoryId,
     );
-
-    const prioritized = [...byCategory].sort((a, b) => {
+    const sorted = [...byCategory].sort((a, b) => {
       const aCombo = a.id === "signature-combo" ? 1 : 0;
       const bCombo = b.id === "signature-combo" ? 1 : 0;
       if (aCombo !== bCombo) return bCombo - aCombo;
       return a.basePrice - b.basePrice;
     });
-
-    if (!searchQuery.trim()) return prioritized;
+    if (!searchQuery.trim()) return sorted;
     const query = searchQuery.toLowerCase();
-    return prioritized.filter(
+    return sorted.filter(
       (service) =>
         service.name.toLowerCase().includes(query) ||
         service.tags.some((tag) => tag.toLowerCase().includes(query)),
@@ -623,8 +799,8 @@ export function BookingWizardMobile() {
   }, [selectedServices, state.selections.method]);
 
   const selectedDate = useMemo(
-    () => AVAILABILITY.find((day) => day.dateISO === state.selections.dateISO),
-    [state.selections.dateISO],
+    () => availability.find((day) => day.dateISO === state.selections.dateISO),
+    [availability, state.selections.dateISO],
   );
 
   const currentCity = state.selections.city || city;
@@ -632,26 +808,26 @@ export function BookingWizardMobile() {
   const validNow = isStepValid(state.currentStep, state);
 
   const chips = [
-    { label: `City: ${cityLabel}`, step: 0, visible: Boolean(currentCity) },
+    { label: `${t.city}: ${cityLabel}`, step: 0, visible: Boolean(currentCity) },
     {
-      label: `Method: ${state.selections.method === "wax" ? "Wax" : "Laser"}`,
+      label: `${t.method}: ${state.selections.method === "wax" ? t.methodWax : t.methodLaser}`,
       step: 1,
       visible: true,
     },
     {
       label: selectedCategoryLabel
-        ? `Category: ${selectedCategoryLabel}`
-        : "Category",
+        ? `${t.category}: ${selectedCategoryLabel}`
+        : t.category,
       step: 1,
       visible: Boolean(selectedCategoryLabel),
     },
     {
       label:
         selectedServices.length === 0
-          ? "Services"
+          ? t.services
           : selectedServices.length === 1
-            ? `Service: ${selectedServices[0].name}`
-            : `${selectedServices.length} services`,
+            ? `${t.serviceSingular}: ${selectedServices[0].name}`
+            : `${selectedServices.length} ${t.servicesSelected}`,
       step: 1,
       visible: selectedServices.length > 0,
     },
@@ -659,7 +835,7 @@ export function BookingWizardMobile() {
       label:
         selectedDate && state.selections.time
           ? `${selectedDate.dateLabel} ${state.selections.time}`
-          : "Date & Time",
+          : t.dateTime,
       step: 2,
       visible: Boolean(selectedDate && state.selections.time),
     },
@@ -679,7 +855,7 @@ export function BookingWizardMobile() {
       return;
     }
     setShowStepError(false);
-    if (state.currentStep < STEPS.length - 1) {
+    if (state.currentStep < steps.length - 1) {
       dispatch({ type: "NEXT" });
     }
   };
@@ -722,14 +898,14 @@ export function BookingWizardMobile() {
       <main className="min-h-screen bg-gradient-to-b from-[#fffdfa] via-[#fff8f8] to-[#fff1f6] px-4 pb-8 pt-6">
         <div className="mx-auto flex min-h-[86vh] w-full max-w-[430px] flex-col items-center justify-center rounded-[28px] border border-zinc-200/80 bg-white/90 p-8 text-center shadow-[0_28px_56px_rgba(24,24,27,0.08)]">
           <CheckCircle2 className="h-16 w-16 text-zinc-900" aria-hidden="true" />
-          <h1 className="mt-5 font-display text-4xl text-zinc-900">Booked!</h1>
+          <h1 className="mt-5 font-display text-4xl text-zinc-900">{t.booked}</h1>
           <p className="mt-2 text-sm text-zinc-600">
-            {selectedDate?.dayLabel}, {selectedDate?.dateLabel} at {state.selections.time}
+            {selectedDate?.dayLabel}, {selectedDate?.dateLabel} {t.time.toLowerCase()}: {state.selections.time}
           </p>
           <p className="text-sm text-zinc-600">
             {selectedServices.length === 1
               ? selectedServices[0].name
-              : `${selectedServices.length} services selected`}
+              : `${selectedServices.length} ${t.servicesSelected}`}
           </p>
           <p className="text-sm text-zinc-600">{cityLabel}</p>
 
@@ -738,7 +914,7 @@ export function BookingWizardMobile() {
             className="mt-8 w-full rounded-full bg-zinc-900 px-5 py-3 text-sm font-medium text-white transition hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
             onClick={() => router.push("/")}
           >
-            Back to home
+            {t.backToHomeButton}
           </button>
         </div>
       </main>
@@ -750,13 +926,20 @@ export function BookingWizardMobile() {
       <div className="mx-auto w-full max-w-[430px]">
         <ProgressHeader
           step={state.currentStep}
-          total={STEPS.length}
+          total={steps.length}
           onBack={handleBack}
           chips={chips}
           onJumpToStep={(step) => dispatch({ type: "SET_STEP", step })}
           locale={locale}
           setLocale={setLocale}
           homeHref="/"
+          labels={{
+            goBackHome: t.goBackHomeAria,
+            goBackPrevious: t.goBackPreviousAria,
+            switchLanguageTo: t.switchLanguageTo,
+            backToHome: t.backToHomeAria,
+            stepOf: t.stepOf,
+          }}
         />
 
         <div className="relative mt-4 overflow-hidden">
@@ -771,15 +954,15 @@ export function BookingWizardMobile() {
             >
               {state.currentStep === 0 ? (
                 <StepContainer
-                  title="Choose city"
-                  subtitle="Select where you want to book"
+                  title={t.chooseCityTitle}
+                  subtitle={t.chooseCitySubtitle}
                 >
                   <div className="space-y-3">
                     <a
-                      href={buildWhatsAppLink("Hi! I want to book in Astana.")}
+                      href={buildWhatsAppLink(t.astanaWhatsAppMessage)}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label="Book Astana on WhatsApp"
+                      aria-label={t.astanaWhatsAppAria}
                       className="block rounded-2xl border border-zinc-200 bg-zinc-50 p-4 text-left transition hover:border-[#25D366] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
                     >
                       <p className="font-semibold text-zinc-900">
@@ -788,7 +971,7 @@ export function BookingWizardMobile() {
                       <p className="mt-1 text-sm text-zinc-600">
                         {cityDetails.astana.schedule[locale]}
                       </p>
-                      <p className="mt-2 text-xs text-zinc-500">Opens WhatsApp booking</p>
+                      <p className="mt-2 text-xs text-zinc-500">{t.opensWhatsAppBooking}</p>
                     </a>
                     <OptionCard
                       selected={currentCity === "pavlodar"}
@@ -806,15 +989,15 @@ export function BookingWizardMobile() {
 
               {state.currentStep === 1 ? (
                 <StepContainer
-                  title="Choose procedure"
-                  subtitle="Method + category + multiple services"
+                  title={t.chooseProcedureTitle}
+                  subtitle={t.chooseProcedureSubtitle}
                 >
                   <div className="space-y-3">
                     <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-2">
                       <div
                         className="grid grid-cols-2 gap-2"
                         role="tablist"
-                        aria-label="Service method"
+                        aria-label={t.serviceMethodAria}
                       >
                         <button
                           type="button"
@@ -829,7 +1012,7 @@ export function BookingWizardMobile() {
                               : "bg-white text-zinc-700"
                           }`}
                         >
-                          Wax
+                          {t.methodWax}
                         </button>
                         <button
                           type="button"
@@ -844,7 +1027,7 @@ export function BookingWizardMobile() {
                               : "bg-white text-zinc-700"
                           }`}
                         >
-                          Laser
+                          {t.methodLaser}
                         </button>
                       </div>
                     </div>
@@ -865,8 +1048,8 @@ export function BookingWizardMobile() {
                     <label className="relative block">
                       <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
                       <input
-                        aria-label="Search services"
-                        placeholder="Search service"
+                        aria-label={t.searchServicesAria}
+                        placeholder={t.searchServicesPlaceholder}
                         value={searchQuery}
                         onChange={(event) => setSearchQuery(event.target.value)}
                         className="w-full rounded-xl border border-zinc-200 bg-zinc-50 px-9 py-2.5 text-sm text-zinc-800 outline-none placeholder:text-zinc-400 focus-visible:ring-2 focus-visible:ring-rose-300"
@@ -878,7 +1061,6 @@ export function BookingWizardMobile() {
                         const isSelected = state.selections.serviceIds.includes(
                           service.id,
                         );
-                        const isCombo = service.id === "signature-combo";
                         const price = getPrice(
                           service.basePrice,
                           state.selections.method,
@@ -886,6 +1068,7 @@ export function BookingWizardMobile() {
                         const oldPrice = service.oldBasePrice
                           ? getPrice(service.oldBasePrice, state.selections.method)
                           : undefined;
+                        const isCombo = service.id === "signature-combo";
 
                         return (
                           <button
@@ -908,7 +1091,7 @@ export function BookingWizardMobile() {
                               <div>
                                 {isCombo ? (
                                   <span className="inline-block rounded-full border border-rose-300 bg-rose-100 px-2 py-0.5 text-[10px] font-semibold tracking-[0.1em] text-rose-700">
-                                    {comboTag}
+                                    {t.comboTag}
                                   </span>
                                 ) : null}
                                 <p className="mt-1 font-medium">{service.name}</p>
@@ -917,7 +1100,7 @@ export function BookingWizardMobile() {
                                     isSelected ? "text-zinc-200" : "text-zinc-500"
                                   }`}
                                 >
-                                  {service.durationMin} min
+                                  {service.durationMin} {t.minutesShort}
                                 </p>
                               </div>
                               <div className="text-right">
@@ -952,12 +1135,12 @@ export function BookingWizardMobile() {
                       })}
                       {filteredServices.length === 0 ? (
                         <p className="rounded-xl border border-dashed border-zinc-300 px-3 py-6 text-center text-sm text-zinc-500">
-                          No services found.
+                          {t.noServicesFound}
                         </p>
                       ) : null}
                       {showStepError && state.currentStep === 1 && !validNow ? (
                         <p className="rounded-xl border border-zinc-300 bg-zinc-50 px-3 py-2 text-sm text-zinc-700">
-                          Please choose a section and at least one service.
+                          {t.chooseSectionError}
                         </p>
                       ) : null}
                     </div>
@@ -967,12 +1150,12 @@ export function BookingWizardMobile() {
 
               {state.currentStep === 2 ? (
                 <StepContainer
-                  title="Choose date & time"
-                  subtitle="Available slots for next 7 days"
+                  title={t.chooseDateTitle}
+                  subtitle={t.chooseDateSubtitle}
                 >
                   <div className="space-y-3">
                     <div className="flex gap-2 overflow-x-auto pb-1">
-                      {AVAILABILITY.map((day) => (
+                      {availability.map((day) => (
                         <button
                           key={day.dateISO}
                           type="button"
@@ -999,12 +1182,13 @@ export function BookingWizardMobile() {
                           label={slot}
                           selected={state.selections.time === slot}
                           onClick={() => dispatch({ type: "SET_TIME", time: slot })}
+                          chooseTimeAria={t.chooseTimeAria}
                         />
                       ))}
                     </div>
                     {!selectedDate ? (
                       <p className="text-sm text-zinc-500">
-                        Pick a day to reveal available times.
+                        {t.pickDayHint}
                       </p>
                     ) : null}
                   </div>
@@ -1013,12 +1197,12 @@ export function BookingWizardMobile() {
 
               {state.currentStep === 3 ? (
                 <StepContainer
-                  title="Client details"
-                  subtitle="Confirm your booking information"
+                  title={t.clientDetailsTitle}
+                  subtitle={t.clientDetailsSubtitle}
                 >
                   <div className="space-y-3">
                     <label className="block text-sm text-zinc-700">
-                      Full name
+                      {t.fullName}
                       <input
                         value={state.selections.fullName}
                         onChange={(event) =>
@@ -1030,12 +1214,12 @@ export function BookingWizardMobile() {
                         }
                         className="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
                         required
-                        aria-label="Full name"
+                        aria-label={t.fullName}
                       />
                     </label>
 
                     <label className="block text-sm text-zinc-700">
-                      Phone
+                      {t.phone}
                       <input
                         value={state.selections.phone}
                         onChange={(event) =>
@@ -1047,23 +1231,23 @@ export function BookingWizardMobile() {
                         }
                         className="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
                         required
-                        aria-label="Phone"
+                        aria-label={t.phone}
                         inputMode="tel"
                         pattern={KZ_PHONE_PATTERN}
                         placeholder={KZ_PHONE_EXAMPLE}
-                        title={`Use format ${KZ_PHONE_EXAMPLE}`}
+                        title={`${t.useFormat} ${KZ_PHONE_EXAMPLE}`}
                         maxLength={16}
                       />
                       {state.selections.phone &&
                       !isValidKzPhone(state.selections.phone) ? (
                         <p className="mt-1 text-xs text-rose-600">
-                          Use format {KZ_PHONE_EXAMPLE}
+                          {t.useFormat} {KZ_PHONE_EXAMPLE}
                         </p>
                       ) : null}
                     </label>
 
                     <label className="block text-sm text-zinc-700">
-                      Email (optional)
+                      {t.emailOptional}
                       <input
                         value={state.selections.email}
                         onChange={(event) =>
@@ -1074,13 +1258,13 @@ export function BookingWizardMobile() {
                           })
                         }
                         className="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
-                        aria-label="Email"
+                        aria-label={t.emailOptional}
                         inputMode="email"
                       />
                     </label>
 
                     <label className="block text-sm text-zinc-700">
-                      Comment (optional)
+                      {t.commentOptional}
                       <textarea
                         value={state.selections.comment}
                         onChange={(event) =>
@@ -1091,7 +1275,7 @@ export function BookingWizardMobile() {
                           })
                         }
                         className="mt-1 w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
-                        aria-label="Comment"
+                        aria-label={t.commentOptional}
                         rows={3}
                       />
                     </label>
@@ -1107,9 +1291,9 @@ export function BookingWizardMobile() {
                           })
                         }
                         className="mt-1 h-4 w-4 rounded border-zinc-300 text-zinc-900 focus:ring-rose-300"
-                        aria-label="Agree to cancellation policy"
+                        aria-label={t.policyAgreeAria}
                       />
-                      <span>I agree to cancellation policy</span>
+                      <span>{t.policyAgree}</span>
                     </label>
 
                     <SummaryReceipt
@@ -1119,6 +1303,20 @@ export function BookingWizardMobile() {
                       services={selectedServices}
                       date={selectedDate}
                       time={state.selections.time}
+                      labels={{
+                        city: t.city,
+                        method: t.method,
+                        methodWax: t.methodWax,
+                        methodLaser: t.methodLaser,
+                        category: t.category,
+                        services: t.services,
+                        serviceSingular: t.serviceSingular,
+                        servicesSelected: t.servicesSelected,
+                        date: t.date,
+                        time: t.time,
+                        bookingSummary: t.bookingSummary,
+                        total: t.total,
+                      }}
                     />
                   </div>
                 </StepContainer>
@@ -1135,7 +1333,7 @@ export function BookingWizardMobile() {
             onClick={handleBack}
             className="w-1/3 rounded-full border border-zinc-300 px-4 py-3 text-sm text-zinc-700 transition hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
           >
-            Back
+            {t.back}
           </button>
 
           {state.currentStep === 3 ? (
@@ -1145,7 +1343,7 @@ export function BookingWizardMobile() {
               disabled={!validNow}
               className="w-2/3 rounded-full bg-zinc-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
             >
-              Confirm booking
+              {t.confirmBooking}
             </button>
           ) : (
             <button
@@ -1157,7 +1355,7 @@ export function BookingWizardMobile() {
                   : "bg-zinc-600 hover:bg-zinc-700"
               }`}
             >
-              Continue
+              {t.continue}
             </button>
           )}
         </div>
