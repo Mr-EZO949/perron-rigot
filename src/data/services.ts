@@ -1,11 +1,11 @@
 import { City, Locale } from "@/lib/i18n";
 
 export type ServiceCategory =
-  | "signature"
-  | "bikini"
+  | "legs"
+  | "arms"
   | "body"
   | "face"
-  | "express";
+  | "male";
 
 export type Service = {
   id: string;
@@ -20,15 +20,15 @@ export type Service = {
 };
 
 export const categoryLabels: Record<ServiceCategory, Record<Locale, string>> = {
-  signature: {
-    en: "Signature Perron Rigot",
-    ru: "Фирменный Perron Rigot",
-    kz: "Perron Rigot қолтаңбасы",
+  legs: {
+    en: "Legs",
+    ru: "Ноги",
+    kz: "Аяқ",
   },
-  bikini: {
-    en: "Bikini + Intimate",
-    ru: "Бикини и интим",
-    kz: "Бикини және интим",
+  arms: {
+    en: "Arms & Underarms",
+    ru: "Руки и подмышки",
+    kz: "Қол және қолтық",
   },
   body: {
     en: "Body",
@@ -40,212 +40,285 @@ export const categoryLabels: Record<ServiceCategory, Record<Locale, string>> = {
     ru: "Лицо",
     kz: "Бет",
   },
-  express: {
-    en: "Express",
-    ru: "Экспресс",
-    kz: "Экспресс",
+  male: {
+    en: "Male Services",
+    ru: "Мужские услуги",
+    kz: "Ерлерге арналған",
   },
 };
 
 export const services: Service[] = [
   {
-    id: "signature-brazilian",
-    category: "signature",
+    id: "signature-combo",
+    category: "legs",
     name: {
-      en: "French Brazilian Ritual",
-      ru: "Французский бразильский ритуал",
-      kz: "Француздық бразиль рәсімі",
+      en: "Perfect Silhouette",
+      ru: "Идеальный силуэт",
+      kz: "Мінсіз силуэт",
     },
     description: {
-      en: "Perron Rigot hot wax, slow tempo, post-wax ice globes for calm, camera-ready skin.",
-      ru: "Горячий воск Perron Rigot, мягкий темп, охлаждающие шары после воска для спокойной кожи.",
-      kz: "Perron Rigot ыстық балауызы, баяу қарқын, мұзды домалақтармен тыныштандыру.",
+      en: "Bikini · underarms · legs to the knee",
+      ru: "Бикини · подмышки · ноги до колен",
+      kz: "Бикини · қолтық · тізеге дейінгі аяқ",
     },
-    duration: 40,
-    price: { astana: 18000, pavlodar: 16500 },
-    tags: ["most-booked"],
-    skinNote: "Sensitive-safe, ingrown prevention serum included.",
+    duration: 45,
+    price: { astana: 10000, pavlodar: 10000 },
+    tags: ["signature-combo"],
   },
   {
-    id: "signature-full-leg-bikini",
-    category: "signature",
+    id: "legs-to-knee",
+    category: "legs",
     name: {
-      en: "Full Leg + Brazilian",
-      ru: "Ноги полностью + бразильское",
-      kz: "Аяқ толық + бразиль",
+      en: "Legs to the knee",
+      ru: "Ноги до колена",
+      kz: "Тізеге дейін",
     },
     description: {
-      en: "Editorial-smooth legs and intimate zone, finished with rose-gold shimmer oil.",
-      ru: "Гладкие ноги и интимная зона с финальным маслом с розовым сиянием.",
-      kz: "Жібектей аяқтар және интим аймақ, раушан майымен аяқтау.",
+      en: "Lower leg waxing with a smooth finish.",
+      ru: "Эпиляция нижней части ног с гладким финишем.",
+      kz: "Аяқтың төменгі бөлігіне тегіс финишпен эпиляция.",
     },
-    duration: 75,
-    price: { astana: 32000, pavlodar: 29500 },
-    tags: ["shoot-ready"],
+    duration: 25,
+    price: { astana: 4000, pavlodar: 3500 },
   },
   {
-    id: "bikini-classic",
-    category: "bikini",
+    id: "legs-above-knee",
+    category: "legs",
     name: {
-      en: "Classic Bikini",
-      ru: "Бикини классика",
-      kz: "Классикалық бикини",
+      en: "Above the knee",
+      ru: "Ноги выше колена",
+      kz: "Тізеден жоғары",
     },
     description: {
-      en: "Clean lines with refined edges, ideal for first-timers and sensitive skin.",
-      ru: "Чёткие линии и аккуратные края — идеально для первой процедуры и чувствительной кожи.",
-      kz: "Анық сызықтар, сезімтал теріге және алғашқы рәсімге ыңғайлы.",
+      en: "Upper leg waxing for an even result.",
+      ru: "Эпиляция верхней части ног для ровного результата.",
+      kz: "Жоғарғы аяқ аймағына біркелкі нәтиже беретін эпиляция.",
     },
-    duration: 30,
-    price: { astana: 14000, pavlodar: 12500 },
-    skinNote: "Fragrance-free post care included.",
+    duration: 25,
+    price: { astana: 5000, pavlodar: 4500 },
   },
   {
-    id: "bikini-deep",
-    category: "bikini",
+    id: "legs-deep-bikini",
+    category: "legs",
     name: {
-      en: "Deep Bikini",
+      en: "Deep bikini",
       ru: "Глубокое бикини",
       kz: "Терең бикини",
     },
     description: {
-      en: "Deeper shape with feathered edges using Perron Rigot Cirépil.",
-      ru: "Более глубокая форма с мягкими краями на воске Perron Rigot Cirépil.",
-      kz: "Perron Rigot Cirépil балауызымен жұмсақ, терең пішін.",
-    },
-    duration: 35,
-    price: { astana: 16000, pavlodar: 14500 },
-  },
-  {
-    id: "body-full-leg",
-    category: "body",
-    name: {
-      en: "Full Leg",
-      ru: "Ноги полностью",
-      kz: "Аяқ толық",
-    },
-    description: {
-      en: "Glossy, even finish with oil-free post care so jeans slide on immediately.",
-      ru: "Ровная гладкость и уход без масел — джинсы можно надеть сразу.",
-      kz: "Тегіс әрі таза нәтиже, майсыз күтім — джинсты бірден киюге болады.",
-    },
-    duration: 45,
-    price: { astana: 19000, pavlodar: 17000 },
-    tags: ["editorial"],
-  },
-  {
-    id: "body-half-leg",
-    category: "body",
-    name: {
-      en: "Half Leg",
-      ru: "Ноги до колена",
-      kz: "Аяқ тізеге дейін",
-    },
-    description: {
-      en: "Lower or upper leg focus with refined, studio-polished finish.",
-      ru: "Нижняя или верхняя часть ног с безупречной студийной отделкой.",
-      kz: "Төменгі немесе жоғарғы аяққа назар, студиялық таза нәтиже.",
+      en: "Deep bikini waxing with a clean contour.",
+      ru: "Глубокая эпиляция бикини с аккуратным контуром.",
+      kz: "Таза контурмен терең бикини эпиляциясы.",
     },
     duration: 30,
-    price: { astana: 12000, pavlodar: 10500 },
+    price: { astana: 7000, pavlodar: 6500 },
   },
   {
-    id: "body-arms",
-    category: "body",
+    id: "arms-to-elbow",
+    category: "arms",
     name: {
-      en: "Arms",
+      en: "Arms to elbow",
+      ru: "Руки до локтя",
+      kz: "Шынтаққа дейін",
+    },
+    description: {
+      en: "Partial arm waxing up to the elbow.",
+      ru: "Частичная эпиляция рук до локтя.",
+      kz: "Шынтаққа дейінгі қол эпиляциясы.",
+    },
+    duration: 20,
+    price: { astana: 4000, pavlodar: 3500 },
+  },
+  {
+    id: "arms-full",
+    category: "arms",
+    name: {
+      en: "Full arms",
       ru: "Руки полностью",
       kz: "Қол толық",
     },
     description: {
-      en: "Mid-glow finish with light hydration for a photo-soft touch.",
-      ru: "Лёгкое сияние и увлажнение — кожа выглядит мягко в кадре.",
-      kz: "Жұмсақ жарқыл мен ылғал — кадрда мінсіз.",
+      en: "Complete arm waxing for a smooth finish.",
+      ru: "Полная эпиляция рук для гладкого результата.",
+      kz: "Толық қол эпиляциясы.",
     },
     duration: 30,
-    price: { astana: 11500, pavlodar: 9900 },
+    price: { astana: 7000, pavlodar: 6500 },
   },
   {
-    id: "body-underarm",
-    category: "express",
+    id: "arms-underarms",
+    category: "arms",
     name: {
       en: "Underarms",
       ru: "Подмышки",
       kz: "Қолтық",
     },
     description: {
-      en: "Quick, precise wax with cold compress finish for zero redness.",
-      ru: "Быстрая и точная эпиляция с холодным компрессом без покраснения.",
-      kz: "Жылдам және дәл балауыз, суық компреспен қызармайды.",
+      en: "Fast underarm waxing with gentle technique.",
+      ru: "Быстрая и деликатная эпиляция подмышек.",
+      kz: "Қолтық аймағына жылдам әрі нәзік эпиляция.",
     },
-    duration: 12,
-    price: { astana: 6500, pavlodar: 5500 },
-    tags: ["express"],
+    duration: 15,
+    price: { astana: 2000, pavlodar: 1800 },
   },
   {
-    id: "face-brows",
-    category: "face",
+    id: "body-stomach",
+    category: "body",
     name: {
-      en: "Brow Design + Tint",
-      ru: "Дизайн бровей + тонирование",
-      kz: "Қастар архитектурасы + бояу",
+      en: "Stomach",
+      ru: "Живот",
+      kz: "Іш",
     },
     description: {
-      en: "Mapping, waxing, and subtle tint to frame the eyes with editorial precision.",
-      ru: "Разметка, восковая коррекция и деликатный тон для идеальной формы.",
-      kz: "Белгілеу, балауыз, нәзік бояумен сәнді пішін.",
+      en: "Comfortable stomach-area waxing.",
+      ru: "Комфортная эпиляция зоны живота.",
+      kz: "Іш аймағына жайлы эпиляция.",
     },
-    duration: 35,
-    price: { astana: 10500, pavlodar: 9500 },
-    tags: ["brow-lab"],
-  },
-  {
-    id: "face-upperlip",
-    category: "face",
-    name: {
-      en: "Upper Lip Detail",
-      ru: "Верхняя губа",
-      kz: "Үстіңгі ерін",
-    },
-    description: {
-      en: "Micro-precision wax, soothing serum, zero shine finish.",
-      ru: "Точная восковая коррекция, успокаивающая сыворотка, матовый финиш.",
-      kz: "Дәл балауыз, тыныштандыратын сарысу, күңгірт аяқтау.",
-    },
-    duration: 10,
-    price: { astana: 3500, pavlodar: 3000 },
-  },
-  {
-    id: "face-combo",
-    category: "face",
-    name: {
-      en: "Camera-Ready Face Combo",
-      ru: "Комбо для лица",
-      kz: "Бет комбо",
-    },
-    description: {
-      en: "Brows + upper lip + sides with cooling gel to keep makeup flawless.",
-      ru: "Брови + верхняя губа + виски с охлаждающим гелем для идеального макияжа.",
-      kz: "Қастар + ерін үсті + самай, макияжға кедергісіз салқындатқыш гель.",
-    },
-    duration: 45,
-    price: { astana: 14500, pavlodar: 13000 },
+    duration: 20,
+    price: { astana: 5000, pavlodar: 4500 },
   },
   {
     id: "body-back",
     category: "body",
     name: {
-      en: "Upper Back",
-      ru: "Верхняя спина",
-      kz: "Жоғарғы арқа",
+      en: "Back",
+      ru: "Спина",
+      kz: "Арқа",
     },
     description: {
-      en: "Feathered blending for open-back looks with zero visible lines.",
-      ru: "Мягкое растушевывание для открытых спин без видимых границ.",
-      kz: "Ашық арқа үшін сызықсыз, жұмсақ өңдеу.",
+      en: "Back waxing with an even finish.",
+      ru: "Эпиляция спины с ровным финишем.",
+      kz: "Арқа аймағына біркелкі эпиляция.",
     },
-    duration: 25,
-    price: { astana: 12500, pavlodar: 11000 },
-    availableCities: ["astana"],
+    duration: 30,
+    price: { astana: 6000, pavlodar: 5500 },
+  },
+  {
+    id: "body-lower-back",
+    category: "body",
+    name: {
+      en: "Lower back",
+      ru: "Поясница",
+      kz: "Бел",
+    },
+    description: {
+      en: "Targeted lower-back waxing.",
+      ru: "Точечная эпиляция поясницы.",
+      kz: "Бел аймағына бағытталған эпиляция.",
+    },
+    duration: 15,
+    price: { astana: 3000, pavlodar: 2700 },
+  },
+  {
+    id: "face-upper-lip",
+    category: "face",
+    name: {
+      en: "Upper lip",
+      ru: "Верхняя губа",
+      kz: "Жоғарғы ерін",
+    },
+    description: {
+      en: "Precise upper-lip waxing.",
+      ru: "Точная эпиляция верхней губы.",
+      kz: "Жоғарғы ерінге дәл эпиляция.",
+    },
+    duration: 10,
+    price: { astana: 1000, pavlodar: 900 },
+  },
+  {
+    id: "face-chin",
+    category: "face",
+    name: {
+      en: "Chin",
+      ru: "Подбородок",
+      kz: "Иек",
+    },
+    description: {
+      en: "Chin-area waxing.",
+      ru: "Эпиляция зоны подбородка.",
+      kz: "Иек аймағына эпиляция.",
+    },
+    duration: 10,
+    price: { astana: 2000, pavlodar: 1800 },
+  },
+  {
+    id: "face-nose",
+    category: "face",
+    name: {
+      en: "Nose",
+      ru: "Нос",
+      kz: "Мұрын",
+    },
+    description: {
+      en: "Nose-area waxing with careful detail.",
+      ru: "Эпиляция зоны носа с аккуратной детализацией.",
+      kz: "Мұрын аймағына ұқыпты эпиляция.",
+    },
+    duration: 10,
+    price: { astana: 2000, pavlodar: 1800 },
+  },
+  {
+    id: "male-full-back",
+    category: "male",
+    name: {
+      en: "Full back",
+      ru: "Спина полностью",
+      kz: "Арқа толық",
+    },
+    description: {
+      en: "Complete back waxing for men.",
+      ru: "Полная мужская эпиляция спины.",
+      kz: "Ерлерге арналған толық арқа эпиляциясы.",
+    },
+    duration: 40,
+    price: { astana: 9000, pavlodar: 8200 },
+  },
+  {
+    id: "male-chest-stomach",
+    category: "male",
+    name: {
+      en: "Chest + stomach",
+      ru: "Грудь + живот",
+      kz: "Кеуде + іш",
+    },
+    description: {
+      en: "Combined chest and stomach waxing for men.",
+      ru: "Комплексная мужская эпиляция груди и живота.",
+      kz: "Ерлерге арналған кеуде мен іш аймағының кешенді эпиляциясы.",
+    },
+    duration: 35,
+    price: { astana: 8500, pavlodar: 7700 },
+  },
+  {
+    id: "male-shoulders",
+    category: "male",
+    name: {
+      en: "Shoulders",
+      ru: "Плечи",
+      kz: "Иық",
+    },
+    description: {
+      en: "Men's shoulder-area waxing.",
+      ru: "Мужская эпиляция зоны плеч.",
+      kz: "Ерлерге арналған иық аймағының эпиляциясы.",
+    },
+    duration: 20,
+    price: { astana: 5000, pavlodar: 4500 },
+  },
+  {
+    id: "male-neck-beard-line",
+    category: "male",
+    name: {
+      en: "Neck & beard line",
+      ru: "Шея и контур бороды",
+      kz: "Мойын және сақал контуры",
+    },
+    description: {
+      en: "Men's neck and beard line detailing.",
+      ru: "Мужская эпиляция шеи и контура бороды.",
+      kz: "Ерлерге арналған мойын және сақал контурын өңдеу.",
+    },
+    duration: 20,
+    price: { astana: 3800, pavlodar: 3400 },
   },
 ];
