@@ -21,7 +21,7 @@ const prosByLocale: Record<Locale, Pro[]> = {
       location: "Pavlodar Studio",
       description:
         "A precise, calming approach with focus on touch, wax temperature, and immaculate finishing. Each service is tailored to skin sensitivity, growth pattern, and your comfort from start to finish.",
-      image: "/albina-removebg-preview.png",
+      image: "/albina_pic.png",
     },
     {
       name: "Kamilla",
@@ -39,7 +39,7 @@ const prosByLocale: Record<Locale, Pro[]> = {
       location: "Студия Павлодар",
       description:
         "Альбина работает мягко и точно: внимательно контролирует температуру воска и доводит каждую зону до аккуратного финиша.",
-      image: "/albina-removebg-preview.png",
+      image: "/albina_pic.png",
     },
     {
       name: "Kamilla",
@@ -57,7 +57,7 @@ const prosByLocale: Record<Locale, Pro[]> = {
       location: "Павлодар студиясы",
       description:
         "Балауыз температурасын дәл бақылап, таза финишке бағытталған жұмсақ әрі нақты техника. Әр сеанс терінің сезімталдығына, түк өсу бағытына және жалпы жайлылығыңызға бейімделеді.",
-      image: "/albina-removebg-preview.png",
+      image: "/albina_pic.png",
     },
     {
       name: "Kamilla",
@@ -132,8 +132,8 @@ export function ProfessionalsSection() {
                         src={pro.image}
                         alt={pro.name}
                         fill
-                        className="object-cover scale-[1.08]"
-                        style={{ objectPosition: pro.name === "Albina" ? "50% 38%" : "50% 38%" }}
+                        className={pro.name === "Albina" ? "object-contain scale-[0.94]" : "object-cover scale-[1.08]"}
+                        style={{ objectPosition: pro.name === "Albina" ? "50% 50%" : "50% 38%" }}
                         sizes="(min-width:1024px) 50vw, 90vw"
                         priority={idx === 0}
                       />
