@@ -139,9 +139,9 @@ export function Header() {
         isVisible || isMobileMenuOpen ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <div className="section-shell mx-auto flex items-center justify-between gap-3 py-2 sm:py-3">
+      <div className="section-shell mx-auto flex items-center justify-between gap-3 py-2 sm:py-3 max-[380px]:gap-2 max-[380px]:!px-3">
         <Link href="/" aria-label="Home" className="block">
-          <div className="relative h-12 w-40 sm:h-12 sm:w-44">
+          <div className="relative h-12 w-40 sm:h-12 sm:w-44 max-[380px]:h-10 max-[380px]:w-28">
             <Image
               src="/albina_logo_traced_v2.svg"
               alt="Perron Rigot"
@@ -184,10 +184,10 @@ export function Header() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 max-[380px]:gap-1">
           <Link
             href="/booking"
-            className={`group inline-flex items-center gap-1.5 rounded-full border border-rose/30 bg-white/85 px-3 py-2 text-[11px] ${headerTextWeightClass} text-ink shadow-[0_6px_18px_rgba(0,0,0,0.12)] backdrop-blur transition hover:-translate-y-0.5 md:hidden`}
+            className={`group inline-flex items-center gap-1.5 rounded-full border border-rose/30 bg-white/85 px-3 py-2 text-[11px] ${headerTextWeightClass} text-ink shadow-[0_6px_18px_rgba(0,0,0,0.12)] backdrop-blur transition hover:-translate-y-0.5 md:hidden max-[380px]:hidden`}
           >
             <MessageCircle className="h-3.5 w-3.5" />
             {copy.hero.ctaPrimary}
@@ -200,7 +200,7 @@ export function Header() {
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-header-menu"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rose/30 bg-white/85 text-ink shadow-[0_6px_18px_rgba(0,0,0,0.1)] transition hover:bg-white md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rose/30 bg-white/85 text-ink shadow-[0_6px_18px_rgba(0,0,0,0.1)] transition hover:bg-white md:hidden max-[380px]:h-8 max-[380px]:w-8"
           >
             {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
