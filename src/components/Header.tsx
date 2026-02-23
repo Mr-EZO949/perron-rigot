@@ -17,6 +17,8 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const lastYRef = useRef(0);
   const lastTouchYRef = useRef<number | null>(null);
+  const mobileMenuRef = useRef<HTMLDivElement | null>(null);
+  const mobileMenuToggleRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     lastYRef.current = window.scrollY;
@@ -73,6 +75,23 @@ export function Header() {
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previousOverflow;
+    };
+  }, [isMobileMenuOpen]);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      if (mobileMenuRef.current?.contains(target)) return;
+      if (mobileMenuToggleRef.current?.contains(target)) return;
+      setIsMobileMenuOpen(false);
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
     };
   }, [isMobileMenuOpen]);
 
@@ -175,6 +194,7 @@ export function Header() {
             <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
           <button
+            ref={mobileMenuToggleRef}
             type="button"
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
             aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
@@ -196,6 +216,7 @@ export function Header() {
       </div>
 
       <div
+        ref={mobileMenuRef}
         id="mobile-header-menu"
         className={`border-t border-rose/15 bg-white/96 transition-[max-height,opacity] duration-300 md:hidden ${
           isMobileMenuOpen ? "max-h-[75vh] opacity-100" : "max-h-0 overflow-hidden opacity-0"
