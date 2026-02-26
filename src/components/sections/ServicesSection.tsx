@@ -73,14 +73,10 @@ export function ServicesSection() {
   const { locale } = useExperience();
 
   const [activeKey, setActiveKey] = useState("legs");
-  const [selectedCity, setSelectedCity] = useState<City>(() => {
-    if (typeof window === "undefined") return "pavlodar";
-    const storedCity = window.localStorage.getItem("pr_city");
-    return storedCity === "astana" || storedCity === "pavlodar" ? storedCity : "pavlodar";
-  });
+  const [selectedCity, setSelectedCity] = useState<City>("pavlodar");
 
   useEffect(() => {
-    localStorage.setItem("pr_city", selectedCity);
+    window.localStorage.setItem("pr_city", selectedCity);
   }, [selectedCity]);
 
   const heading =

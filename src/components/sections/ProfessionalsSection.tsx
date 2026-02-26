@@ -18,7 +18,7 @@ const prosByLocale: Record<Locale, Pro[]> = {
     {
       name: "Albina",
       role: "Founder",
-      location: "Pavlodar Studio",
+      location: "Pavlodar Center",
       description:
         "A precise, calming approach with focus on touch, wax temperature, and immaculate finishing. Each service is tailored to skin sensitivity, growth pattern, and your comfort from start to finish.",
       image: "/albina_pic.png",
@@ -26,7 +26,7 @@ const prosByLocale: Record<Locale, Pro[]> = {
     {
       name: "Kamilla",
       role: "Lead Waxing Artist",
-      location: "Astana Studio",
+      location: "Astana center",
       description:
         "Light hand, confident technique, and smooth results with a fast but gentle rhythm. Kamilla is known for clean contour work, consistent timing, and a relaxed studio experience.",
       image: "/kamilla_astana.png",
@@ -36,7 +36,7 @@ const prosByLocale: Record<Locale, Pro[]> = {
     {
       name: "Albina",
       role: "Основатель",
-      location: "Студия Павлодар",
+      location: "Pavlodar Center",
       description:
         "Альбина работает мягко и точно: внимательно контролирует температуру воска и доводит каждую зону до аккуратного финиша.",
       image: "/albina_pic.png",
@@ -44,7 +44,7 @@ const prosByLocale: Record<Locale, Pro[]> = {
     {
       name: "Kamilla",
       role: "Ведущий мастер",
-      location: "Студия Астана",
+      location: "Astana center",
       description:
         "Лёгкая рука, уверенная техника и гладкий результат в быстром, но деликатном ритме. Камилла особенно сильна в чистой форме контуров, стабильном темпе и спокойной атмосфере.",
       image: "/kamilla_astana.png",
@@ -54,7 +54,7 @@ const prosByLocale: Record<Locale, Pro[]> = {
     {
       name: "Albina",
       role: "Негізін қалаушы",
-      location: "Павлодар студиясы",
+      location: "Pavlodar Center",
       description:
         "Балауыз температурасын дәл бақылап, таза финишке бағытталған жұмсақ әрі нақты техника. Әр сеанс терінің сезімталдығына, түк өсу бағытына және жалпы жайлылығыңызға бейімделеді.",
       image: "/albina_pic.png",
@@ -62,7 +62,7 @@ const prosByLocale: Record<Locale, Pro[]> = {
     {
       name: "Kamilla",
       role: "Жетекші маман",
-      location: "Астана студиясы",
+      location: "Astana center",
       description:
         "Жеңіл қол, сенімді техника және тез, бірақ нәзік қарқынмен тегіс нәтиже. Камилла контурды таза орындап, тұрақты ырғақ пен тыныш, жайлы атмосфераны сақтайды.",
       image: "/kamilla_astana.png",

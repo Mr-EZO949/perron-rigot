@@ -23,7 +23,7 @@ export function FooterSection() {
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
           <div>
             <p className="text-[11px] uppercase tracking-[0.26em] text-[rgba(29,15,24,0.58)] sm:text-xs">
-              PERRON RIGOT STUDIO
+              ALBINA CENTER
             </p>
           </div>
 
@@ -62,7 +62,7 @@ export function FooterSection() {
         </div>
 
         <p className="mt-12 text-[11px] tracking-[0.08em] text-[rgba(29,15,24,0.42)] sm:mt-14">
-          © 2026 Perron Rigot Studio
+          © 2026 Albina Center
         </p>
       </div>
     </footer>
