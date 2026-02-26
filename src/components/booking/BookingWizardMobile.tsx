@@ -86,7 +86,7 @@ function toISODate(date: Date) {
   return `${y}-${m}-${d}`;
 }
 
-function generateAvailability(locale: Locale): AvailabilityDay[] {
+function generateAvailability(locale: Locale, city: City): AvailabilityDay[] {
   const resolvedLocale = LOCALE_TO_INTL[locale];
   const dayFormatter = new Intl.DateTimeFormat(resolvedLocale, { weekday: "short" });
   const dateFormatter = new Intl.DateTimeFormat(resolvedLocale, {
@@ -94,22 +94,32 @@ function generateAvailability(locale: Locale): AvailabilityDay[] {
     day: "numeric",
   });
 
-  const presetSlots = [
-    ["10:00", "11:15", "13:00", "15:30", "17:45"],
-    ["09:30", "10:45", "12:30", "16:00", "18:00"],
-    ["10:30", "12:00", "14:15", "16:30", "19:00"],
-  ];
+  const workingDaySlots =
+    city === "astana"
+      ? ["10:00", "11:30", "13:00", "15:00", "17:00", "19:00"]
+      : ["09:00", "10:30", "12:00", "13:30", "15:00", "16:30", "18:00", "19:30"];
+  const isTuesdayOff = city === "pavlodar";
+  const availability: AvailabilityDay[] = [];
+  let offset = 0;
 
-  return Array.from({ length: 7 }, (_, index) => {
+  while (availability.length < 7) {
     const date = new Date();
-    date.setDate(date.getDate() + index);
-    return {
+    date.setDate(date.getDate() + offset);
+    offset += 1;
+
+    if (isTuesdayOff && date.getDay() === 2) {
+      continue;
+    }
+
+    availability.push({
       dateISO: toISODate(date),
       dayLabel: dayFormatter.format(date),
       dateLabel: dateFormatter.format(date),
-      slots: presetSlots[index % presetSlots.length],
-    };
-  });
+      slots: workingDaySlots,
+    });
+  }
+
+  return availability;
 }
 
 function reducer(state: WizardState, action: Action): WizardState {
@@ -573,7 +583,8 @@ export function BookingWizardMobile() {
           noServicesFound: "Услуги не найдены.",
           chooseSectionError: "Выберите раздел и минимум одну услугу.",
           chooseDateTitle: "Выберите дату и время",
-          chooseDateSubtitle: "Доступные слоты на 7 дней вперед",
+          chooseDateSubtitle: "Рабочее время 09:00–20:00, вторник — выходной.",
+          chooseDateSubtitleAstana: "Рабочее время 10:00–21:00, без выходных.",
           pickDayHint: "Выберите день, чтобы увидеть свободное время.",
           chooseTimeAria: "Выбрать время",
           clientDetailsTitle: "Данные клиента",
@@ -630,7 +641,8 @@ export function BookingWizardMobile() {
             noServicesFound: "Қызметтер табылмады.",
             chooseSectionError: "Бөлімді және кемінде бір қызметті таңдаңыз.",
             chooseDateTitle: "Күн мен уақытты таңдаңыз",
-            chooseDateSubtitle: "Келесі 7 күнге бос уақыттар",
+            chooseDateSubtitle: "Жұмыс уақыты 09:00–20:00, сейсенбі — демалыс.",
+            chooseDateSubtitleAstana: "Жұмыс уақыты 10:00–21:00, демалыссыз.",
             pickDayHint: "Бос уақыттарды көру үшін күнді таңдаңыз.",
             chooseTimeAria: "Уақытты таңдау",
             clientDetailsTitle: "Клиент деректері",
@@ -686,7 +698,8 @@ export function BookingWizardMobile() {
             noServicesFound: "No services found.",
             chooseSectionError: "Please choose a section and at least one service.",
             chooseDateTitle: "Choose date & time",
-            chooseDateSubtitle: "Available slots for next 7 days",
+            chooseDateSubtitle: "Working hours are 09:00–20:00, Tuesday is off.",
+            chooseDateSubtitleAstana: "Working hours are 10:00–21:00, open daily.",
             pickDayHint: "Pick a day to reveal available times.",
             chooseTimeAria: "Choose time",
             clientDetailsTitle: "Client details",
@@ -717,7 +730,7 @@ export function BookingWizardMobile() {
     t.stepChooseDateTime,
     t.stepYourDetails,
   ] as const;
-  const availability = useMemo(() => generateAvailability(locale), [locale]);
+  const availability = useMemo(() => generateAvailability(locale, city), [city, locale]);
 
   const [state, dispatch] = useReducer(reducer, {
     currentStep: 0,
@@ -775,9 +788,11 @@ export function BookingWizardMobile() {
       : undefined;
 
   const filteredServices = useMemo(() => {
-    const byCategory = availableServices.filter(
-      (service) => service.categoryId === state.selections.categoryId,
-    );
+    const byCategory = availableServices.filter((service) => {
+      const hasCategory = Boolean(state.selections.categoryId);
+      if (!hasCategory) return service.id === "signature-combo";
+      return service.categoryId === state.selections.categoryId || service.id === "signature-combo";
+    });
     const sorted = [...byCategory].sort((a, b) => {
       const aCombo = a.id === "signature-combo" ? 1 : 0;
       const bCombo = b.id === "signature-combo" ? 1 : 0;
@@ -813,6 +828,8 @@ export function BookingWizardMobile() {
 
   const currentCity = state.selections.city || city;
   const cityLabel = cityDetails[currentCity].label[locale];
+  const dateStepSubtitle =
+    currentCity === "astana" ? t.chooseDateSubtitleAstana : t.chooseDateSubtitle;
   const validNow = isStepValid(state.currentStep, state);
 
   const chips = [
@@ -1159,7 +1176,7 @@ export function BookingWizardMobile() {
               {state.currentStep === 2 ? (
                 <StepContainer
                   title={t.chooseDateTitle}
-                  subtitle={t.chooseDateSubtitle}
+                  subtitle={dateStepSubtitle}
                 >
                   <div className="space-y-3">
                     <div className="flex gap-2 overflow-x-auto pb-1">

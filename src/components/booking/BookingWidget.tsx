@@ -74,6 +74,7 @@ export function BookingWidget() {
           notes: "Комментарий",
           useFormat: "Используйте формат",
           chooseSlot: "Выберите время",
+          dayOffTuesday: "Во вторник студия не работает. Выберите другой день.",
           optional: "Необязательно",
           sending: "Отправка...",
           finishInAlteg: "Завершите запись в Alteg:",
@@ -96,6 +97,7 @@ export function BookingWidget() {
             notes: "Ескерту",
             useFormat: "Формат",
             chooseSlot: "Уақытты таңдаңыз",
+            dayOffTuesday: "Сейсенбі — демалыс күні. Басқа күнді таңдаңыз.",
             optional: "Қосымша",
             sending: "Жіберілуде...",
             finishInAlteg: "Жазылуды Alteg ішінде аяқтаңыз:",
@@ -117,6 +119,7 @@ export function BookingWidget() {
             notes: "Notes",
             useFormat: "Use format",
             chooseSlot: "Choose a slot",
+            dayOffTuesday: "Tuesday is a day off. Please choose another day.",
             optional: "Optional",
             sending: "Sending...",
             finishInAlteg: "Finish booking in Alteg:",
@@ -124,6 +127,9 @@ export function BookingWidget() {
             bookingRequest: "Booking request",
             couldNotSubmit: "We could not submit the form. Please try WhatsApp.",
           };
+
+  const isTuesdayOff = city === "pavlodar" && date ? new Date(`${date}T00:00:00`).getDay() === 2 : false;
+  const availableTimeSlots = isTuesdayOff ? [] : timeSlots[city];
 
   const handleCityChange = (value: City) => {
     setCity(value);
@@ -140,6 +146,10 @@ export function BookingWidget() {
     event.preventDefault();
     if (!selectedService || !date || !time || !name || !phone) {
       setFeedback(ui.completeRequired);
+      return;
+    }
+    if (isTuesdayOff) {
+      setFeedback(ui.dayOffTuesday);
       return;
     }
     if (!isValidKzPhone(phone)) {
@@ -241,7 +251,13 @@ export function BookingWidget() {
                   type="date"
                   value={date}
                   min={today}
-                  onChange={(e) => setDate(e.target.value)}
+                  onChange={(e) => {
+                    const nextDate = e.target.value;
+                    setDate(nextDate);
+                    if (new Date(`${nextDate}T00:00:00`).getDay() === 2) {
+                      setTime("");
+                    }
+                  }}
                   className="w-full bg-transparent text-cream outline-none"
                   required
                 />
@@ -254,10 +270,11 @@ export function BookingWidget() {
                 <select
                   value={time}
                   onChange={(e) => setTime(e.target.value)}
+                  disabled={isTuesdayOff}
                   className="w-full bg-transparent text-cream outline-none"
                 >
-                  <option value="">{ui.chooseSlot}</option>
-                  {timeSlots[city].map((slot) => (
+                  <option value="">{isTuesdayOff ? ui.dayOffTuesday : ui.chooseSlot}</option>
+                  {availableTimeSlots.map((slot) => (
                     <option key={slot} value={slot}>
                       {slot}
                     </option>

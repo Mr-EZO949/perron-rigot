@@ -37,7 +37,7 @@ const ExperienceContext = createContext<ExperienceContextValue | null>(null);
 const WHATSAPP_NUMBER =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+7 702 999 9483";
 const ASTANA_BOOKING_WHATSAPP_NUMBER =
-  process.env.NEXT_PUBLIC_ASTANA_BOOKING_WHATSAPP_NUMBER || "+77770000000";
+  process.env.NEXT_PUBLIC_ASTANA_BOOKING_WHATSAPP_NUMBER || "+7 775 555 5160";
 
 export const ExperienceProvider = ({
   children,

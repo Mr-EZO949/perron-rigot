@@ -148,9 +148,9 @@ export const cityCopy: Record<
     phone: "+7 702 999 9483",
     map: "https://maps.app.goo.gl/placeholder-pavlodar",
     schedule: {
-      en: "09:00–20:00 Mon–Sat",
-      ru: "09:00–20:00 пн–сб",
-      kz: "Дс–Сб 09:00–20:00",
+      en: "09:00–20:00 Wed–Mon (Tue off)",
+      ru: "09:00–20:00 ср–пн (вт — выходной)",
+      kz: "09:00–20:00 сәр–дс (сейсенбі — демалыс)",
     },
   },
 };
@@ -628,5 +628,5 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
 
 export const timeSlots: Record<City, string[]> = {
   astana: ["10:00", "11:30", "13:00", "15:00", "17:00", "19:00"],
-  pavlodar: ["09:00", "10:30", "12:00", "14:00", "16:00", "18:30"],
+  pavlodar: ["09:00", "10:30", "12:00", "13:30", "15:00", "16:30", "18:00", "19:30"],
 };
