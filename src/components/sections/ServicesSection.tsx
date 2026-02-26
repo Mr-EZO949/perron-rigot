@@ -274,18 +274,22 @@ export function ServicesSection() {
           {
             name: locale === "ru" ? "Спина полностью" : locale === "kz" ? "Арқа толық" : "Full back",
             price: { astana: 9000, pavlodar: 8200 },
+            availableCities: ["pavlodar"],
           },
           {
             name: locale === "ru" ? "Грудь + живот" : locale === "kz" ? "Кеуде + іш" : "Chest + stomach",
             price: { astana: 8500, pavlodar: 7700 },
+            availableCities: ["pavlodar"],
           },
           {
             name: locale === "ru" ? "Плечи" : locale === "kz" ? "Иық" : "Shoulders",
             price: { astana: 5000, pavlodar: 4500 },
+            availableCities: ["pavlodar"],
           },
           {
             name: locale === "ru" ? "Шея и контур бороды" : locale === "kz" ? "Мойын және сақал контуры" : "Neck & beard line",
             price: { astana: 3800, pavlodar: 3400 },
+            availableCities: ["pavlodar"],
           },
         ],
         icon: Shield,
@@ -296,6 +300,7 @@ export function ServicesSection() {
   );
 
   const activeCategory = categories.find((cat) => cat.key === activeKey) ?? categories[0];
+  const isMaleCategorySelected = activeCategory.key === "male";
   const backgroundSrc = activeCategory.background.startsWith("/")
     ? activeCategory.background
     : `/${activeCategory.background}`;
@@ -351,7 +356,12 @@ export function ServicesSection() {
                 return (
                   <button
                     key={cat.key}
-                    onClick={() => setActiveKey(cat.key)}
+                    onClick={() => {
+                      setActiveKey(cat.key);
+                      if (cat.key === "male") {
+                        setSelectedCity("pavlodar");
+                      }
+                    }}
                     className={`min-w-[196px] flex-none rounded-full px-5 py-3 text-[14px] font-semibold transition sm:min-w-[212px] sm:px-6 sm:py-3.5 ${
                       isActive
                         ? isMale
@@ -393,10 +403,16 @@ export function ServicesSection() {
               <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-[rgba(29,15,24,0.55)] sm:text-[12px]">
                 <button
                   type="button"
-                  onClick={() => setSelectedCity("astana")}
+                  onClick={() => {
+                    if (isMaleCategorySelected) return;
+                    setSelectedCity("astana");
+                  }}
+                  disabled={isMaleCategorySelected}
                   aria-pressed={selectedCity === "astana"}
                   className={`relative pb-1 transition-colors ${
-                    selectedCity === "astana"
+                    isMaleCategorySelected
+                      ? "cursor-not-allowed text-[rgba(29,15,24,0.25)]"
+                      : selectedCity === "astana"
                       ? "text-[rgba(29,15,24,0.9)]"
                       : "text-[rgba(29,15,24,0.4)] hover:text-[rgba(29,15,24,0.7)]"
                   }`}
@@ -404,7 +420,7 @@ export function ServicesSection() {
                   {cityLabel("astana")}
                   <span
                     className={`absolute -bottom-0.5 left-0 right-0 h-px origin-left bg-[rgba(58,44,41,0.65)] transition-transform duration-300 ${
-                      selectedCity === "astana" ? "scale-x-100" : "scale-x-0"
+                      !isMaleCategorySelected && selectedCity === "astana" ? "scale-x-100" : "scale-x-0"
                     }`}
                   />
                 </button>

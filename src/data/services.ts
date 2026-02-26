@@ -340,6 +340,7 @@ export const services: Service[] = [
     },
     duration: 40,
     price: { astana: 9000, pavlodar: 8200 },
+    availableCities: ["pavlodar"],
   },
   {
     id: "male-chest-stomach",
@@ -356,6 +357,7 @@ export const services: Service[] = [
     },
     duration: 35,
     price: { astana: 8500, pavlodar: 7700 },
+    availableCities: ["pavlodar"],
   },
   {
     id: "male-shoulders",
@@ -372,6 +374,7 @@ export const services: Service[] = [
     },
     duration: 20,
     price: { astana: 5000, pavlodar: 4500 },
+    availableCities: ["pavlodar"],
   },
   {
     id: "male-neck-beard-line",
@@ -388,5 +391,6 @@ export const services: Service[] = [
     },
     duration: 20,
     price: { astana: 3800, pavlodar: 3400 },
+    availableCities: ["pavlodar"],
   },
 ];
