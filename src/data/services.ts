@@ -62,7 +62,7 @@ export const services: Service[] = [
       kz: "Бикини · қолтық · тізеге дейінгі аяқ",
     },
     duration: 45,
-    price: { astana: 10000, pavlodar: 10000 },
+    price: { astana: 15000, pavlodar: 10000 },
     tags: ["signature-combo"],
   },
   {
@@ -79,7 +79,7 @@ export const services: Service[] = [
       kz: "Аяқтың төменгі бөлігіне тегіс финишпен эпиляция.",
     },
     duration: 25,
-    price: { astana: 4000, pavlodar: 3500 },
+    price: { astana: 5000, pavlodar: 3500 },
   },
   {
     id: "legs-above-knee",
@@ -95,7 +95,7 @@ export const services: Service[] = [
       kz: "Жоғарғы аяқ аймағына біркелкі нәтиже беретін эпиляция.",
     },
     duration: 25,
-    price: { astana: 5000, pavlodar: 4500 },
+    price: { astana: 7000, pavlodar: 4500 },
   },
   {
     id: "legs-deep-bikini",
@@ -111,7 +111,7 @@ export const services: Service[] = [
       kz: "Таза контурмен терең бикини эпиляциясы.",
     },
     duration: 30,
-    price: { astana: 7000, pavlodar: 6500 },
+    price: { astana: 8000, pavlodar: 6500 },
   },
   {
     id: "arms-to-elbow",
@@ -127,7 +127,7 @@ export const services: Service[] = [
       kz: "Шынтаққа дейінгі қол эпиляциясы.",
     },
     duration: 20,
-    price: { astana: 4000, pavlodar: 3500 },
+    price: { astana: 5000, pavlodar: 3500 },
   },
   {
     id: "arms-full",
@@ -143,7 +143,7 @@ export const services: Service[] = [
       kz: "Толық қол эпиляциясы.",
     },
     duration: 30,
-    price: { astana: 7000, pavlodar: 6500 },
+    price: { astana: 8000, pavlodar: 6500 },
   },
   {
     id: "arms-underarms",
@@ -159,23 +159,23 @@ export const services: Service[] = [
       kz: "Қолтық аймағына жылдам әрі нәзік эпиляция.",
     },
     duration: 15,
-    price: { astana: 2000, pavlodar: 1800 },
+    price: { astana: 3000, pavlodar: 1800 },
   },
   {
     id: "body-stomach",
     category: "body",
     name: {
-      en: "Stomach",
-      ru: "Живот",
-      kz: "Іш",
+      en: "Full stomach",
+      ru: "Живот полностью",
+      kz: "Іш толық",
     },
     description: {
-      en: "Comfortable stomach-area waxing.",
-      ru: "Комфортная эпиляция зоны живота.",
-      kz: "Іш аймағына жайлы эпиляция.",
+      en: "Full stomach-area waxing.",
+      ru: "Полная эпиляция зоны живота.",
+      kz: "Іш аймағына толық эпиляция.",
     },
     duration: 20,
-    price: { astana: 5000, pavlodar: 4500 },
+    price: { astana: 7000, pavlodar: 4500 },
   },
   {
     id: "body-back",
@@ -191,7 +191,7 @@ export const services: Service[] = [
       kz: "Арқа аймағына біркелкі эпиляция.",
     },
     duration: 30,
-    price: { astana: 6000, pavlodar: 5500 },
+    price: { astana: 8000, pavlodar: 5500 },
   },
   {
     id: "body-lower-back",
@@ -214,7 +214,7 @@ export const services: Service[] = [
     category: "face",
     name: {
       en: "Upper lip",
-      ru: "Верхняя губа",
+      ru: "Усики",
       kz: "Жоғарғы ерін",
     },
     description: {
@@ -223,7 +223,7 @@ export const services: Service[] = [
       kz: "Жоғарғы ерінге дәл эпиляция.",
     },
     duration: 10,
-    price: { astana: 1000, pavlodar: 900 },
+    price: { astana: 2000, pavlodar: 900 },
   },
   {
     id: "face-chin",
@@ -256,6 +256,74 @@ export const services: Service[] = [
     },
     duration: 10,
     price: { astana: 2000, pavlodar: 1800 },
+  },
+  {
+    id: "body-buttocks",
+    category: "body",
+    name: {
+      en: "Buttocks",
+      ru: "Ягодицы",
+      kz: "Бөксе",
+    },
+    description: {
+      en: "Buttocks-area waxing for a smooth finish.",
+      ru: "Эпиляция зоны ягодиц для гладкого результата.",
+      kz: "Бөксе аймағына тегіс нәтиже беретін эпиляция.",
+    },
+    duration: 20,
+    price: { astana: 5000, pavlodar: 5000 },
+    availableCities: ["astana"],
+  },
+  {
+    id: "body-neck",
+    category: "body",
+    name: {
+      en: "Neck",
+      ru: "Шея",
+      kz: "Мойын",
+    },
+    description: {
+      en: "Neck-area waxing with careful detailing.",
+      ru: "Эпиляция шеи с аккуратной детализацией.",
+      kz: "Мойын аймағына ұқыпты эпиляция.",
+    },
+    duration: 15,
+    price: { astana: 2500, pavlodar: 2500 },
+    availableCities: ["astana"],
+  },
+  {
+    id: "face-forehead",
+    category: "face",
+    name: {
+      en: "Forehead",
+      ru: "Лоб",
+      kz: "Маңдай",
+    },
+    description: {
+      en: "Forehead waxing for a clean and even line.",
+      ru: "Эпиляция лба для чистой и ровной линии.",
+      kz: "Маңдай аймағына таза және біркелкі сызық үшін эпиляция.",
+    },
+    duration: 10,
+    price: { astana: 2000, pavlodar: 2000 },
+    availableCities: ["astana"],
+  },
+  {
+    id: "face-sideburns",
+    category: "face",
+    name: {
+      en: "Sideburns",
+      ru: "Баки",
+      kz: "Самай шашы",
+    },
+    description: {
+      en: "Sideburn-area waxing with precise contouring.",
+      ru: "Эпиляция баков с точным контуром.",
+      kz: "Самай шашы аймағына дәл контурмен эпиляция.",
+    },
+    duration: 10,
+    price: { astana: 2000, pavlodar: 2000 },
+    availableCities: ["astana"],
   },
   {
     id: "male-full-back",

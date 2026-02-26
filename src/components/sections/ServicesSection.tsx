@@ -16,6 +16,7 @@ type PriceMap = {
 type ServiceItem = {
   name: string;
   price: PriceMap;
+  availableCities?: City[];
 };
 
 type Category = {
@@ -130,12 +131,12 @@ export function ServicesSection() {
             ? "Бикини · қолтық · тізеге дейінгі аяқ"
             : "Bikini · underarms · legs to the knee",
       price: {
-        astana: 10000,
+        astana: 15000,
         pavlodar: 10000,
       },
       originalPrice: {
-        astana: 14000,
-        pavlodar: 14000,
+        astana: 16000,
+        pavlodar: 11800,
       },
     }),
     [locale],
@@ -158,16 +159,16 @@ export function ServicesSection() {
         background: "aaaa.png",
         services: [
           {
+            name: locale === "ru" ? "Глубокое бикини" : locale === "kz" ? "Терең бикини" : "Deep bikini",
+            price: { astana: 8000, pavlodar: 6500 },
+          },
+          {
             name: locale === "ru" ? "Ноги до колена" : locale === "kz" ? "Тізеге дейін" : "Legs to the knee",
-            price: { astana: 4000, pavlodar: 3500 },
+            price: { astana: 5000, pavlodar: 3500 },
           },
           {
             name: locale === "ru" ? "Ноги выше колена" : locale === "kz" ? "Тізеден жоғары" : "Above the knee",
-            price: { astana: 5000, pavlodar: 4500 },
-          },
-          {
-            name: locale === "ru" ? "Глубокое бикини" : locale === "kz" ? "Терең бикини" : "Deep bikini",
-            price: { astana: 7000, pavlodar: 6500 },
+            price: { astana: 7000, pavlodar: 4500 },
           },
         ],
         icon: LegsIcon,
@@ -183,15 +184,15 @@ export function ServicesSection() {
         services: [
           {
             name: locale === "ru" ? "Руки до локтя" : locale === "kz" ? "Шынтаққа дейін" : "Arms to elbow",
-            price: { astana: 4000, pavlodar: 3500 },
+            price: { astana: 5000, pavlodar: 3500 },
           },
           {
             name: locale === "ru" ? "Руки полностью" : locale === "kz" ? "Қол толық" : "Full arms",
-            price: { astana: 7000, pavlodar: 6500 },
+            price: { astana: 8000, pavlodar: 6500 },
           },
           {
             name: locale === "ru" ? "Подмышки" : locale === "kz" ? "Қолтық" : "Underarms",
-            price: { astana: 2000, pavlodar: 1800 },
+            price: { astana: 3000, pavlodar: 1800 },
           },
         ],
         icon: Droplets,
@@ -204,16 +205,26 @@ export function ServicesSection() {
         background: "bodybg.png",
         services: [
           {
-            name: locale === "ru" ? "Живот" : locale === "kz" ? "Іш" : "Stomach",
-            price: { astana: 5000, pavlodar: 4500 },
+            name: locale === "ru" ? "Живот полностью" : locale === "kz" ? "Іш толық" : "Full stomach",
+            price: { astana: 7000, pavlodar: 4500 },
           },
           {
             name: locale === "ru" ? "Спина" : locale === "kz" ? "Арқа" : "Back",
-            price: { astana: 6000, pavlodar: 5500 },
+            price: { astana: 8000, pavlodar: 5500 },
           },
           {
             name: locale === "ru" ? "Поясница" : locale === "kz" ? "Бел" : "Lower back",
             price: { astana: 3000, pavlodar: 2700 },
+          },
+          {
+            name: locale === "ru" ? "Ягодицы" : locale === "kz" ? "Бөксе" : "Buttocks",
+            price: { astana: 5000, pavlodar: 5000 },
+            availableCities: ["astana"],
+          },
+          {
+            name: locale === "ru" ? "Шея" : locale === "kz" ? "Мойын" : "Neck",
+            price: { astana: 2500, pavlodar: 2500 },
+            availableCities: ["astana"],
           },
         ],
         icon: FemaleHipsIcon,
@@ -228,12 +239,22 @@ export function ServicesSection() {
         background: "aaaa.png",
         services: [
           {
-            name: locale === "ru" ? "Верхняя губа" : locale === "kz" ? "Жоғарғы ерін" : "Upper lip",
-            price: { astana: 1000, pavlodar: 900 },
+            name: locale === "ru" ? "Лоб" : locale === "kz" ? "Маңдай" : "Forehead",
+            price: { astana: 2000, pavlodar: 2000 },
+            availableCities: ["astana"],
+          },
+          {
+            name: locale === "ru" ? "Баки" : locale === "kz" ? "Самай шашы" : "Sideburns",
+            price: { astana: 2000, pavlodar: 2000 },
+            availableCities: ["astana"],
           },
           {
             name: locale === "ru" ? "Подбородок" : locale === "kz" ? "Иек" : "Chin",
             price: { astana: 2000, pavlodar: 1800 },
+          },
+          {
+            name: locale === "ru" ? "Усики" : locale === "kz" ? "Жоғарғы ерін" : "Upper lip",
+            price: { astana: 2000, pavlodar: 900 },
           },
           {
             name: locale === "ru" ? "Нос" : locale === "kz" ? "Мұрын" : "Nose",
@@ -282,7 +303,9 @@ export function ServicesSection() {
   const backgroundSrc = activeCategory.background.startsWith("/")
     ? activeCategory.background
     : `/${activeCategory.background}`;
-  const activeServices = activeCategory.services;
+  const activeServices = activeCategory.services.filter(
+    (item) => !item.availableCities || item.availableCities.includes(selectedCity),
+  );
   const formatPrice = (value: number) => `${value.toLocaleString("ru-RU")}₸`;
 
   return (

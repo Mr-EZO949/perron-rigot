@@ -739,6 +739,13 @@ export function BookingWizardMobile() {
 
   const availableServices = useMemo<BookingService[]>(() => {
     const selectedCity = state.selections.city || city;
+    const signatureComboOriginalPrice = ["legs-deep-bikini", "arms-underarms", "legs-to-knee"].reduce(
+      (sum, serviceId) => {
+        const linkedService = services.find((service) => service.id === serviceId);
+        return sum + (linkedService?.price[selectedCity] ?? 0);
+      },
+      0,
+    );
     return services
       .filter(
         (service) =>
@@ -750,7 +757,10 @@ export function BookingWizardMobile() {
         name: service.name[locale],
         durationMin: service.duration,
         basePrice: service.price[selectedCity],
-        oldBasePrice: service.id === "signature-combo" ? 14000 : undefined,
+        oldBasePrice:
+          service.id === "signature-combo" && signatureComboOriginalPrice > service.price[selectedCity]
+            ? signatureComboOriginalPrice
+            : undefined,
         tags: (service.tags ?? []).filter((tag) => tag !== "signature-combo"),
       }));
   }, [city, locale, services, state.selections.city]);
