@@ -236,7 +236,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       eyebrow: "French waxing • Editorial calm",
       title: "Modern Perron Rigot waxing",
       subtitle:
-        "Premium French Cirépil waxing in Astana and Pavlodar. Feathery technique. Gentle care. Cinematic results.",
+        "Across all our centers, both laser and wax are available. Choose what suits you best and enjoy smooth results every time.",
       micro: "No logins • WhatsApp confirmations • Sensitive-skin safe",
       ctaPrimary: "Book your session",
       ctaSecondary: "View services",
@@ -370,7 +370,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       eyebrow: "Французская депиляция • Спокойствие салона",
       title: "Современная восковая эпиляция Perron Rigot",
       subtitle:
-        "Премиальный французский Cirépil в Астане и Павлодаре. Лёгкая техника. Бережный уход. Кинематографичный результат.",
+        "Во всех наших центрах доступны и лазер, и воск. Выберите формат под себя и получайте гладкий результат каждый раз.",
       micro: "Без регистрации • Подтверждение в WhatsApp • Подходит для чувствительной кожи",
       ctaPrimary: "Записаться",
       ctaSecondary: "Смотреть услуги",
@@ -504,7 +504,7 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       eyebrow: "Француз балауызы • Сабырлы атмосфера",
       title: "Заманауи Perron Rigot балауызы",
       subtitle:
-        "Астана мен Павлодардағы француз Cirépil. Жеңіл техника. Жұмсақ күтім. Кинематографиялық нәтиже.",
+        "Барлық орталықтарымызда лазер де, балауыз да бар. Өзіңізге ыңғайлы әдісті таңдап, әр жолы тегіс нәтижеге қол жеткізіңіз.",
       micro: "Тіркелусіз • WhatsApp-та растау • Сезімтал теріге лайық",
       ctaPrimary: "Сеансқа жазылу",
       ctaSecondary: "Қызметтерді көру",

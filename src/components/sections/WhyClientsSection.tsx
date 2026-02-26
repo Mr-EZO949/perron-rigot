@@ -39,7 +39,7 @@ export function WhyClientsSection() {
 
   const features = copy.why.pillars.slice(0, 3);
   const eyebrow =
-    locale === "ru" ? "Почему Albina Studio" : locale === "kz" ? "Неге Albina Studio" : "Why Albina Studio";
+    locale === "ru" ? "Почему Albina center" : locale === "kz" ? "Неге Albina center" : "Why Albina center";
   const exploreLabel =
     locale === "ru" ? "Смотреть услуги" : locale === "kz" ? "Қызметтерді көру" : "View services";
   const handleServicesClick = (event: MouseEvent<HTMLAnchorElement>) => {
