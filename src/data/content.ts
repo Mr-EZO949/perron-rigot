@@ -125,7 +125,7 @@ export const cityCopy: Record<
       ru: "пр. Қашқан 17, 2 этаж",
       kz: "Қашқан даңғылы 17, 2-қабат",
     },
-    phone: "+7 707 000 70 07",
+    phone: "+7 702 999 9483",
     map: "https://maps.app.goo.gl/placeholder-astana",
     schedule: {
       en: "10:00–21:00 daily",
@@ -145,7 +145,7 @@ export const cityCopy: Record<
       ru: "ул. Сатпаева 54, бутик 3",
       kz: "Сатпаев көшесі 54, бутик 3",
     },
-    phone: "+7 701 200 44 22",
+    phone: "+7 702 999 9483",
     map: "https://maps.app.goo.gl/placeholder-pavlodar",
     schedule: {
       en: "09:00–20:00 Mon–Sat",
@@ -233,10 +233,10 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       manage: "Manage booking",
     },
     hero: {
-      eyebrow: "French waxing • Editorial calm",
+      eyebrow: "Премиальный воск • высококачественный лазер",
       title: "Modern Perron Rigot waxing",
       subtitle:
-        "Across all our centers, both laser and wax are available. Choose what suits you best and enjoy smooth results every time.",
+        "In our center, both laser and wax are available. Choose what suits you best and enjoy smooth results every time.",
       micro: "No logins • WhatsApp confirmations • Sensitive-skin safe",
       ctaPrimary: "Book your session",
       ctaSecondary: "View services",
@@ -367,10 +367,10 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       manage: "Управление записью",
     },
     hero: {
-      eyebrow: "Французская депиляция • Спокойствие салона",
+      eyebrow: "Премиальный воск • высококачественный лазер",
       title: "Современная восковая эпиляция Perron Rigot",
       subtitle:
-        "Во всех наших центрах доступны и лазер, и воск. Выберите формат под себя и получайте гладкий результат каждый раз.",
+        "В нашем центре доступны и лазер, и воск. Выберите формат под себя и получайте гладкий результат каждый раз.",
       micro: "Без регистрации • Подтверждение в WhatsApp • Подходит для чувствительной кожи",
       ctaPrimary: "Записаться",
       ctaSecondary: "Смотреть услуги",
@@ -501,10 +501,10 @@ export const contentByLocale: Record<Locale, SiteCopy> = {
       manage: "Жазбаны басқару",
     },
     hero: {
-      eyebrow: "Француз балауызы • Сабырлы атмосфера",
+      eyebrow: "Премиальный воск • высококачественный лазер",
       title: "Заманауи Perron Rigot балауызы",
       subtitle:
-        "Барлық орталықтарымызда лазер де, балауыз да бар. Өзіңізге ыңғайлы әдісті таңдап, әр жолы тегіс нәтижеге қол жеткізіңіз.",
+        "Біздің орталығымызда лазер де, балауыз да бар. Өзіңізге ыңғайлы әдісті таңдап, әр жолы тегіс нәтижеге қол жеткізіңіз.",
       micro: "Тіркелусіз • WhatsApp-та растау • Сезімтал теріге лайық",
       ctaPrimary: "Сеансқа жазылу",
       ctaSecondary: "Қызметтерді көру",

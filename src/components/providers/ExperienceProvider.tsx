@@ -29,13 +29,15 @@ type ExperienceContextValue = {
   services: typeof services;
   timeSlots: typeof timeSlots;
   formatPrice: (value: number) => string;
-  buildWhatsAppLink: (message: string) => string;
+  buildWhatsAppLink: (message: string, city?: City) => string;
 };
 
 const ExperienceContext = createContext<ExperienceContextValue | null>(null);
 
 const WHATSAPP_NUMBER =
-  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+77770000000";
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+7 702 999 9483";
+const ASTANA_BOOKING_WHATSAPP_NUMBER =
+  process.env.NEXT_PUBLIC_ASTANA_BOOKING_WHATSAPP_NUMBER || "+77770000000";
 
 export const ExperienceProvider = ({
   children,
@@ -46,10 +48,12 @@ export const ExperienceProvider = ({
   const [city, setCity] = useState<City>(defaultCity);
 
   const value = useMemo<ExperienceContextValue>(() => {
-    const buildWhatsAppLink = (message: string) =>
-      `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, "")}?text=${encodeURIComponent(
+    const buildWhatsAppLink = (message: string, city?: City) => {
+      const number = city === "astana" ? ASTANA_BOOKING_WHATSAPP_NUMBER : WHATSAPP_NUMBER;
+      return `https://wa.me/${number.replace(/\D/g, "")}?text=${encodeURIComponent(
         message,
       )}`;
+    };
 
     return {
       locale,

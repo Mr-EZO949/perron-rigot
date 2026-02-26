@@ -739,13 +739,10 @@ export function BookingWizardMobile() {
 
   const availableServices = useMemo<BookingService[]>(() => {
     const selectedCity = state.selections.city || city;
-    const signatureComboOriginalPrice = ["legs-deep-bikini", "arms-underarms", "legs-to-knee"].reduce(
-      (sum, serviceId) => {
-        const linkedService = services.find((service) => service.id === serviceId);
-        return sum + (linkedService?.price[selectedCity] ?? 0);
-      },
-      0,
-    );
+    const signatureComboOriginalPriceByCity: Record<City, number> = {
+      astana: 20000,
+      pavlodar: 14000,
+    };
     return services
       .filter(
         (service) =>
@@ -758,8 +755,9 @@ export function BookingWizardMobile() {
         durationMin: service.duration,
         basePrice: service.price[selectedCity],
         oldBasePrice:
-          service.id === "signature-combo" && signatureComboOriginalPrice > service.price[selectedCity]
-            ? signatureComboOriginalPrice
+          service.id === "signature-combo" &&
+          signatureComboOriginalPriceByCity[selectedCity] > service.price[selectedCity]
+            ? signatureComboOriginalPriceByCity[selectedCity]
             : undefined,
         tags: (service.tags ?? []).filter((tag) => tag !== "signature-combo"),
       }));
@@ -969,7 +967,7 @@ export function BookingWizardMobile() {
                 >
                   <div className="space-y-3">
                     <a
-                      href={buildWhatsAppLink(t.astanaWhatsAppMessage)}
+                      href={buildWhatsAppLink(t.astanaWhatsAppMessage, "astana")}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={t.astanaWhatsAppAria}

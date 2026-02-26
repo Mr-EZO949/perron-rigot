@@ -177,7 +177,7 @@ export function BookingWidget() {
       .filter(Boolean)
       .join("\n");
 
-    window.open(buildWhatsAppLink(message), "_blank");
+    window.open(buildWhatsAppLink(message, city), "_blank");
   };
 
   return (
@@ -371,6 +371,7 @@ export function BookingWidget() {
                   <a
                     href={buildWhatsAppLink(
                       `${ui.bookingRequest}: ${name} · ${selectedService?.name[locale]} · ${ui.date}: ${date} · ${ui.time}: ${time}. ${ui.finishInAlteg} ${manageLink}`,
+                      city,
                     )}
                     target="_blank"
                     rel="noreferrer"

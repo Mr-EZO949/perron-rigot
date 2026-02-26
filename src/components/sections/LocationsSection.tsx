@@ -73,7 +73,7 @@ const studios: Studio[] = [
       kz: "Дс–Жс · 10:00–20:00",
       en: "Mon–Sun · 10:00–20:00",
     },
-    phone: "+7 777 000 0000",
+    phone: "+7 702 999 9483",
     coords: { lat: 51.1694, lng: 71.4491 },
     mapUrl: "https://maps.google.com/maps?ll=51.1694,71.4491&z=12&output=embed&hl=ru&iwloc=near",
     openUrl:
@@ -111,7 +111,7 @@ const studios: Studio[] = [
       kz: "Дс–Жс · 10:00–20:00",
       en: "Mon–Sun · 10:00–20:00",
     },
-    phone: "+7 777 000 0000",
+    phone: "+7 702 999 9483",
     coords: { lat: 52.2873, lng: 76.9674 },
     mapUrl: "https://maps.google.com/maps?ll=52.2873,76.9674&z=12&output=embed&hl=ru&iwloc=near",
     openUrl:
@@ -121,7 +121,7 @@ const studios: Studio[] = [
 
 export function LocationsSection() {
   const { locale } = useExperience();
-  const [activeId, setActiveId] = useState<Studio["id"]>("astana");
+  const [activeId, setActiveId] = useState<Studio["id"]>("pavlodar");
   const activeStudio = useMemo(
     () => studios.find((studio) => studio.id === activeId) ?? studios[0],
     [activeId],

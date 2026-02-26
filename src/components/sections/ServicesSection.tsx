@@ -74,9 +74,9 @@ export function ServicesSection() {
 
   const [activeKey, setActiveKey] = useState("legs");
   const [selectedCity, setSelectedCity] = useState<City>(() => {
-    if (typeof window === "undefined") return "astana";
+    if (typeof window === "undefined") return "pavlodar";
     const storedCity = window.localStorage.getItem("pr_city");
-    return storedCity === "astana" || storedCity === "pavlodar" ? storedCity : "astana";
+    return storedCity === "astana" || storedCity === "pavlodar" ? storedCity : "pavlodar";
   });
 
   useEffect(() => {
@@ -104,9 +104,9 @@ export function ServicesSection() {
 
   const catalogLabel =
     locale === "ru"
-      ? "Премиальный воск"
+      ? "Роскошная эпиляция"
       : locale === "kz"
-        ? "Премиум балауыз"
+        ? "Премиум эпиляция"
         : "Luxury Waxing";
 
   const comboLabel =
@@ -135,8 +135,8 @@ export function ServicesSection() {
         pavlodar: 10000,
       },
       originalPrice: {
-        astana: 16000,
-        pavlodar: 11800,
+        astana: 20000,
+        pavlodar: 14000,
       },
     }),
     [locale],
