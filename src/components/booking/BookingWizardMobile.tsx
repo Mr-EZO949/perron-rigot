@@ -1042,9 +1042,7 @@ export function BookingWizardMobile() {
     if (!isStepValid(3, state)) return;
     if (!selectedSlotDatetime) return;
 
-    const action = isReadyToCreate ? "create" : "check";
     const payload = {
-      action,
       locale,
       selections: {
         city: currentCity,
@@ -1070,15 +1068,13 @@ export function BookingWizardMobile() {
       },
     };
 
-    setSubmitStatus("submitting");
-    setSubmitFeedback(null);
-    try {
+    const submitBookingRequest = async (action: "check" | "create") => {
       const response = await fetch("/api/bookings", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, action }),
       });
 
       const result = await response.json();
@@ -1086,11 +1082,23 @@ export function BookingWizardMobile() {
         throw new Error(result?.error || "Booking request failed.");
       }
 
-      if (result.stage === "check") {
+      return result;
+    };
+
+    setSubmitStatus("submitting");
+    setSubmitFeedback(null);
+    try {
+      if (!isReadyToCreate) {
+        const checkResult = await submitBookingRequest("check");
+        if (checkResult.stage !== "check") {
+          throw new Error("Booking check failed.");
+        }
         setValidatedSignature(submitSignature);
-        setSubmitStatus("ready");
-        setSubmitFeedback(t.connectionOk);
-        return;
+      }
+
+      const createResult = await submitBookingRequest("create");
+      if (createResult.stage !== "created") {
+        throw new Error("Booking creation failed.");
       }
 
       setValidatedSignature(null);
@@ -1586,9 +1594,7 @@ export function BookingWizardMobile() {
                 ? isReadyToCreate
                   ? t.creatingBooking
                   : t.checkingConnection
-                : isReadyToCreate
-                  ? t.confirmBooking
-                  : t.runConnectionCheck}
+                : t.confirmBooking}
             </button>
           ) : (
             <button
