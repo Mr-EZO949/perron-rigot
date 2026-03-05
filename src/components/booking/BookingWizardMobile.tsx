@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, ChevronLeft, Home, Search } from "lucide-react";
-import { useMemo, useReducer, useState } from "react";
+import { useEffect, useMemo, useReducer, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   useExperience,
@@ -32,7 +32,11 @@ type AvailabilityDay = {
   dateISO: string;
   dayLabel: string;
   dateLabel: string;
-  slots: string[];
+};
+
+type AvailabilitySlot = {
+  time: string;
+  datetime: string;
 };
 
 type Selections = {
@@ -79,14 +83,7 @@ const LOCALE_TO_INTL: Record<Locale, string> = {
 };
 const TOTAL_STEPS = 4;
 
-function toISODate(date: Date) {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, "0");
-  const d = String(date.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-}
-
-function generateAvailability(locale: Locale, city: City): AvailabilityDay[] {
+function buildAvailabilityDays(locale: Locale, dateIsoList: string[]): AvailabilityDay[] {
   const resolvedLocale = LOCALE_TO_INTL[locale];
   const dayFormatter = new Intl.DateTimeFormat(resolvedLocale, { weekday: "short" });
   const dateFormatter = new Intl.DateTimeFormat(resolvedLocale, {
@@ -94,32 +91,16 @@ function generateAvailability(locale: Locale, city: City): AvailabilityDay[] {
     day: "numeric",
   });
 
-  const workingDaySlots =
-    city === "astana"
-      ? ["10:00", "11:30", "13:00", "15:00", "17:00", "19:00"]
-      : ["09:00", "10:30", "12:00", "13:30", "15:00", "16:30", "18:00", "19:30"];
-  const isTuesdayOff = city === "pavlodar";
-  const availability: AvailabilityDay[] = [];
-  let offset = 0;
-
-  while (availability.length < 7) {
-    const date = new Date();
-    date.setDate(date.getDate() + offset);
-    offset += 1;
-
-    if (isTuesdayOff && date.getDay() === 2) {
-      continue;
-    }
-
-    availability.push({
-      dateISO: toISODate(date),
-      dayLabel: dayFormatter.format(date),
-      dateLabel: dateFormatter.format(date),
-      slots: workingDaySlots,
-    });
-  }
-
-  return availability;
+  return dateIsoList
+    .map((dateISO) => {
+      const date = new Date(`${dateISO}T00:00:00`);
+      return {
+        dateISO,
+        dayLabel: dayFormatter.format(date),
+        dateLabel: dateFormatter.format(date),
+      };
+    })
+    .sort((a, b) => a.dateISO.localeCompare(b.dateISO));
 }
 
 function reducer(state: WizardState, action: Action): WizardState {
@@ -550,6 +531,17 @@ export function BookingWizardMobile() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
   const [showStepError, setShowStepError] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<
+    "idle" | "submitting" | "ready" | "error"
+  >("idle");
+  const [submitFeedback, setSubmitFeedback] = useState<string | null>(null);
+  const [validatedSignature, setValidatedSignature] = useState<string | null>(
+    null,
+  );
+  const [availableDatesIso, setAvailableDatesIso] = useState<string[]>([]);
+  const [availableSlots, setAvailableSlots] = useState<AvailabilitySlot[]>([]);
+  const [loadingDates, setLoadingDates] = useState(false);
+  const [loadingSlots, setLoadingSlots] = useState(false);
   const t =
     locale === "ru"
       ? {
@@ -587,6 +579,10 @@ export function BookingWizardMobile() {
           chooseDateSubtitleAstana: "Рабочее время 10:00–21:00, без выходных.",
           pickDayHint: "Выберите день, чтобы увидеть свободное время.",
           chooseTimeAria: "Выбрать время",
+          loadingDates: "Загружаем доступные даты...",
+          loadingSlots: "Загружаем доступное время...",
+          noDatesAvailable: "Для выбранных услуг нет доступных дат.",
+          noSlotsAvailable: "На выбранную дату свободного времени нет.",
           clientDetailsTitle: "Данные клиента",
           clientDetailsSubtitle: "Проверьте данные записи",
           fullName: "Имя и фамилия",
@@ -601,6 +597,10 @@ export function BookingWizardMobile() {
           back: "Назад",
           continue: "Продолжить",
           confirmBooking: "Подтвердить запись",
+          runConnectionCheck: "Проверить подключение",
+          creatingBooking: "Создаем запись...",
+          checkingConnection: "Проверяем подключение...",
+          connectionOk: "Подключение к Altegio в порядке. Нажмите еще раз, чтобы создать запись.",
           booked: "Записано!",
           backToHomeButton: "На главную",
           backToHomeAria: "На главную",
@@ -645,6 +645,10 @@ export function BookingWizardMobile() {
             chooseDateSubtitleAstana: "Жұмыс уақыты 10:00–21:00, демалыссыз.",
             pickDayHint: "Бос уақыттарды көру үшін күнді таңдаңыз.",
             chooseTimeAria: "Уақытты таңдау",
+            loadingDates: "Қолжетімді күндер жүктелуде...",
+            loadingSlots: "Қолжетімді уақыт жүктелуде...",
+            noDatesAvailable: "Таңдалған қызметтерге қолжетімді күндер жоқ.",
+            noSlotsAvailable: "Таңдалған күнге бос уақыт жоқ.",
             clientDetailsTitle: "Клиент деректері",
             clientDetailsSubtitle: "Жазылу деректерін растаңыз",
             fullName: "Аты-жөні",
@@ -659,6 +663,10 @@ export function BookingWizardMobile() {
             back: "Артқа",
             continue: "Жалғастыру",
             confirmBooking: "Жазылуды растау",
+            runConnectionCheck: "Қосылымды тексеру",
+            creatingBooking: "Жазылу жасалуда...",
+            checkingConnection: "Қосылым тексерілуде...",
+            connectionOk: "Altegio қосылымы дұрыс. Жазылуды жасау үшін тағы бір рет басыңыз.",
             booked: "Жазылдыңыз!",
             backToHomeButton: "Басты бетке",
             backToHomeAria: "Басты бетке",
@@ -702,6 +710,10 @@ export function BookingWizardMobile() {
             chooseDateSubtitleAstana: "Working hours are 10:00–21:00, open daily.",
             pickDayHint: "Pick a day to reveal available times.",
             chooseTimeAria: "Choose time",
+            loadingDates: "Loading available dates...",
+            loadingSlots: "Loading available times...",
+            noDatesAvailable: "No available dates for selected services.",
+            noSlotsAvailable: "No available times for selected date.",
             clientDetailsTitle: "Client details",
             clientDetailsSubtitle: "Confirm your booking information",
             fullName: "Full name",
@@ -716,6 +728,10 @@ export function BookingWizardMobile() {
             back: "Back",
             continue: "Continue",
             confirmBooking: "Confirm booking",
+            runConnectionCheck: "Run connection check",
+            creatingBooking: "Creating booking...",
+            checkingConnection: "Checking connection...",
+            connectionOk: "Altegio connection looks good. Tap once more to create the booking.",
             booked: "Booked!",
             backToHomeButton: "Back to home",
             backToHomeAria: "Back to home",
@@ -730,7 +746,6 @@ export function BookingWizardMobile() {
     t.stepChooseDateTime,
     t.stepYourDetails,
   ] as const;
-  const availability = useMemo(() => generateAvailability(locale, city), [city, locale]);
 
   const [state, dispatch] = useReducer(reducer, {
     currentStep: 0,
@@ -821,16 +836,154 @@ export function BookingWizardMobile() {
     );
   }, [selectedServices, state.selections.method]);
 
+  const currentCity = state.selections.city || city;
+  const availabilityLoadError = "Could not load availability.";
+  const availability = useMemo(
+    () => buildAvailabilityDays(locale, availableDatesIso),
+    [locale, availableDatesIso],
+  );
   const selectedDate = useMemo(
     () => availability.find((day) => day.dateISO === state.selections.dateISO),
     [availability, state.selections.dateISO],
   );
+  const selectedSlotDatetime = useMemo(
+    () =>
+      availableSlots.find((slot) => slot.time === state.selections.time)?.datetime,
+    [availableSlots, state.selections.time],
+  );
 
-  const currentCity = state.selections.city || city;
+  useEffect(() => {
+    let isCancelled = false;
+
+    const loadDates = async () => {
+      if (state.selections.serviceIds.length === 0) {
+        setAvailableDatesIso([]);
+        setAvailableSlots([]);
+        return;
+      }
+      setLoadingDates(true);
+      try {
+        const response = await fetch("/api/bookings/availability", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            city: currentCity,
+            serviceIds: state.selections.serviceIds,
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result?.error || availabilityLoadError);
+        }
+        if (isCancelled) return;
+        const dates = Array.isArray(result.dates) ? result.dates : [];
+        setAvailableDatesIso(dates);
+        if (state.selections.dateISO && !dates.includes(state.selections.dateISO)) {
+          dispatch({ type: "SET_DATE", dateISO: "" });
+        }
+      } catch (error) {
+        if (isCancelled) return;
+        setAvailableDatesIso([]);
+        setAvailableSlots([]);
+        dispatch({ type: "SET_DATE", dateISO: "" });
+        setSubmitFeedback(
+          error instanceof Error ? error.message : availabilityLoadError,
+        );
+        setSubmitStatus("error");
+      } finally {
+        if (!isCancelled) {
+          setLoadingDates(false);
+        }
+      }
+    };
+
+    void loadDates();
+    return () => {
+      isCancelled = true;
+    };
+  }, [currentCity, state.selections.serviceIds, state.selections.dateISO]);
+
+  useEffect(() => {
+    let isCancelled = false;
+
+    const loadSlots = async () => {
+      if (!state.selections.dateISO || state.selections.serviceIds.length === 0) {
+        setAvailableSlots([]);
+        return;
+      }
+      setLoadingSlots(true);
+      try {
+        const response = await fetch("/api/bookings/availability", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            city: currentCity,
+            serviceIds: state.selections.serviceIds,
+            date: state.selections.dateISO,
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result?.error || availabilityLoadError);
+        }
+        if (isCancelled) return;
+        const slots = Array.isArray(result.slots)
+          ? (result.slots as AvailabilitySlot[])
+          : [];
+        setAvailableSlots(slots);
+        if (
+          state.selections.time &&
+          !slots.some((slot) => slot.time === state.selections.time)
+        ) {
+          dispatch({ type: "SET_TIME", time: "" });
+        }
+      } catch (error) {
+        if (isCancelled) return;
+        setAvailableSlots([]);
+        dispatch({ type: "SET_TIME", time: "" });
+        setSubmitFeedback(
+          error instanceof Error ? error.message : availabilityLoadError,
+        );
+        setSubmitStatus("error");
+      } finally {
+        if (!isCancelled) {
+          setLoadingSlots(false);
+        }
+      }
+    };
+
+    void loadSlots();
+    return () => {
+      isCancelled = true;
+    };
+  }, [
+    currentCity,
+    state.selections.dateISO,
+    state.selections.serviceIds,
+    state.selections.time,
+  ]);
+
   const cityLabel = cityDetails[currentCity].label[locale];
   const dateStepSubtitle =
     currentCity === "astana" ? t.chooseDateSubtitleAstana : t.chooseDateSubtitle;
-  const validNow = isStepValid(state.currentStep, state);
+  const validNow =
+    state.currentStep === 2
+      ? isStepValid(state.currentStep, state) && Boolean(selectedSlotDatetime)
+      : isStepValid(state.currentStep, state);
+  const submitSignature = JSON.stringify({
+    city: currentCity,
+    method: state.selections.method,
+    categoryId: state.selections.categoryId,
+    serviceIds: [...state.selections.serviceIds].sort(),
+    dateISO: state.selections.dateISO,
+    time: state.selections.time,
+    slotDatetime: selectedSlotDatetime,
+    fullName: state.selections.fullName,
+    phone: state.selections.phone,
+    email: state.selections.email,
+    comment: state.selections.comment,
+  });
+  const isReadyToCreate = validatedSignature === submitSignature;
 
   const chips = [
     { label: `${t.city}: ${cityLabel}`, step: 0, visible: Boolean(currentCity) },
@@ -885,12 +1038,14 @@ export function BookingWizardMobile() {
     }
   };
 
-  const handleConfirm = () => {
+  const handleConfirm = async () => {
     if (!isStepValid(3, state)) return;
+    if (!selectedSlotDatetime) return;
 
+    const action = isReadyToCreate ? "create" : "check";
     const payload = {
-      source: "mobile-wizard-frontend",
-      createdAt: new Date().toISOString(),
+      action,
+      locale,
       selections: {
         city: currentCity,
         method: state.selections.method,
@@ -898,6 +1053,7 @@ export function BookingWizardMobile() {
         serviceIds: state.selections.serviceIds,
         dateISO: state.selections.dateISO,
         time: state.selections.time,
+        slotDatetime: selectedSlotDatetime,
       },
       client: {
         fullName: state.selections.fullName,
@@ -914,8 +1070,40 @@ export function BookingWizardMobile() {
       },
     };
 
-    console.log("booking_payload", payload);
-    setIsSuccess(true);
+    setSubmitStatus("submitting");
+    setSubmitFeedback(null);
+    try {
+      const response = await fetch("/api/bookings", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result?.error || "Booking request failed.");
+      }
+
+      if (result.stage === "check") {
+        setValidatedSignature(submitSignature);
+        setSubmitStatus("ready");
+        setSubmitFeedback(t.connectionOk);
+        return;
+      }
+
+      setValidatedSignature(null);
+      setSubmitStatus("idle");
+      setSubmitFeedback(null);
+      setIsSuccess(true);
+    } catch (error) {
+      setValidatedSignature(null);
+      setSubmitStatus("error");
+      setSubmitFeedback(
+        error instanceof Error ? error.message : "Booking request failed.",
+      );
+    }
   };
 
   if (isSuccess) {
@@ -1179,6 +1367,9 @@ export function BookingWizardMobile() {
                   subtitle={dateStepSubtitle}
                 >
                   <div className="space-y-3">
+                    {loadingDates ? (
+                      <p className="text-sm text-zinc-500">{t.loadingDates}</p>
+                    ) : null}
                     <div className="flex gap-2 overflow-x-auto pb-1">
                       {availability.map((day) => (
                         <button
@@ -1201,16 +1392,27 @@ export function BookingWizardMobile() {
                     </div>
 
                     <div className="flex flex-wrap gap-2">
-                      {(selectedDate?.slots ?? []).map((slot) => (
+                      {availableSlots.map((slot) => (
                         <TimeSlot
-                          key={slot}
-                          label={slot}
-                          selected={state.selections.time === slot}
-                          onClick={() => dispatch({ type: "SET_TIME", time: slot })}
+                          key={slot.datetime}
+                          label={slot.time}
+                          selected={state.selections.time === slot.time}
+                          onClick={() =>
+                            dispatch({ type: "SET_TIME", time: slot.time })
+                          }
                           chooseTimeAria={t.chooseTimeAria}
                         />
                       ))}
                     </div>
+                    {loadingSlots && selectedDate ? (
+                      <p className="text-sm text-zinc-500">{t.loadingSlots}</p>
+                    ) : null}
+                    {!loadingDates && availability.length === 0 ? (
+                      <p className="text-sm text-zinc-500">{t.noDatesAvailable}</p>
+                    ) : null}
+                    {!loadingSlots && selectedDate && availableSlots.length === 0 ? (
+                      <p className="text-sm text-zinc-500">{t.noSlotsAvailable}</p>
+                    ) : null}
                     {!selectedDate ? (
                       <p className="text-sm text-zinc-500">
                         {t.pickDayHint}
@@ -1343,6 +1545,18 @@ export function BookingWizardMobile() {
                         total: t.total,
                       }}
                     />
+                    {submitFeedback ? (
+                      <p
+                        className={`text-sm ${
+                          submitStatus === "ready"
+                            ? "text-emerald-700"
+                            : "text-rose-700"
+                        }`}
+                        role="alert"
+                      >
+                        {submitFeedback}
+                      </p>
+                    ) : null}
                   </div>
                 </StepContainer>
               ) : null}
@@ -1365,10 +1579,16 @@ export function BookingWizardMobile() {
             <button
               type="button"
               onClick={handleConfirm}
-              disabled={!validNow}
+              disabled={!validNow || submitStatus === "submitting"}
               className="w-2/3 rounded-full bg-zinc-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
             >
-              {t.confirmBooking}
+              {submitStatus === "submitting"
+                ? isReadyToCreate
+                  ? t.creatingBooking
+                  : t.checkingConnection
+                : isReadyToCreate
+                  ? t.confirmBooking
+                  : t.runConnectionCheck}
             </button>
           ) : (
             <button

@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
   CalendarDays,
@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useExperience } from "@/components/providers/ExperienceProvider";
 import type { City } from "@/lib/i18n";
-import { ALTEG_BOOKING_URL, HAS_ALTEG_LINK } from "@/lib/config";
+import { ALTEG_BOOKING_URL } from "@/lib/config";
 import {
   formatKzPhoneInput,
   isValidKzPhone,
@@ -19,7 +19,8 @@ import {
   KZ_PHONE_PATTERN,
 } from "@/lib/phone";
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "submitting" | "ready" | "success" | "error";
+type AvailabilitySlot = { time: string; datetime: string };
 
 export function BookingWidget() {
   const {
@@ -28,7 +29,6 @@ export function BookingWidget() {
     setCity,
     cityDetails,
     services,
-    timeSlots,
     locale,
     formatPrice,
     buildWhatsAppLink,
@@ -42,6 +42,7 @@ export function BookingWidget() {
       ),
     [city, services],
   );
+  const availabilityFallbackError = "Could not load availability.";
 
   const [serviceId, setServiceId] = useState(
     availableServices[0]?.id ?? "signature-combo",
@@ -55,6 +56,13 @@ export function BookingWidget() {
   const [status, setStatus] = useState<Status>("idle");
   const [feedback, setFeedback] = useState<string | null>(null);
   const [manageLink, setManageLink] = useState<string | null>(null);
+  const [validatedSignature, setValidatedSignature] = useState<string | null>(
+    null,
+  );
+  const [availableDates, setAvailableDates] = useState<string[]>([]);
+  const [availableSlots, setAvailableSlots] = useState<AvailabilitySlot[]>([]);
+  const [loadingDates, setLoadingDates] = useState(false);
+  const [loadingSlots, setLoadingSlots] = useState(false);
 
   const selectedService = availableServices.find((s) => s.id === serviceId);
   const today = new Date().toISOString().split("T")[0];
@@ -74,9 +82,16 @@ export function BookingWidget() {
           notes: "Комментарий",
           useFormat: "Используйте формат",
           chooseSlot: "Выберите время",
-          dayOffTuesday: "Во вторник студия не работает. Выберите другой день.",
+          loadingDates: "Загружаем доступные даты...",
+          loadingSlots: "Загружаем доступное время...",
+          dateUnavailable: "На выбранную дату нет доступного времени. Выберите другую дату.",
+          noSlots: "На эту дату нет свободного времени.",
           optional: "Необязательно",
-          sending: "Отправка...",
+          checking: "Проверяем подключение...",
+          creating: "Создаем запись...",
+          runCheck: "Проверить подключение",
+          createBooking: "Подтвердить и создать запись",
+          checkOk: "Подключение к Altegio в порядке. Нажмите еще раз, чтобы создать запись.",
           finishInAlteg: "Завершите запись в Alteg:",
           sendToWhatsapp: "Отправить детали в WhatsApp",
           bookingRequest: "Заявка на запись",
@@ -97,9 +112,16 @@ export function BookingWidget() {
             notes: "Ескерту",
             useFormat: "Формат",
             chooseSlot: "Уақытты таңдаңыз",
-            dayOffTuesday: "Сейсенбі — демалыс күні. Басқа күнді таңдаңыз.",
+            loadingDates: "Қолжетімді күндер жүктелуде...",
+            loadingSlots: "Қолжетімді уақыт жүктелуде...",
+            dateUnavailable: "Таңдалған күнге бос уақыт жоқ. Басқа күнді таңдаңыз.",
+            noSlots: "Бұл күнге бос уақыт жоқ.",
             optional: "Қосымша",
-            sending: "Жіберілуде...",
+            checking: "Қосылым тексерілуде...",
+            creating: "Жазылу жасалуда...",
+            runCheck: "Қосылымды тексеру",
+            createBooking: "Растау және жазылуды жасау",
+            checkOk: "Altegio қосылымы дұрыс. Жазылуды жасау үшін тағы бір рет басыңыз.",
             finishInAlteg: "Жазылуды Alteg ішінде аяқтаңыз:",
             sendToWhatsapp: "Мәліметтерді WhatsApp-қа жіберу",
             bookingRequest: "Жазылу өтінімі",
@@ -119,17 +141,21 @@ export function BookingWidget() {
             notes: "Notes",
             useFormat: "Use format",
             chooseSlot: "Choose a slot",
-            dayOffTuesday: "Tuesday is a day off. Please choose another day.",
+            loadingDates: "Loading available dates...",
+            loadingSlots: "Loading available times...",
+            dateUnavailable: "No times are available on this date. Please choose another date.",
+            noSlots: "No slots available for this date.",
             optional: "Optional",
-            sending: "Sending...",
+            checking: "Checking connection...",
+            creating: "Creating booking...",
+            runCheck: "Run connection check",
+            createBooking: "Confirm and create booking",
+            checkOk: "Altegio connection looks good. Submit one more time to create the booking.",
             finishInAlteg: "Finish booking in Alteg:",
             sendToWhatsapp: "Send details to WhatsApp",
             bookingRequest: "Booking request",
             couldNotSubmit: "We could not submit the form. Please try WhatsApp.",
           };
-
-  const isTuesdayOff = city === "pavlodar" && date ? new Date(`${date}T00:00:00`).getDay() === 2 : false;
-  const availableTimeSlots = isTuesdayOff ? [] : timeSlots[city];
 
   const handleCityChange = (value: City) => {
     setCity(value);
@@ -142,33 +168,187 @@ export function BookingWidget() {
     }
   };
 
-  const handleSubmit = (event: FormEvent) => {
+  useEffect(() => {
+    let isCancelled = false;
+
+    const loadDates = async () => {
+      if (!serviceId) return;
+      setLoadingDates(true);
+      try {
+        const response = await fetch("/api/bookings/availability", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ city, serviceId }),
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result?.error || availabilityFallbackError);
+        }
+        if (isCancelled) return;
+        const dates = Array.isArray(result.dates) ? result.dates : [];
+        setAvailableDates(dates);
+        let clearedSelectedDate = false;
+        setDate((prev) => {
+          if (prev && !dates.includes(prev)) {
+            clearedSelectedDate = true;
+            return "";
+          }
+          return prev;
+        });
+        if (clearedSelectedDate) {
+          setTime("");
+        }
+      } catch (error) {
+        if (isCancelled) return;
+        setAvailableDates([]);
+        setAvailableSlots([]);
+        setDate("");
+        setTime("");
+        setFeedback(
+          error instanceof Error ? error.message : availabilityFallbackError,
+        );
+      } finally {
+        if (!isCancelled) {
+          setLoadingDates(false);
+        }
+      }
+    };
+
+    void loadDates();
+    return () => {
+      isCancelled = true;
+    };
+  }, [city, serviceId]);
+
+  useEffect(() => {
+    let isCancelled = false;
+
+    const loadSlots = async () => {
+      if (!serviceId || !date) {
+        setAvailableSlots([]);
+        setTime("");
+        return;
+      }
+      setLoadingSlots(true);
+      try {
+        const response = await fetch("/api/bookings/availability", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ city, serviceId, date }),
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result?.error || availabilityFallbackError);
+        }
+        if (isCancelled) return;
+        const slots = Array.isArray(result.slots)
+          ? (result.slots as AvailabilitySlot[])
+          : [];
+        setAvailableSlots(slots);
+        setTime((prev) =>
+          prev && !slots.some((slot) => slot.time === prev) ? "" : prev,
+        );
+      } catch (error) {
+        if (isCancelled) return;
+        setAvailableSlots([]);
+        setTime("");
+        setFeedback(
+          error instanceof Error ? error.message : availabilityFallbackError,
+        );
+      } finally {
+        if (!isCancelled) {
+          setLoadingSlots(false);
+        }
+      }
+    };
+
+    void loadSlots();
+    return () => {
+      isCancelled = true;
+    };
+  }, [city, serviceId, date]);
+
+  const availableTimeSlots = availableSlots.map((slot) => slot.time);
+  const slotDatetime = availableSlots.find((slot) => slot.time === time)?.datetime;
+  const isDateAvailable = !date || availableDates.includes(date);
+
+  const submissionSignature = JSON.stringify({
+    city,
+    serviceId,
+    date,
+    time,
+    slotDatetime,
+    specialist,
+    name,
+    phone,
+    note,
+    locale,
+  });
+  const isReadyToCreate = validatedSignature === submissionSignature;
+
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (!selectedService || !date || !time || !name || !phone) {
       setFeedback(ui.completeRequired);
       return;
     }
-    if (isTuesdayOff) {
-      setFeedback(ui.dayOffTuesday);
+    if (!isDateAvailable) {
+      setFeedback(ui.dateUnavailable);
       return;
     }
     if (!isValidKzPhone(phone)) {
       setFeedback(ui.phoneFormat);
       return;
     }
-
-    if (!HAS_ALTEG_LINK) {
-      setStatus("error");
-      setFeedback(ui.bookingLinkMissing);
+    if (!slotDatetime) {
+      setFeedback(ui.noSlots);
       return;
     }
 
     setStatus("submitting");
     setFeedback(null);
-    setManageLink(ALTEG_BOOKING_URL);
-    setStatus("success");
-    if (typeof window !== "undefined") {
-      window.open(ALTEG_BOOKING_URL, "_blank");
+    try {
+      const action = isReadyToCreate ? "create" : "check";
+      const response = await fetch("/api/bookings", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          action,
+          city,
+          serviceId,
+          date,
+          time,
+          slotDatetime,
+          specialist,
+          name,
+          phone,
+          note,
+          locale,
+        }),
+      });
+
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result?.error || ui.couldNotSubmit);
+      }
+
+      setManageLink(result.manageLink || ALTEG_BOOKING_URL);
+      if (result.stage === "check") {
+        setValidatedSignature(submissionSignature);
+        setStatus("ready");
+        setFeedback(ui.checkOk);
+        return;
+      }
+
+      setValidatedSignature(null);
+      setStatus("success");
+      setFeedback(copy.booking.success.body);
+    } catch (error) {
+      setValidatedSignature(null);
+      setStatus("error");
+      setFeedback(error instanceof Error ? error.message : ui.couldNotSubmit);
     }
   };
 
@@ -254,14 +434,15 @@ export function BookingWidget() {
                   onChange={(e) => {
                     const nextDate = e.target.value;
                     setDate(nextDate);
-                    if (new Date(`${nextDate}T00:00:00`).getDay() === 2) {
-                      setTime("");
-                    }
+                    setTime("");
                   }}
                   className="w-full bg-transparent text-cream outline-none"
                   required
                 />
               </div>
+              {loadingDates ? (
+                <p className="text-xs text-cream/70">{ui.loadingDates}</p>
+              ) : null}
             </label>
             <label className="flex flex-col gap-1 text-sm text-cream">
               {copy.booking.form.time}
@@ -270,10 +451,12 @@ export function BookingWidget() {
                 <select
                   value={time}
                   onChange={(e) => setTime(e.target.value)}
-                  disabled={isTuesdayOff}
+                  disabled={!date || loadingSlots}
                   className="w-full bg-transparent text-cream outline-none"
                 >
-                  <option value="">{isTuesdayOff ? ui.dayOffTuesday : ui.chooseSlot}</option>
+                  <option value="">
+                    {loadingSlots ? ui.loadingSlots : ui.chooseSlot}
+                  </option>
                   {availableTimeSlots.map((slot) => (
                     <option key={slot} value={slot}>
                       {slot}
@@ -281,6 +464,9 @@ export function BookingWidget() {
                   ))}
                 </select>
               </div>
+              {!loadingSlots && date && availableTimeSlots.length === 0 ? (
+                <p className="text-xs text-cream/70">{ui.noSlots}</p>
+              ) : null}
             </label>
           </div>
 
@@ -336,7 +522,14 @@ export function BookingWidget() {
           </label>
 
           {feedback && (
-            <p className="text-sm text-rose-200" role="alert">
+            <p
+              className={`text-sm ${
+                status === "ready" || status === "success"
+                  ? "text-emerald-200"
+                  : "text-rose-200"
+              }`}
+              role="alert"
+            >
               {feedback}
             </p>
           )}
@@ -349,8 +542,12 @@ export function BookingWidget() {
             >
               <Sparkles className="h-4 w-4" />
               {status === "submitting"
-                ? ui.sending
-                : copy.booking.form.submit}
+                ? isReadyToCreate
+                  ? ui.creating
+                  : ui.checking
+                : isReadyToCreate
+                  ? ui.createBooking
+                  : ui.runCheck}
             </button>
             <button
               type="button"
