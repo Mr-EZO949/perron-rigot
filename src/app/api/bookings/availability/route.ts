@@ -13,6 +13,7 @@ type AvailabilityRequest = {
   serviceIds?: string[];
   date?: string;
 };
+const DEFAULT_BOOKING_SERVICE_ID = "signature-combo";
 
 function asCity(value: unknown): City | null {
   if (value === "astana" || value === "pavlodar") {
@@ -39,10 +40,11 @@ export async function POST(request: Request) {
   try {
     const body = (await request.json()) as AvailabilityRequest;
     const city = asCity(body.city);
-    const serviceIds = normalizeServiceIds(body);
+    const requestedServiceIds = normalizeServiceIds(body);
+    const serviceIds = [DEFAULT_BOOKING_SERVICE_ID];
     const date = String(body.date || "").trim();
 
-    if (!city || serviceIds.length === 0) {
+    if (!city || requestedServiceIds.length === 0) {
       return NextResponse.json(
         { error: "city and at least one service id are required." },
         { status: 400 },

@@ -81,6 +81,7 @@ const LOCALE_TO_INTL: Record<Locale, string> = {
   ru: "ru-RU",
   kz: "kk-KZ",
 };
+const DEFAULT_APPOINTMENT_DURATION_MIN = 30;
 const TOTAL_STEPS = 4;
 
 function buildAvailabilityDays(locale: Locale, dateIsoList: string[]): AvailabilityDay[] {
@@ -780,7 +781,7 @@ export function BookingWizardMobile() {
         id: service.id,
         categoryId: service.category,
         name: service.name[locale],
-        durationMin: service.duration,
+        durationMin: DEFAULT_APPOINTMENT_DURATION_MIN,
         basePrice: service.price[selectedCity],
         oldBasePrice:
           service.id === "signature-combo" &&

@@ -73,11 +73,11 @@ const studios: Studio[] = [
       kz: "Дс–Жс · 10:00–20:00",
       en: "Mon–Sun · 10:00–20:00",
     },
-    phone: "+7 702 999 9483",
+    phone: "+7 775 555 5160",
     coords: { lat: 51.1694, lng: 71.4491 },
     mapUrl: "https://maps.google.com/maps?ll=51.1694,71.4491&z=12&output=embed&hl=ru&iwloc=near",
     openUrl:
-      "https://www.google.com/maps?q=%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BE%D0%BA+%D0%A1%D0%B0%D1%80%D0%BA%D1%8B%D1%80%D0%B0%D0%BC%D0%B0+1/2,+%D0%90%D1%81%D1%82%D0%B0%D0%BD%D0%B0&hl=ru",
+      "https://2gis.kz/astana/search/%D0%A1%D0%B0%D1%80%D2%9B%D1%8B%D1%80%D0%B0%D0%BC%D0%B0%201%2F2",
   },
   {
     id: "pavlodar",
@@ -115,7 +115,7 @@ const studios: Studio[] = [
     coords: { lat: 52.2873, lng: 76.9674 },
     mapUrl: "https://maps.google.com/maps?ll=52.2873,76.9674&z=12&output=embed&hl=ru&iwloc=near",
     openUrl:
-      "https://www.google.com/maps?q=%D1%83%D0%BB.+%D0%9A%D0%B0%D0%B8%D1%80%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0+72,+%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B4%D0%B0%D1%80&hl=ru",
+      "https://2gis.kz/pavlodar/search/%D2%9A%D0%B0%D0%B9%D1%8B%D1%80%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0%2072",
   },
 ];
 
@@ -149,10 +149,10 @@ export function LocationsSection() {
         : "CURATED STUDIO LOCATIONS";
   const openMapLabel =
     locale === "ru"
-      ? "Открыть в Google Maps"
+      ? "Открыть в 2GIS"
       : locale === "kz"
-        ? "Google Maps-та ашу"
-        : "Open in Google Maps";
+        ? "2GIS-та ашу"
+        : "Open in 2GIS";
   const copyAddressLabel =
     locale === "ru"
       ? "Скопировать адрес для такси"

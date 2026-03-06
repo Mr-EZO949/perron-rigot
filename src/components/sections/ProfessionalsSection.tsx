@@ -20,7 +20,7 @@ const prosByLocale: Record<Locale, Pro[]> = {
       role: "Founder",
       location: "Pavlodar Center",
       description:
-        "A precise, calming approach with focus on touch, wax temperature, and immaculate finishing. Each service is tailored to skin sensitivity, growth pattern, and your comfort from start to finish.",
+        "A certified specialist with many years of experience, founder of the center, and expert in professional waxing.",
       image: "/albina_pic.png",
     },
     {
@@ -28,7 +28,7 @@ const prosByLocale: Record<Locale, Pro[]> = {
       role: "Lead Waxing Artist",
       location: "Astana center",
       description:
-        "Light hand, confident technique, and smooth results with a fast but gentle rhythm. Kamilla is known for clean contour work, consistent timing, and a relaxed studio experience.",
+        "A certified artist with confident technique, an attentive approach, and the right to teach.",
       image: "/kamilla_astana.png",
     },
   ],
@@ -38,7 +38,7 @@ const prosByLocale: Record<Locale, Pro[]> = {
       role: "Основатель",
       location: "Pavlodar Center",
       description:
-        "Альбина работает мягко и точно: внимательно контролирует температуру воска и доводит каждую зону до аккуратного финиша.",
+        "Дипломированный специалист с многолетним опытом, основатель центра и эксперт в профессиональной восковой эпиляции.",
       image: "/albina_pic.png",
     },
     {
@@ -46,7 +46,7 @@ const prosByLocale: Record<Locale, Pro[]> = {
       role: "Ведущий мастер",
       location: "Astana center",
       description:
-        "Лёгкая рука, уверенная техника и гладкий результат в быстром, но деликатном ритме. Камилла особенно сильна в чистой форме контуров, стабильном темпе и спокойной атмосфере.",
+        "Сертифицированный мастер с уверенной техникой, внимательным подходом и правом преподавания.",
       image: "/kamilla_astana.png",
     },
   ],
@@ -56,7 +56,7 @@ const prosByLocale: Record<Locale, Pro[]> = {
       role: "Негізін қалаушы",
       location: "Pavlodar Center",
       description:
-        "Балауыз температурасын дәл бақылап, таза финишке бағытталған жұмсақ әрі нақты техника. Әр сеанс терінің сезімталдығына, түк өсу бағытына және жалпы жайлылығыңызға бейімделеді.",
+        "Көп жылдық тәжірибесі бар дипломды маман, орталықтың негізін қалаушы және кәсіби балауыз эпиляциясының сарапшысы.",
       image: "/albina_pic.png",
     },
     {
@@ -64,7 +64,7 @@ const prosByLocale: Record<Locale, Pro[]> = {
       role: "Жетекші маман",
       location: "Astana center",
       description:
-        "Жеңіл қол, сенімді техника және тез, бірақ нәзік қарқынмен тегіс нәтиже. Камилла контурды таза орындап, тұрақты ырғақ пен тыныш, жайлы атмосфераны сақтайды.",
+        "Сенімді техникасы мен мұқият тәсілі бар сертификатталған маман, сондай-ақ оқыту құқығына ие.",
       image: "/kamilla_astana.png",
     },
   ],

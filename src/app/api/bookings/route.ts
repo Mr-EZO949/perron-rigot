@@ -12,6 +12,7 @@ import {
 } from "@/lib/altegio";
 
 type BookingAction = "check" | "create";
+const DEFAULT_BOOKING_SERVICE_ID = "signature-combo";
 
 type NormalizedBooking = {
   action: BookingAction;
@@ -203,7 +204,7 @@ export async function POST(request: Request) {
         payload.time,
         payload.slotDatetime,
       ),
-      localServiceIds: payload.serviceIds,
+      localServiceIds: [DEFAULT_BOOKING_SERVICE_ID],
     });
 
     console.info("[booking] Altegio booking created", {
