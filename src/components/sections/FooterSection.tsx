@@ -2,7 +2,7 @@
 
 import { useExperience } from "@/components/providers/ExperienceProvider";
 
-const INSTAGRAM_URL = "https://instagram.com";
+const INSTAGRAM_URL = "https://www.instagram.com/perron_rigot_albina/";
 
 export function FooterSection() {
   const { cityDetails, locale, buildWhatsAppLink } = useExperience();
