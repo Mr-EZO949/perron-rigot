@@ -12,7 +12,7 @@ const display = Noto_Serif_Display({
 
 const sans = Plus_Jakarta_Sans({
   variable: "--font-sans",
-  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
+  subsets: ["latin", "latin-ext", "cyrillic-ext"],
   weight: ["400", "500", "600", "700"],
 });
 
