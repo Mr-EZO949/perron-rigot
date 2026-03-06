@@ -50,6 +50,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object";
 }
 
+function firstNonEmpty(...values: unknown[]): string {
+  for (const value of values) {
+    const text = String(value ?? "").trim();
+    if (text) return text;
+  }
+  return "";
+}
+
 function normalizeBody(body: unknown): NormalizedBooking {
   if (!isRecord(body)) {
     throw new Error("Invalid payload.");
@@ -62,10 +70,10 @@ function normalizeBody(body: unknown): NormalizedBooking {
   const date = String(body.date ?? selections.dateISO ?? "").trim();
   const time = String(body.time ?? selections.time ?? "").trim();
   const slotDatetime = String(body.slotDatetime ?? selections.slotDatetime ?? "").trim();
-  const name = String(client.fullName ?? body.name ?? "").trim();
-  const phone = String(body.phone ?? client.phone ?? "").trim();
-  const email = String(body.email ?? client.email ?? "").trim();
-  const note = String(body.note ?? client.comment ?? "").trim();
+  const name = firstNonEmpty(client.fullName, body.name);
+  const phone = firstNonEmpty(body.phone, client.phone);
+  const email = firstNonEmpty(body.email, client.email);
+  const note = firstNonEmpty(body.note, client.comment);
 
   const singleServiceId = String(body.serviceId ?? "").trim();
   const serviceIdsFromSelection = Array.isArray(selections.serviceIds)
@@ -212,6 +220,7 @@ export async function POST(request: Request) {
 
     console.info("[booking] Altegio booking created", {
       city: payload.city,
+      name: payload.name,
       services: payload.serviceIds,
       locationId: created.locationId,
       staffId: created.staffId,

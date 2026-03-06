@@ -16,7 +16,10 @@ type AltegioConfig = {
   locationMap: NumberMap;
   staffMap: NumberMap;
   serviceMap: NumberMap;
-  notifyBySms: 0 | 1;
+  bookingType?: string;
+  notifyBySms?: number;
+  notifyByEmail?: number;
+  apiId?: number;
 };
 
 export class AltegioConfigError extends Error {
@@ -100,11 +103,31 @@ export type GetAvailableTimesResult = {
   slots: AltegioTimeSlot[];
 };
 
+type OnlineBookingAppointment = {
+  id: number;
+  services: number[];
+  staff_id: number;
+  datetime: string;
+  custom_fields: Record<string, unknown>;
+};
+
+type CreateOnlineBookingBody = {
+  phone: string;
+  fullname: string;
+  email?: string;
+  code?: number;
+  comment?: string;
+  type?: string;
+  notify_by_sms?: number;
+  notify_by_email?: number;
+  api_id?: number;
+  appointments: OnlineBookingAppointment[];
+};
+
 type AltegioClientSearchItem = {
   id?: number;
   name?: string;
   phone?: string | number;
-  email?: string;
 };
 
 function parseIntFromEnv(name: string): number | undefined {
@@ -163,10 +186,6 @@ function loadConfig(): AltegioConfig {
     throw new AltegioConfigError("ALTEGIO_COMPANY_ID is required.");
   }
 
-  const notifyBySmsRaw = process.env.ALTEGIO_NOTIFY_BY_SMS;
-  const notifyBySms =
-    notifyBySmsRaw === "1" || notifyBySmsRaw?.toLowerCase() === "true" ? 1 : 0;
-
   return {
     baseUrl: (process.env.ALTEGIO_API_BASE_URL || DEFAULT_BASE_URL).replace(
       /\/$/,
@@ -182,7 +201,10 @@ function loadConfig(): AltegioConfig {
     locationMap: parseMapFromEnv("ALTEGIO_LOCATION_MAP_JSON"),
     staffMap: parseMapFromEnv("ALTEGIO_STAFF_MAP_JSON"),
     serviceMap: parseMapFromEnv("ALTEGIO_SERVICE_MAP_JSON"),
-    notifyBySms,
+    bookingType: process.env.ALTEGIO_BOOKING_TYPE || "mobile",
+    notifyBySms: parseNonNegativeIntFromEnv("ALTEGIO_NOTIFY_BY_SMS"),
+    notifyByEmail: parseNonNegativeIntFromEnv("ALTEGIO_NOTIFY_BY_EMAIL"),
+    apiId: parseNonNegativeIntFromEnv("ALTEGIO_API_ID"),
   };
 }
 
@@ -308,12 +330,69 @@ async function requestAltegio<T>(
   return payload;
 }
 
+function getBusinessAuthHeader(config: AltegioConfig): string {
+  if (config.partnerToken) {
+    return `Bearer ${config.partnerToken}, User ${config.userToken}`;
+  }
+  return `Bearer ${config.userToken}`;
+}
+
+async function requestAltegioBusiness<T>(
+  config: AltegioConfig,
+  path: string,
+  init?: RequestInit,
+): Promise<AltegioEnvelope<T>> {
+  const headers = new Headers(init?.headers);
+  headers.set("Authorization", getBusinessAuthHeader(config));
+  headers.set("Accept", "application/vnd.api.v2+json");
+  if (init?.method && init.method !== "GET") {
+    headers.set("Content-Type", "application/json");
+  }
+
+  const response = await fetch(`${config.baseUrl}${path}`, {
+    ...init,
+    headers,
+    cache: "no-store",
+  });
+
+  const text = await response.text();
+  let payload: AltegioEnvelope<T> = {};
+  if (text) {
+    try {
+      payload = JSON.parse(text) as AltegioEnvelope<T>;
+    } catch {
+      throw new AltegioApiError(
+        "Altegio returned a non-JSON response.",
+        response.status,
+        text,
+      );
+    }
+  }
+
+  if (!response.ok) {
+    throw new AltegioApiError(
+      `Altegio returned HTTP ${response.status}.`,
+      response.status,
+      payload || text,
+    );
+  }
+
+  if (payload.success === false) {
+    throw new AltegioApiError(
+      "Altegio returned an unsuccessful response.",
+      response.status,
+      payload,
+    );
+  }
+
+  return payload;
+}
+
 async function syncClientNameByPhone(
   config: AltegioConfig,
   locationId: number,
   fullName: string,
   phone: string,
-  email?: string,
 ): Promise<void> {
   const normalizedName = fullName.trim();
   const phoneDigits = normalizePhoneDigits(phone);
@@ -322,7 +401,7 @@ async function syncClientNameByPhone(
   }
 
   try {
-    const searchPayload = await requestAltegio<AltegioClientSearchItem[]>(
+    const searchPayload = await requestAltegioBusiness<AltegioClientSearchItem[]>(
       config,
       `/company/${locationId}/clients/search`,
       {
@@ -330,7 +409,7 @@ async function syncClientNameByPhone(
         body: JSON.stringify({
           page: 1,
           page_size: 20,
-          fields: ["id", "name", "phone", "email"],
+          fields: ["id", "name", "phone"],
           order_by: "id",
           order_by_direction: "DESC",
           operation: "AND",
@@ -354,12 +433,10 @@ async function syncClientNameByPhone(
       return;
     }
 
-    await requestAltegio(config, `/client/${locationId}/${clientId}`, {
+    await requestAltegioBusiness(config, `/client/${locationId}/${clientId}`, {
       method: "PUT",
       body: JSON.stringify({
         name: normalizedName,
-        phone,
-        email: email?.trim() || undefined,
       }),
     });
   } catch (error) {
@@ -403,12 +480,15 @@ export async function createAltegioBooking(
   const staffId = requireStaffId(config, args.city);
   const serviceIds = resolveServiceIds(config, args.localServiceIds);
 
-  const body = {
+  const body: CreateOnlineBookingBody = {
     phone: args.phone,
     fullname: args.fullName,
     email: args.email?.trim() || config.defaultClientEmail || undefined,
     comment: args.comment || undefined,
+    type: config.bookingType,
     notify_by_sms: config.notifyBySms,
+    notify_by_email: config.notifyByEmail,
+    api_id: config.apiId,
     appointments: [
       {
         id: 1,
@@ -430,7 +510,6 @@ export async function createAltegioBooking(
     locationId,
     args.fullName,
     args.phone,
-    args.email,
   );
 
   return {
