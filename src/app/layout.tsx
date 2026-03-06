@@ -18,8 +18,6 @@ const sans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: "Albina Center",
-  description:
-    "A cinematic, multi-language booking experience for Perron Rigot waxing studios in Astana and Pavlodar.",
   icons: {
     icon: "/albina_logo_traced_v2.svg",
     shortcut: "/albina_logo_traced_v2.svg",
