@@ -62,7 +62,7 @@ function normalizeBody(body: unknown): NormalizedBooking {
   const date = String(body.date ?? selections.dateISO ?? "").trim();
   const time = String(body.time ?? selections.time ?? "").trim();
   const slotDatetime = String(body.slotDatetime ?? selections.slotDatetime ?? "").trim();
-  const name = String(body.name ?? client.fullName ?? "").trim();
+  const name = String(client.fullName ?? body.name ?? "").trim();
   const phone = String(body.phone ?? client.phone ?? "").trim();
   const email = String(body.email ?? client.email ?? "").trim();
   const note = String(body.note ?? client.comment ?? "").trim();
@@ -138,12 +138,14 @@ function toAltegioDatetime(
 }
 
 function buildAltegioComment(
+  clientName: string,
   note: string | undefined,
   serviceLabel: string,
   date: string,
   time: string,
 ): string {
   const lines = [
+    `Client name: ${clientName}`,
     `Website selection: ${serviceLabel}`,
     `Requested slot: ${date} ${time}`,
   ];
@@ -194,6 +196,7 @@ export async function POST(request: Request) {
       fullName: payload.name,
       email: payload.email,
       comment: buildAltegioComment(
+        payload.name,
         payload.note,
         serviceLabel,
         payload.date,
