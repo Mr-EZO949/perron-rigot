@@ -100,6 +100,13 @@ export type GetAvailableTimesResult = {
   slots: AltegioTimeSlot[];
 };
 
+type AltegioClientSearchItem = {
+  id?: number;
+  name?: string;
+  phone?: string | number;
+  email?: string;
+};
+
 function parseIntFromEnv(name: string): number | undefined {
   const raw = process.env[name];
   if (!raw) return undefined;
@@ -233,6 +240,20 @@ function resolveServiceIds(
   return uniqueIds;
 }
 
+function normalizePhoneDigits(value: string | number | undefined): string {
+  return String(value ?? "").replace(/\D/g, "");
+}
+
+function isSamePhone(left: string | number | undefined, right: string): boolean {
+  const leftDigits = normalizePhoneDigits(left);
+  if (!leftDigits || !right) return false;
+  return (
+    leftDigits === right ||
+    leftDigits.endsWith(right) ||
+    right.endsWith(leftDigits)
+  );
+}
+
 async function requestAltegio<T>(
   config: AltegioConfig,
   path: string,
@@ -285,6 +306,69 @@ async function requestAltegio<T>(
   }
 
   return payload;
+}
+
+async function syncClientNameByPhone(
+  config: AltegioConfig,
+  locationId: number,
+  fullName: string,
+  phone: string,
+  email?: string,
+): Promise<void> {
+  const normalizedName = fullName.trim();
+  const phoneDigits = normalizePhoneDigits(phone);
+  if (!normalizedName || !phoneDigits) {
+    return;
+  }
+
+  try {
+    const searchPayload = await requestAltegio<AltegioClientSearchItem[]>(
+      config,
+      `/company/${locationId}/clients/search`,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          page: 1,
+          page_size: 20,
+          fields: ["id", "name", "phone", "email"],
+          order_by: "id",
+          order_by_direction: "DESC",
+          operation: "AND",
+          filters: [
+            {
+              type: "quick_search",
+              state: { value: phoneDigits },
+            },
+          ],
+        }),
+      },
+    );
+
+    const clients = Array.isArray(searchPayload.data) ? searchPayload.data : [];
+    const matchedClient =
+      clients.find((client) => isSamePhone(client.phone, phoneDigits)) ??
+      clients[0];
+    const clientId = Number(matchedClient?.id);
+
+    if (!Number.isInteger(clientId) || clientId <= 0) {
+      return;
+    }
+
+    await requestAltegio(config, `/client/${locationId}/${clientId}`, {
+      method: "PUT",
+      body: JSON.stringify({
+        name: normalizedName,
+        phone,
+        email: email?.trim() || undefined,
+      }),
+    });
+  } catch (error) {
+    console.warn("[booking] failed to sync client name", {
+      locationId,
+      phone,
+      error: error instanceof Error ? error.message : String(error),
+    });
+  }
 }
 
 export async function checkAltegioConnection(city: City): Promise<AltegioCheckResult> {
@@ -340,6 +424,14 @@ export async function createAltegioBooking(
     method: "POST",
     body: JSON.stringify(body),
   });
+
+  await syncClientNameByPhone(
+    config,
+    locationId,
+    args.fullName,
+    args.phone,
+    args.email,
+  );
 
   return {
     locationId,
