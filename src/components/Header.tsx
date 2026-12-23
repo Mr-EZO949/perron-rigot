@@ -9,6 +9,7 @@ import {
   useExperience,
   useLanguageOptions,
 } from "@/components/providers/ExperienceProvider";
+import { BOOKING_URL } from "@/lib/booking";
 
 export function Header() {
   const { copy, locale, setLocale } = useExperience();
@@ -186,7 +187,7 @@ export function Header() {
 
         <div className="flex items-center gap-2 max-[380px]:gap-1">
           <Link
-            href="/booking"
+            href={BOOKING_URL}
             className={`group inline-flex items-center gap-1.5 rounded-full border border-rose/30 bg-white/85 px-3 py-2 text-[11px] ${headerTextWeightClass} text-ink shadow-[0_6px_18px_rgba(0,0,0,0.12)] backdrop-blur transition hover:-translate-y-0.5 md:hidden max-[380px]:hidden`}
           >
             <MessageCircle className="h-3.5 w-3.5" />
@@ -205,7 +206,7 @@ export function Header() {
             {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
           <a
-            href="/booking"
+            href={BOOKING_URL}
             className={`group hidden lg:inline-flex items-center gap-1.5 rounded-full border border-rose/30 bg-white/85 px-3.5 py-2 text-xs ${headerTextWeightClass} text-ink shadow-[0_6px_18px_rgba(0,0,0,0.12)] backdrop-blur transition hover:-translate-y-0.5 sm:px-4 sm:text-sm max-[1100px]:text-[13px]`}
           >
             <MessageCircle className="h-4 w-4" />
@@ -252,7 +253,7 @@ export function Header() {
             })}
           </div>
           <a
-            href="/booking"
+            href={BOOKING_URL}
             onClick={() => setIsMobileMenuOpen(false)}
             className={`mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-rose/30 bg-white px-4 py-2.5 text-sm ${headerTextWeightClass} text-ink shadow-[0_6px_18px_rgba(0,0,0,0.1)]`}
           >

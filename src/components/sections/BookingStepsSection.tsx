@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useExperience } from "@/components/providers/ExperienceProvider";
+import { BOOKING_URL } from "@/lib/booking";
 
 export function BookingStepsSection() {
   const { copy } = useExperience();
@@ -21,7 +22,7 @@ export function BookingStepsSection() {
           </p>
         </div>
         <a
-          href="/booking"
+          href={BOOKING_URL}
           className="inline-flex items-center gap-2 rounded-full bg-cream/95 px-4 py-2 text-sm font-semibold text-ink shadow-lg shadow-rose/30 transition hover:-translate-y-0.5"
         >
           {copy.steps.cta}
